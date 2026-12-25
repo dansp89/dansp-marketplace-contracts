@@ -5557,14 +5557,26 @@ components:
       properties:
         alt:
           type: string
+        height:
+          format: int64
+          type: integer
         media_id:
           format: uuid
           type: string
         position:
           format: int64
           type: integer
+        sources:
+          items:
+            $ref: "#/components/schemas/ImageSource"
+          type:
+            - array
+            - "null"
         url:
           type: string
+        width:
+          format: int64
+          type: integer
       required:
         - media_id
         - position
