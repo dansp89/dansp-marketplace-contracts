@@ -10128,6 +10128,9 @@ components:
     ShippingOption:
       additionalProperties: false
       properties:
+        arrives_today:
+          description: "Delivered today if ordered now: a same-day service, before the store's cutoff."
+          type: boolean
         carrier:
           type: string
         estimated_days:
@@ -10146,6 +10149,7 @@ components:
         - service_name
         - price_amount
         - estimated_days
+        - arrives_today
       type: object
     ShippingQuote:
       additionalProperties: false
@@ -10441,6 +10445,9 @@ components:
     StorefrontShippingOption:
       additionalProperties: false
       properties:
+        arrives_today:
+          description: "Delivered today if ordered now: a same-day service, before the store's cutoff."
+          type: boolean
         carrier:
           type: string
         estimated_days:
@@ -10459,6 +10466,7 @@ components:
         - service_name
         - price_amount
         - estimated_days
+        - arrives_today
       type: object
     StorefrontShippingQuote:
       additionalProperties: false

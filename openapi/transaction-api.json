@@ -13557,6 +13557,10 @@
       "ShippingOption": {
         "additionalProperties": false,
         "properties": {
+          "arrives_today": {
+            "description": "Delivered today if ordered now: a same-day service, before the store's cutoff.",
+            "type": "boolean"
+          },
           "carrier": {
             "type": "string"
           },
@@ -13580,7 +13584,8 @@
           "service_code",
           "service_name",
           "price_amount",
-          "estimated_days"
+          "estimated_days",
+          "arrives_today"
         ],
         "type": "object"
       },
@@ -13981,6 +13986,10 @@
       "StorefrontShippingOption": {
         "additionalProperties": false,
         "properties": {
+          "arrives_today": {
+            "description": "Delivered today if ordered now: a same-day service, before the store's cutoff.",
+            "type": "boolean"
+          },
           "carrier": {
             "type": "string"
           },
@@ -14004,7 +14013,8 @@
           "service_code",
           "service_name",
           "price_amount",
-          "estimated_days"
+          "estimated_days",
+          "arrives_today"
         ],
         "type": "object"
       },
