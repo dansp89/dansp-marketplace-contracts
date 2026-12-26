@@ -2510,6 +2510,9 @@ components:
           maxLength: 100
           minLength: 1
           type: string
+        organization_wide:
+          description: "City campaign: valid in every store of the organization that joined campaigns (promotions.campaigns_enabled)."
+          type: boolean
         priority:
           description: Higher applies first.
           format: int64
@@ -2796,6 +2799,9 @@ components:
             type: integer
           description: Discount per variant, in minor units.
           type: object
+        free_shipping:
+          description: "A free_shipping promotion applied: the order charges no freight."
+          type: boolean
         ruleset_version:
           format: int64
           type: integer
@@ -2806,6 +2812,7 @@ components:
         - currency
         - discounts
         - total
+        - free_shipping
         - applied
         - considered
         - ruleset_version
@@ -4678,6 +4685,9 @@ components:
           type: integer
         name:
           type: string
+        organization_wide:
+          description: "City campaign: valid in every store of the organization that joined campaigns."
+          type: boolean
         priority:
           format: int64
           type: integer
@@ -4717,6 +4727,7 @@ components:
         - conditions
         - effect
         - currency
+        - organization_wide
         - uses
         - spent
         - valid_from
@@ -4780,6 +4791,7 @@ components:
             - amount_off_unit
             - percent_off_order
             - amount_off_order
+            - free_shipping
           type: string
       required:
         - kind
@@ -46938,6 +46950,7 @@ paths:
             Códigos possíveis (`code`):
             - `promotions.code_exists`
             - `promotions.concurrent_write`
+            - `promotions.feature_disabled`
             - `promotions.invalid_state`
             - `promotions.limit_reached`
             - `request.conflict`
@@ -47155,6 +47168,7 @@ paths:
             Códigos possíveis (`code`):
             - `promotions.code_exists`
             - `promotions.concurrent_write`
+            - `promotions.feature_disabled`
             - `promotions.invalid_state`
             - `promotions.limit_reached`
             - `request.conflict`
@@ -47401,6 +47415,7 @@ paths:
             Códigos possíveis (`code`):
             - `promotions.code_exists`
             - `promotions.concurrent_write`
+            - `promotions.feature_disabled`
             - `promotions.invalid_state`
             - `promotions.limit_reached`
             - `request.conflict`
@@ -47628,6 +47643,7 @@ paths:
             Códigos possíveis (`code`):
             - `promotions.code_exists`
             - `promotions.concurrent_write`
+            - `promotions.feature_disabled`
             - `promotions.invalid_state`
             - `promotions.limit_reached`
             - `request.conflict`
@@ -47845,6 +47861,7 @@ paths:
             Códigos possíveis (`code`):
             - `promotions.code_exists`
             - `promotions.concurrent_write`
+            - `promotions.feature_disabled`
             - `promotions.invalid_state`
             - `promotions.limit_reached`
             - `request.conflict`
@@ -48065,6 +48082,7 @@ paths:
             Códigos possíveis (`code`):
             - `promotions.code_exists`
             - `promotions.concurrent_write`
+            - `promotions.feature_disabled`
             - `promotions.invalid_state`
             - `promotions.limit_reached`
             - `request.conflict`
@@ -48285,6 +48303,7 @@ paths:
             Códigos possíveis (`code`):
             - `promotions.code_exists`
             - `promotions.concurrent_write`
+            - `promotions.feature_disabled`
             - `promotions.invalid_state`
             - `promotions.limit_reached`
             - `request.conflict`

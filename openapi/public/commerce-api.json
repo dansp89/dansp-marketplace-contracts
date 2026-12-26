@@ -2857,6 +2857,10 @@
             "minLength": 1,
             "type": "string"
           },
+          "organization_wide": {
+            "description": "City campaign: valid in every store of the organization that joined campaigns (promotions.campaigns_enabled).",
+            "type": "boolean"
+          },
           "priority": {
             "description": "Higher applies first.",
             "format": "int64",
@@ -3177,6 +3181,10 @@
             "description": "Discount per variant, in minor units.",
             "type": "object"
           },
+          "free_shipping": {
+            "description": "A free_shipping promotion applied: the order charges no freight.",
+            "type": "boolean"
+          },
           "ruleset_version": {
             "format": "int64",
             "type": "integer"
@@ -3190,6 +3198,7 @@
           "currency",
           "discounts",
           "total",
+          "free_shipping",
           "applied",
           "considered",
           "ruleset_version"
@@ -5256,6 +5265,10 @@
           "name": {
             "type": "string"
           },
+          "organization_wide": {
+            "description": "City campaign: valid in every store of the organization that joined campaigns.",
+            "type": "boolean"
+          },
           "priority": {
             "format": "int64",
             "type": "integer"
@@ -5306,6 +5319,7 @@
           "conditions",
           "effect",
           "currency",
+          "organization_wide",
           "uses",
           "spent",
           "valid_from",
@@ -5382,7 +5396,8 @@
               "percent_off_line",
               "amount_off_unit",
               "percent_off_order",
-              "amount_off_order"
+              "amount_off_order",
+              "free_shipping"
             ],
             "type": "string"
           }
@@ -38670,7 +38685,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.feature_disabled`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -38908,7 +38923,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.feature_disabled`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -39173,7 +39188,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.feature_disabled`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`"
           },
           "413": {
             "content": {
@@ -39419,7 +39434,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.feature_disabled`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -39657,7 +39672,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.feature_disabled`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -39895,7 +39910,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.feature_disabled`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -40133,7 +40148,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `promotions.code_exists`\n- `promotions.concurrent_write`\n- `promotions.feature_disabled`\n- `promotions.invalid_state`\n- `promotions.limit_reached`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
