@@ -3564,6 +3564,11 @@
             "format": "date-time",
             "type": "string"
           },
+          "batch_of": {
+            "description": "The ride this extra stop goes along with.",
+            "format": "uuid",
+            "type": "string"
+          },
           "courier_id": {
             "format": "uuid",
             "type": "string"
@@ -3614,10 +3619,12 @@
             "type": "integer"
           },
           "stage": {
+            "description": "batch: an extra stop of a trip the courier already accepted, from a store nearby (FR-DISP-007).",
             "enum": [
               "private",
               "cdl",
-              "open"
+              "open",
+              "batch"
             ],
             "type": "string"
           },
