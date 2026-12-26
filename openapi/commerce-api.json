@@ -1382,11 +1382,15 @@
           },
           "catalog": {
             "$ref": "#/components/schemas/AssistCatalogAvailability"
+          },
+          "features": {
+            "$ref": "#/components/schemas/AssistFeatures"
           }
         },
         "required": [
           "ai",
-          "catalog"
+          "catalog",
+          "features"
         ],
         "type": "object"
       },
@@ -1687,6 +1691,24 @@
           "dimensions",
           "source",
           "reference_pictures"
+        ],
+        "type": "object"
+      },
+      "AssistFeatures": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "description": "Answer drafts for buyer questions are on for the store.",
+            "type": "boolean"
+          },
+          "photo": {
+            "description": "Product drafts from a photo are on for the store.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "answers",
+          "photo"
         ],
         "type": "object"
       },
