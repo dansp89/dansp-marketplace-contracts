@@ -2386,10 +2386,16 @@
               "array",
               "null"
             ]
+          },
+          "total": {
+            "description": "Every dispute the filter matches, across pages.",
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
-          "items"
+          "items",
+          "total"
         ],
         "type": "object"
       },
@@ -20095,7 +20101,7 @@
     },
     "/v1/stores/{store_id}/disputes": {
       "get": {
-        "description": "Disputes over the store's orders, newest first, optionally in one state.",
+        "description": "Disputes over the store's orders, newest first, optionally in one state. Numbered pages, with the total.",
         "operationId": "returns.disputes.list",
         "parameters": [
           {
@@ -20120,6 +20126,19 @@
                 "cancelled"
               ],
               "type": "string"
+            }
+          },
+          {
+            "description": "Numbered page, from 1.",
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "description": "Numbered page, from 1.",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
             }
           },
           {

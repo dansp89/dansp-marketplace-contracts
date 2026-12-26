@@ -4199,10 +4199,16 @@
               "array",
               "null"
             ]
+          },
+          "total": {
+            "description": "Every dispute the filter matches, across pages.",
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
-          "items"
+          "items",
+          "total"
         ],
         "type": "object"
       },
@@ -43232,7 +43238,7 @@
     },
     "/v1/platform/disputes": {
       "get": {
-        "description": "The platform's mediation queue: disputes of every store, the nearest deadline first (the decision deadline for those under review), optionally in one state or only those past returns.dispute_decision_window.",
+        "description": "The platform's mediation queue: disputes of every store, the nearest deadline first (the decision deadline for those under review), optionally in one state, of one store or only those past returns.dispute_decision_window. Numbered pages, with the total.",
         "operationId": "returns.platformDisputes.list",
         "parameters": [
           {
@@ -43258,6 +43264,30 @@
             "schema": {
               "description": "Only the disputes waiting for the platform past returns.dispute_decision_window.",
               "type": "boolean"
+            }
+          },
+          {
+            "description": "Only the disputes of this store.",
+            "explode": false,
+            "in": "query",
+            "name": "store_id",
+            "schema": {
+              "description": "Only the disputes of this store.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numbered page, from 1.",
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "description": "Numbered page, from 1.",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
             }
           },
           {
@@ -43430,7 +43460,7 @@
         ],
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-max-database-queries": 3,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "returns.disputes.decide",
         "x-sellvex-reads": [
@@ -61271,7 +61301,7 @@
     },
     "/v1/stores/{store_id}/disputes": {
       "get": {
-        "description": "Disputes over the store's orders, newest first, optionally in one state.",
+        "description": "Disputes over the store's orders, newest first, optionally in one state. Numbered pages, with the total.",
         "operationId": "returns.disputes.list",
         "parameters": [
           {
@@ -61296,6 +61326,19 @@
                 "cancelled"
               ],
               "type": "string"
+            }
+          },
+          {
+            "description": "Numbered page, from 1.",
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "description": "Numbered page, from 1.",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
             }
           },
           {
