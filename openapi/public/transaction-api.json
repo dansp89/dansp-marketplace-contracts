@@ -39,6 +39,13 @@
             "minLength": 2,
             "type": "string"
           },
+          "latitude": {
+            "description": "WGS 84; sent with longitude.",
+            "format": "double",
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number"
+          },
           "line1": {
             "maxLength": 200,
             "minLength": 1,
@@ -51,6 +58,18 @@
           "locality": {
             "maxLength": 200,
             "minLength": 1,
+            "type": "string"
+          },
+          "longitude": {
+            "description": "WGS 84; sent with latitude.",
+            "format": "double",
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number"
+          },
+          "phone": {
+            "description": "How the courier reaches whoever receives.",
+            "maxLength": 40,
             "type": "string"
           },
           "postal_code": {
@@ -7904,6 +7923,10 @@
           },
           "label_url": {
             "type": "string"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Where the parcel leaves from: the store's address the quote was made from. Absent on shipments older than this field."
           },
           "packages": {
             "items": {
@@ -43227,7 +43250,7 @@
     },
     "/v1/stores/{store_id}/shipments": {
       "get": {
-        "description": "Newest first, without tracking events.",
+        "description": "Newest first, without tracking events. Narrowed by carrier, status and creation or change time.",
         "operationId": "shipping.shipments.list",
         "parameters": [
           {
@@ -43257,6 +43280,58 @@
               "maximum": 200,
               "minimum": 1,
               "type": "integer"
+            }
+          },
+          {
+            "description": "Only shipments of this carrier.",
+            "explode": false,
+            "in": "query",
+            "name": "carrier",
+            "schema": {
+              "description": "Only shipments of this carrier.",
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only shipments in this status.",
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "description": "Only shipments in this status.",
+              "enum": [
+                "created",
+                "in_transit",
+                "attempt_failed",
+                "delivered",
+                "failed",
+                "returned",
+                "cancelled"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only shipments created at or after this time (RFC 3339).",
+            "explode": false,
+            "in": "query",
+            "name": "created_after",
+            "schema": {
+              "description": "Only shipments created at or after this time (RFC 3339).",
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only shipments changed at or after this time (RFC 3339): what moved, such as a cancellation, since a carrier last looked.",
+            "explode": false,
+            "in": "query",
+            "name": "updated_after",
+            "schema": {
+              "description": "Only shipments changed at or after this time (RFC 3339): what moved, such as a cancellation, since a carrier last looked.",
+              "format": "date-time",
+              "type": "string"
             }
           }
         ],
