@@ -383,6 +383,7 @@ components:
             - internal
             - telegram
             - webhook
+            - jivochat
           type: string
         reply_path:
           description: Where replies come back to (POST, relative to this API). Telegram is pointed at it automatically when the deployment knows its public URL; a webhook posts {reply_id, message_id, body} signed like the relay.
@@ -429,6 +430,7 @@ components:
             - internal
             - telegram
             - webhook
+            - jivochat
           type: string
         status:
           description: "skipped: no external channel active; the message stayed on the platform."
@@ -498,6 +500,7 @@ components:
             - internal
             - telegram
             - webhook
+            - jivochat
           type: string
       required:
         - chat_enabled
@@ -6851,6 +6854,12 @@ paths:
           schema:
             format: uuid
             type: string
+        - explode: false
+          in: query
+          name: token
+          schema:
+            maxLength: 128
+            type: string
       requestBody:
         content:
           application/json:
@@ -12137,6 +12146,7 @@ paths:
               - internal
               - telegram
               - webhook
+              - jivochat
             type: string
       requestBody:
         content:

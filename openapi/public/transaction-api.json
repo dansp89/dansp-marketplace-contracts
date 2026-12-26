@@ -514,7 +514,8 @@
             "enum": [
               "internal",
               "telegram",
-              "webhook"
+              "webhook",
+              "jivochat"
             ],
             "type": "string"
           },
@@ -576,7 +577,8 @@
             "enum": [
               "internal",
               "telegram",
-              "webhook"
+              "webhook",
+              "jivochat"
             ],
             "type": "string"
           },
@@ -670,7 +672,8 @@
             "enum": [
               "internal",
               "telegram",
-              "webhook"
+              "webhook",
+              "jivochat"
             ],
             "type": "string"
           }
@@ -9120,6 +9123,15 @@
               "format": "uuid",
               "type": "string"
             }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "token",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -14479,7 +14491,8 @@
               "enum": [
                 "internal",
                 "telegram",
-                "webhook"
+                "webhook",
+                "jivochat"
               ],
               "type": "string"
             }
