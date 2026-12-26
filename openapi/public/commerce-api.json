@@ -6625,6 +6625,16 @@
             "format": "int64",
             "type": "integer"
           },
+          "dispute_lost_rate_bp": {
+            "description": "Disputes decided against the shop, in basis points of its orders.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "dispute_unanswered_rate_bp": {
+            "description": "Disputes the shop let pass without an answer, in basis points of its orders.",
+            "format": "int64",
+            "type": "integer"
+          },
           "late_rate_bp": {
             "format": "int64",
             "type": "integer"
@@ -6666,7 +6676,9 @@
           "cancel_rate_bp",
           "late_rate_bp",
           "reviews",
-          "rating_hundredths"
+          "rating_hundredths",
+          "dispute_lost_rate_bp",
+          "dispute_unanswered_rate_bp"
         ],
         "type": "object"
       },
