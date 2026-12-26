@@ -643,6 +643,9 @@ components:
             - telegram
             - webhook
           type: string
+        reply_path:
+          description: Where replies come back to (POST, relative to this API). Telegram is pointed at it automatically when the deployment knows its public URL; a webhook posts {reply_id, message_id, body} signed like the relay.
+          type: string
         target:
           description: "Telegram: the chat id or @channel. Webhook: the https URL."
           type: string
@@ -720,6 +723,18 @@ components:
       required:
         - items
         - total
+      type: object
+    ChatReplyOutputBody:
+      additionalProperties: false
+      properties:
+        outcome:
+          enum:
+            - posted
+            - ignored
+            - duplicate
+          type: string
+      required:
+        - outcome
       type: object
     ChatSettings:
       additionalProperties: false
@@ -11271,6 +11286,227 @@ info:
   version: 0.1.0
 openapi: 3.1.0
 paths:
+  /v1/chat-replies/{channel_id}:
+    post:
+      description: "Authenticated by the channel, not by a token: Telegram by the secret_token derived from the bot's, a webhook by the HMAC of the body under its secret. The reply must answer a message the channel relayed; it enters the order's conversation as the store's, under the same moderation. A reply received twice is written once."
+      operationId: orders.chatReplies.receive
+      parameters:
+        - in: path
+          name: channel_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              contentMediaType: application/octet-stream
+              format: binary
+              type: string
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatReplyOutputBody"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.malformed
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.malformed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.malformed`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: orders.chat_own_channel_not_allowed
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.sellvex.com.br/problems/orders.chat_own_channel_not_allowed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
+            - `orders.no_buyer`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: orders.message_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/orders.message_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `orders.message_not_found`
+            - `orders.no_local_delivery`
+            - `orders.order_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: orders.already_shipped
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/orders.already_shipped
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `orders.already_shipped`
+            - `orders.attachments_unavailable`
+            - `orders.cancellation_unavailable`
+            - `orders.chat_disabled`
+            - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
+            - `orders.chat_secrets_unavailable`
+            - `orders.chat_unavailable`
+            - `orders.disputes_unavailable`
+            - `orders.fulfillment_by_carrier`
+            - `orders.invalid_fulfillment`
+            - `orders.invalid_transition`
+            - `orders.managed_by_checkout`
+            - `orders.message_attachment_limit`
+            - `orders.message_attachment_not_ready`
+            - `orders.message_dispute_not_of_order`
+            - `orders.messages_unavailable`
+            - `orders.no_buyer`
+            - `orders.not_placed`
+            - `request.conflict`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: orders.invalid_chat_channel
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/orders.invalid_chat_channel
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `orders.invalid_chat_channel`
+            - `orders.invalid_fulfillment`
+            - `orders.invalid_message`
+            - `orders.invalid_moderation`
+            - `orders.invalid_order`
+            - `orders.invalid_reason`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      summary: Receive a chat channel's reply
+      tags:
+        - orders
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 200
+      x-sellvex-max-database-queries: 16
+      x-sellvex-performance-class: webhook-ingestion
+      x-sellvex-replica-allowed: false
   /v1/commissions/refund-rules:
     get:
       operationId: commissions.refundRules.list
@@ -26835,6 +27071,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -26877,6 +27114,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -27024,6 +27262,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -27066,6 +27305,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -28084,6 +28324,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -28126,6 +28367,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -28304,6 +28546,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -28346,6 +28589,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -28529,6 +28773,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -28571,6 +28816,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -28718,6 +28964,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -28760,6 +29007,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -38163,6 +38411,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -38205,6 +38454,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -38387,6 +38637,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -38429,6 +38680,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -42782,6 +43034,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -42824,6 +43077,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -43024,6 +43278,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -43066,6 +43321,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -47628,6 +47884,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -47670,6 +47927,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -47878,6 +48136,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -47920,6 +48179,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -48140,6 +48400,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -48182,6 +48443,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -69204,6 +69466,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -69246,6 +69509,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -72903,6 +73167,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -72945,6 +73210,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -74098,6 +74364,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -74140,6 +74407,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -74345,6 +74613,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -74387,6 +74656,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -74602,6 +74872,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -74644,6 +74915,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -74817,6 +75089,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -74859,6 +75132,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -75067,6 +75341,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -75109,6 +75384,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -75319,6 +75595,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -75361,6 +75638,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -75565,6 +75843,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -75607,6 +75886,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -75817,6 +76097,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -75859,6 +76140,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
@@ -76065,6 +76347,7 @@ paths:
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
             - `orders.chat_own_channel_not_allowed`
+            - `orders.chat_reply_rejected`
             - `orders.no_buyer`
         "404":
           content:
@@ -76107,6 +76390,7 @@ paths:
             - `orders.cancellation_unavailable`
             - `orders.chat_disabled`
             - `orders.chat_provider_missing`
+            - `orders.chat_register_failed`
             - `orders.chat_secrets_unavailable`
             - `orders.chat_unavailable`
             - `orders.disputes_unavailable`
