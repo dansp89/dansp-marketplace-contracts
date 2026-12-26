@@ -132,6 +132,51 @@
       ]
     },
     {
+      "module": "alerts",
+      "type": "watch.triggered",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.alerts.watch.triggered.v1",
+      "payload": [
+        {
+          "name": "watch_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "variant_id",
+          "type": "uuid"
+        },
+        {
+          "name": "buyer_actor",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "product_title",
+          "type": "string"
+        },
+        {
+          "name": "price",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "module": "carts",
       "type": "cart.abandoned",
       "version": 1,
