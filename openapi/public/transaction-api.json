@@ -7046,6 +7046,32 @@
         ],
         "type": "object"
       },
+      "PickupAddress": {
+        "additionalProperties": false,
+        "properties": {
+          "line1": {
+            "type": "string"
+          },
+          "line2": {
+            "type": "string"
+          },
+          "locality": {
+            "type": "string"
+          },
+          "postal_code": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "postal_code",
+          "locality",
+          "line1"
+        ],
+        "type": "object"
+      },
       "PickupAdvanceInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -7363,6 +7389,10 @@
             "format": "uuid",
             "type": "string"
           },
+          "pickup": {
+            "$ref": "#/components/schemas/PurchasePickup",
+            "description": "Present when the buyer collects the order at the store or at a partner point (FR-SHIP-003)."
+          },
           "shipping": {
             "$ref": "#/components/schemas/PurchaseShipping",
             "description": "The freight chosen at checkout and charged with the order. Absent when none was chosen."
@@ -7432,6 +7462,54 @@
           "status",
           "tracking_code",
           "timeline"
+        ],
+        "type": "object"
+      },
+      "PurchasePickup": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/PickupAddress"
+          },
+          "code": {
+            "description": "RET-XXXXXXXX, shown at the counter.",
+            "type": "string"
+          },
+          "collected_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "hours": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "point_kind": {
+            "description": "store or partner.",
+            "type": "string"
+          },
+          "point_name": {
+            "type": "string"
+          },
+          "ready_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "stage": {
+            "description": "ready is waiting at the point.",
+            "enum": [
+              "preparing",
+              "ready",
+              "collected",
+              "cancelled"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "stage"
         ],
         "type": "object"
       },
@@ -12139,7 +12217,7 @@
         ],
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-max-database-queries": 10,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "orders.purchases.read",
         "x-sellvex-replica-allowed": false,
