@@ -6943,6 +6943,9 @@
             "format": "int64",
             "type": "integer"
           },
+          "free_shipping": {
+            "type": "boolean"
+          },
           "id": {
             "format": "uuid",
             "type": "string"
@@ -6979,7 +6982,8 @@
           "subtotal_amount",
           "discount_amount",
           "total_amount",
-          "ready"
+          "ready",
+          "free_shipping"
         ],
         "type": "object"
       },

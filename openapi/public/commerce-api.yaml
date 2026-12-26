@@ -5159,6 +5159,8 @@ components:
         discount_amount:
           format: int64
           type: integer
+        free_shipping:
+          type: boolean
         id:
           format: uuid
           type: string
@@ -5187,6 +5189,7 @@ components:
         - discount_amount
         - total_amount
         - ready
+        - free_shipping
       type: object
     StorefrontCartInputBody:
       additionalProperties: false
