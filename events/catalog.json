@@ -240,6 +240,45 @@
     },
     {
       "module": "catalog",
+      "type": "brand.reviewed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.brand.reviewed.v1",
+      "payload": [
+        {
+          "name": "brand_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "merged_into",
+          "type": "uuid",
+          "optional": true
+        },
+        {
+          "name": "recipient",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "catalog",
       "type": "product.archived",
       "version": 1,
       "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.product.archived.v1",
