@@ -7210,6 +7210,11 @@
             "maxLength": 254,
             "type": "string"
           },
+          "locale": {
+            "description": "Language the buyer reads (BCP 47, e.g. en-US): order notices are sent in it, falling back to English and then pt-BR.",
+            "maxLength": 16,
+            "type": "string"
+          },
           "name": {
             "maxLength": 200,
             "type": "string"
