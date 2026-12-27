@@ -3956,6 +3956,101 @@ components:
         - offer_primary
         - offer_tiebreak
       type: object
+    ProductTryOn:
+      additionalProperties: false
+      properties:
+        color:
+          description: "Cor #rrggbb da maquiagem."
+          maxLength: 7
+          type: string
+        kind:
+          enum:
+            - glasses
+            - lipstick
+            - blush
+            - foundation
+            - lashes
+            - watch
+            - ring
+            - bracelet
+            - earring
+            - necklace
+            - apparel
+            - furniture
+          type: string
+        mode:
+          enum:
+            - face
+            - makeup
+            - hand
+            - jewelry
+            - apparel
+            - furniture
+          type: string
+        model_glb:
+          description: Modelo 3D .glb (móveis).
+          maxLength: 2000
+          type: string
+        model_usdz:
+          description: Modelo 3D .usdz para AR no iPhone (móveis).
+          maxLength: 2000
+          type: string
+        offset_x:
+          description: Deslocamento horizontal, em milésimos da âncora.
+          format: int64
+          maximum: 1000
+          minimum: -1000
+          type: integer
+        offset_y:
+          description: Deslocamento vertical, em milésimos da âncora.
+          format: int64
+          maximum: 1000
+          minimum: -1000
+          type: integer
+        overlay_url:
+          description: Imagem PNG com fundo transparente, recortada no aparelho do lojista.
+          maxLength: 2000
+          type: string
+        rotation:
+          description: Rotação em graus.
+          format: int64
+          maximum: 180
+          minimum: -180
+          type: integer
+        scale:
+          description: "Escala em milésimos: 1000 é o tamanho da âncora; 0 vale 1000."
+          format: int64
+          maximum: 5000
+          minimum: 0
+          type: integer
+        updated_at:
+          format: date-time
+          type: string
+      required:
+        - mode
+        - updated_at
+        - kind
+        - offset_x
+        - offset_y
+        - scale
+        - rotation
+      type: object
+    ProductTryOnOutputBody:
+      additionalProperties: false
+      properties:
+        suggested_kind:
+          description: Tipo sugerido pela categoria e pelo título; vazio sem sugestão.
+          type: string
+        switches:
+          $ref: "#/components/schemas/TryOnSwitches"
+        try_on:
+          $ref: "#/components/schemas/ProductTryOn"
+          description: A prova salva; null quando o produto ainda não tem.
+      required:
+        - try_on
+        - suggested_kind
+        - switches
+      type: object
     ProgrammeTerms:
       additionalProperties: false
       properties:
@@ -5579,6 +5674,8 @@ components:
           type: string
         title:
           type: string
+        try_on:
+          $ref: "#/components/schemas/StorefrontTryOn"
         variants:
           items:
             $ref: "#/components/schemas/StorefrontVariant"
@@ -5769,6 +5866,61 @@ components:
       required:
         - items
       type: object
+    StorefrontTryOn:
+      additionalProperties: false
+      properties:
+        color:
+          type: string
+        kind:
+          enum:
+            - glasses
+            - lipstick
+            - blush
+            - foundation
+            - lashes
+            - watch
+            - ring
+            - bracelet
+            - earring
+            - necklace
+            - apparel
+            - furniture
+          type: string
+        mode:
+          enum:
+            - face
+            - makeup
+            - hand
+            - jewelry
+            - apparel
+            - furniture
+          type: string
+        model_glb:
+          type: string
+        model_usdz:
+          type: string
+        offset_x:
+          format: int64
+          type: integer
+        offset_y:
+          format: int64
+          type: integer
+        overlay_url:
+          type: string
+        rotation:
+          format: int64
+          type: integer
+        scale:
+          format: int64
+          type: integer
+      required:
+        - kind
+        - mode
+        - offset_x
+        - offset_y
+        - scale
+        - rotation
+      type: object
     StorefrontVariant:
       additionalProperties: false
       properties:
@@ -5856,6 +6008,85 @@ components:
           type: string
       required:
         - code
+      type: object
+    TryOnBody:
+      additionalProperties: false
+      properties:
+        color:
+          description: "Cor #rrggbb da maquiagem."
+          maxLength: 7
+          type: string
+        kind:
+          enum:
+            - glasses
+            - lipstick
+            - blush
+            - foundation
+            - lashes
+            - watch
+            - ring
+            - bracelet
+            - earring
+            - necklace
+            - apparel
+            - furniture
+          type: string
+        model_glb:
+          description: Modelo 3D .glb (móveis).
+          maxLength: 2000
+          type: string
+        model_usdz:
+          description: Modelo 3D .usdz para AR no iPhone (móveis).
+          maxLength: 2000
+          type: string
+        offset_x:
+          description: Deslocamento horizontal, em milésimos da âncora.
+          format: int64
+          maximum: 1000
+          minimum: -1000
+          type: integer
+        offset_y:
+          description: Deslocamento vertical, em milésimos da âncora.
+          format: int64
+          maximum: 1000
+          minimum: -1000
+          type: integer
+        overlay_url:
+          description: Imagem PNG com fundo transparente, recortada no aparelho do lojista.
+          maxLength: 2000
+          type: string
+        rotation:
+          description: Rotação em graus.
+          format: int64
+          maximum: 180
+          minimum: -180
+          type: integer
+        scale:
+          description: "Escala em milésimos: 1000 é o tamanho da âncora; 0 vale 1000."
+          format: int64
+          maximum: 5000
+          minimum: 0
+          type: integer
+      required:
+        - kind
+        - offset_x
+        - offset_y
+        - scale
+        - rotation
+      type: object
+    TryOnSwitches:
+      additionalProperties: false
+      properties:
+        enabled:
+          type: boolean
+        modes:
+          additionalProperties:
+            type: boolean
+          description: "Cada modo: face, makeup, hand, jewelry, apparel, furniture."
+          type: object
+      required:
+        - enabled
+        - modes
       type: object
     UsageOutputBody:
       additionalProperties: false
@@ -12084,7 +12315,7 @@ paths:
         - storefront
       x-sellvex-cache-policy: shared
       x-sellvex-latency-budget-p99-ms: 50
-      x-sellvex-max-database-queries: 11
+      x-sellvex-max-database-queries: 13
       x-sellvex-performance-class: public-read
       x-sellvex-replica-allowed: true
       x-sellvex-replica-max-lag-ms: 5000
@@ -22478,6 +22709,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -22521,6 +22755,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.validation_failed`
@@ -22683,6 +22918,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -22726,6 +22964,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.validation_failed`
@@ -22919,6 +23158,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -22997,6 +23239,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -23167,6 +23410,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -23210,6 +23456,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.validation_failed`
@@ -23409,6 +23656,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -23487,6 +23737,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -23679,6 +23930,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "421":
@@ -23723,6 +23977,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -23924,6 +24179,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -24002,6 +24260,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -31441,6 +31700,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -31484,6 +31746,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.validation_failed`
@@ -31678,6 +31941,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -31756,6 +32022,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -31920,6 +32187,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -31963,6 +32233,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.validation_failed`
@@ -32148,6 +32419,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -32191,6 +32465,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.validation_failed`
@@ -32388,6 +32663,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -32466,6 +32744,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -32662,6 +32941,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -32740,6 +33022,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -32920,6 +33203,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -32963,6 +33249,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.validation_failed`
@@ -33166,6 +33453,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -33244,6 +33534,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -33444,6 +33735,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "421":
@@ -33488,6 +33782,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -33658,6 +33953,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -33701,6 +33999,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.validation_failed`
@@ -33900,6 +34199,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -33978,6 +34280,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -34180,6 +34483,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -34258,6 +34564,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -34460,6 +34767,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -34538,6 +34848,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -34740,6 +35051,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -34818,6 +35132,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -35018,6 +35333,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "421":
@@ -35062,6 +35380,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -35317,6 +35636,743 @@ paths:
       x-sellvex-permission: reviews.reviews.read
       x-sellvex-replica-allowed: false
       x-sellvex-scope: store
+  /v1/stores/{store_id}/products/{product_id}/try-on:
+    delete:
+      description: Tira o provador do produto. Vale com a chave desligada.
+      operationId: catalog.productTryOn.delete
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_not_found`
+            - `catalog.invalid_category`
+            - `catalog.product_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_duplicate
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_duplicate
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_duplicate`
+            - `catalog.attribute_limit`
+            - `catalog.attributes_disabled`
+            - `catalog.attributes_unavailable`
+            - `catalog.bulk_unavailable`
+            - `catalog.category_cycle`
+            - `catalog.concurrent_modification`
+            - `catalog.invalid_category`
+            - `catalog.invalid_transition`
+            - `catalog.product_archived`
+            - `catalog.product_has_no_variants`
+            - `catalog.seo_disabled`
+            - `catalog.sku_taken`
+            - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.invalid_attribute
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `catalog.invalid_attribute`
+            - `catalog.invalid_category`
+            - `catalog.invalid_import_file`
+            - `catalog.invalid_product`
+            - `catalog.invalid_registration`
+            - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
+            - `catalog.invalid_variant`
+            - `catalog.too_many_import_rows`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Remove the try-on of a product
+      tags:
+        - catalog
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 8
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: catalog.products.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
+    get:
+      description: A prova salva, o tipo sugerido pela categoria (o lojista revisa) e as chaves do provador na loja (FR-CAT-004). Lê com a chave desligada.
+      operationId: catalog.productTryOn.get
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductTryOnOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_not_found`
+            - `catalog.invalid_category`
+            - `catalog.product_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_duplicate
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_duplicate
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_duplicate`
+            - `catalog.attribute_limit`
+            - `catalog.attributes_disabled`
+            - `catalog.attributes_unavailable`
+            - `catalog.bulk_unavailable`
+            - `catalog.category_cycle`
+            - `catalog.concurrent_modification`
+            - `catalog.invalid_category`
+            - `catalog.invalid_transition`
+            - `catalog.product_archived`
+            - `catalog.product_has_no_variants`
+            - `catalog.seo_disabled`
+            - `catalog.sku_taken`
+            - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
+            - `request.conflict`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.invalid_attribute
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `catalog.invalid_attribute`
+            - `catalog.invalid_category`
+            - `catalog.invalid_import_file`
+            - `catalog.invalid_product`
+            - `catalog.invalid_registration`
+            - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
+            - `catalog.invalid_variant`
+            - `catalog.too_many_import_rows`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Read the try-on settings of a product
+      tags:
+        - catalog
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 16
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: catalog.products.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
+    put:
+      description: Grava o tipo de prova, a sobreposição e o ajuste de posição e escala. Recusada com catalog.tryon_disabled ou catalog.tryon_mode_disabled.
+      operationId: catalog.productTryOn.set
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TryOnBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductTryOn"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_not_found`
+            - `catalog.invalid_category`
+            - `catalog.product_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_duplicate
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_duplicate
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_duplicate`
+            - `catalog.attribute_limit`
+            - `catalog.attributes_disabled`
+            - `catalog.attributes_unavailable`
+            - `catalog.bulk_unavailable`
+            - `catalog.category_cycle`
+            - `catalog.concurrent_modification`
+            - `catalog.invalid_category`
+            - `catalog.invalid_transition`
+            - `catalog.product_archived`
+            - `catalog.product_has_no_variants`
+            - `catalog.seo_disabled`
+            - `catalog.sku_taken`
+            - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.invalid_attribute
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `catalog.invalid_attribute`
+            - `catalog.invalid_category`
+            - `catalog.invalid_import_file`
+            - `catalog.invalid_product`
+            - `catalog.invalid_registration`
+            - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
+            - `catalog.invalid_variant`
+            - `catalog.too_many_import_rows`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Set the try-on settings of a product
+      tags:
+        - catalog
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 18
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: catalog.products.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
   /v1/stores/{store_id}/products/{product_id}/unpublish:
     post:
       description: Returns a published product to draft; it stops being sellable.
@@ -35460,6 +36516,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "421":
@@ -35504,6 +36563,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
@@ -35705,6 +36765,9 @@ paths:
             - `catalog.seo_disabled`
             - `catalog.sku_taken`
             - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -35783,6 +36846,7 @@ paths:
             - `catalog.invalid_product`
             - `catalog.invalid_registration`
             - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
             - `catalog.invalid_variant`
             - `catalog.too_many_import_rows`
             - `request.idempotency_key_reused`
