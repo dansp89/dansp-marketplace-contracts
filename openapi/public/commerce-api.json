@@ -4428,7 +4428,8 @@
             "enum": [
               "image",
               "video",
-              "document"
+              "document",
+              "model"
             ],
             "type": "string"
           },
@@ -28080,7 +28081,8 @@
               "enum": [
                 "image",
                 "video",
-                "document"
+                "document",
+                "model"
               ],
               "type": "string"
             }

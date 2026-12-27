@@ -3999,6 +3999,7 @@ components:
             - image
             - video
             - document
+            - model
           type: string
         content_type:
           description: The type detected from the content once uploaded; the declared one before.
@@ -36629,6 +36630,7 @@ paths:
               - image
               - video
               - document
+              - model
             type: string
       responses:
         "200":
