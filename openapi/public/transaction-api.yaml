@@ -41143,13 +41143,13 @@ paths:
           schema:
             maxLength: 128
             type: string
-        - description: event_type, browser, browser_version, os, os_version, device_type, device_model, country, region, city, isp, timezone, language, channel, source, referrer, utm_source, utm_campaign, path, product_id, category_id, search_query, store_id, screen.
+        - description: event_type, browser, browser_version, os, os_version, device_type, device_model, country, region, city, isp, timezone, language, channel, source, referrer, utm_source, utm_campaign, path, product_id, category_id, search_query, store_id, screen, weekday_hour ("D-HH" in Brazil time, D = ISO weekday 1-7).
           explode: false
           in: query
           name: dimension
           required: true
           schema:
-            description: event_type, browser, browser_version, os, os_version, device_type, device_model, country, region, city, isp, timezone, language, channel, source, referrer, utm_source, utm_campaign, path, product_id, category_id, search_query, store_id, screen.
+            description: event_type, browser, browser_version, os, os_version, device_type, device_model, country, region, city, isp, timezone, language, channel, source, referrer, utm_source, utm_campaign, path, product_id, category_id, search_query, store_id, screen, weekday_hour ("D-HH" in Brazil time, D = ISO weekday 1-7).
             type: string
         - description: Count only this kind of event.
           explode: false
