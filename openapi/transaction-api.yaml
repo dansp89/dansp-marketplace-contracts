@@ -61252,6 +61252,7 @@ paths:
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 500
       x-sellvex-max-database-queries: 12
+      x-sellvex-no-remote-control: true
       x-sellvex-performance-class: checkout
       x-sellvex-permission: checkout.checkouts.create
       x-sellvex-replica-allowed: false
@@ -61671,6 +61672,7 @@ paths:
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 500
       x-sellvex-max-database-queries: 12
+      x-sellvex-no-remote-control: true
       x-sellvex-performance-class: checkout
       x-sellvex-permission: checkout.checkouts.create
       x-sellvex-replica-allowed: false
@@ -80979,6 +80981,7 @@ paths:
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
       x-sellvex-max-database-queries: 8
+      x-sellvex-no-remote-control: true
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: payouts.escrows.manage
       x-sellvex-replica-allowed: false
@@ -101728,6 +101731,7 @@ paths:
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
       x-sellvex-max-database-queries: 8
+      x-sellvex-no-remote-control: true
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: payouts.accounts.manage
       x-sellvex-replica-allowed: false
@@ -106902,6 +106906,7 @@ paths:
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
       x-sellvex-max-database-queries: 8
+      x-sellvex-no-remote-control: true
       x-sellvex-performance-class: financial
       x-sellvex-permission: payouts.settlements.write
       x-sellvex-replica-allowed: false
