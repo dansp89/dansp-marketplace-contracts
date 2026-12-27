@@ -314,6 +314,15 @@
           "doc": {
             "type": "string"
           },
+          "format": {
+            "description": "multiline, pem or json take several lines in a monospaced box.",
+            "enum": [
+              "multiline",
+              "pem",
+              "json"
+            ],
+            "type": "string"
+          },
           "kind": {
             "description": "A secret is stored encrypted and never returned.",
             "enum": [
@@ -324,7 +333,15 @@
             ],
             "type": "string"
           },
+          "label": {
+            "description": "The field's name as an operator reads it.",
+            "type": "string"
+          },
           "name": {
+            "type": "string"
+          },
+          "placeholder": {
+            "description": "An example value for the empty input.",
             "type": "string"
           },
           "required": {
