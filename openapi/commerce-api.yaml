@@ -3313,6 +3313,9 @@ components:
         alt:
           description: What a screen reader announces. Empty means decorative.
           type: string
+        external_url:
+          description: https address of a picture served by an allowed CDN, used as it is.
+          type: string
         media_id:
           format: uuid
           type: string
@@ -3332,10 +3335,13 @@ components:
           maxLength: 500
           type: string
         media_id:
+          description: An object of the media module. Leave out when url is sent.
           format: uuid
           type: string
-      required:
-        - media_id
+        url:
+          description: https address on a CDN allowed by catalog.external_image_hosts, used without importing (FR-CAT-011). Leave out when media_id is sent.
+          maxLength: 2000
+          type: string
       type: object
     ImageSource:
       additionalProperties: false
@@ -12112,7 +12118,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -12120,13 +12126,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -12366,7 +12373,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -12374,13 +12381,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -13241,7 +13249,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13249,13 +13257,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -13468,7 +13477,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13476,13 +13485,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -13688,7 +13698,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13696,13 +13706,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -14565,7 +14576,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -14573,13 +14584,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -14819,7 +14831,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -14827,13 +14839,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -24549,7 +24562,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -24557,13 +24570,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -27098,7 +27112,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -27106,13 +27120,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -28705,7 +28720,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -28713,13 +28728,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -28980,7 +28996,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -28988,13 +29004,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -29988,7 +30005,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -29996,13 +30013,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -30413,7 +30431,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -30421,13 +30439,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -30931,7 +30950,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -30939,13 +30958,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -41257,7 +41277,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -41265,13 +41285,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -41505,7 +41526,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -41513,13 +41534,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -41819,7 +41841,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -41827,13 +41849,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -42075,7 +42098,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -42083,13 +42106,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -42395,7 +42419,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -42403,13 +42427,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -42674,7 +42699,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -42682,13 +42707,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -42996,7 +43022,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -43004,13 +43030,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -44990,7 +45017,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -44998,13 +45025,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -45270,7 +45298,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -45278,13 +45306,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -45541,7 +45570,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -45549,13 +45578,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -45855,7 +45885,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -45863,13 +45893,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -46133,7 +46164,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -46141,13 +46172,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -46387,7 +46419,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -46395,13 +46427,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -46707,7 +46740,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -46715,13 +46748,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -47030,7 +47064,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -47038,13 +47072,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -54155,7 +54190,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -54163,13 +54198,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -54470,7 +54506,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -54478,13 +54514,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -54720,7 +54757,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -54728,13 +54765,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -54991,7 +55029,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -54999,13 +55037,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -55309,7 +55348,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -55317,13 +55356,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -55626,7 +55666,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -55634,13 +55674,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -55892,7 +55933,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -55900,13 +55941,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -56216,7 +56258,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -56224,13 +56266,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -56503,7 +56546,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -56511,13 +56554,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -56759,7 +56803,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -56767,13 +56811,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -57079,7 +57124,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -57087,13 +57132,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -57402,7 +57448,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -57410,13 +57456,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -57725,7 +57772,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -57733,13 +57780,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -58048,7 +58096,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -58056,13 +58104,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -58140,7 +58189,7 @@ paths:
       x-sellvex-scope: store
   /v1/stores/{store_id}/products/{product_id}/images:
     put:
-      description: "Replaces the whole gallery, in the order sent: the first image is what a listing shows. An empty list clears it. The ids name objects of the media module, which is where the bytes live."
+      description: "Replaces the whole gallery, in the order sent: the first image is what a listing shows. An empty list clears it. Each entry is a media id (an object of the media module) or an https url on a CDN allowed by the platform policy catalog.external_image_hosts, used as it is without importing."
       operationId: catalog.images.set
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -58371,7 +58420,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -58379,13 +58428,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -58694,7 +58744,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -58702,13 +58752,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -58981,7 +59032,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -58989,13 +59040,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -59442,7 +59494,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -59450,13 +59502,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -59762,7 +59815,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -59770,13 +59823,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -60041,7 +60095,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -60049,13 +60103,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -60296,7 +60351,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -60304,13 +60359,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -60616,7 +60672,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -60624,13 +60680,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -60903,7 +60960,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -60911,13 +60968,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -61225,7 +61283,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -61233,13 +61291,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -61504,7 +61563,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -61512,13 +61571,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -61759,7 +61819,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -61767,13 +61827,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -62079,7 +62140,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -62087,13 +62148,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -62334,7 +62396,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -62342,13 +62404,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -62654,7 +62717,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -62662,13 +62725,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -67969,7 +68033,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -67977,13 +68041,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -68289,7 +68354,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -68297,13 +68362,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -68567,7 +68633,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -68575,13 +68641,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -69651,7 +69718,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -69659,13 +69726,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
@@ -69972,7 +70040,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.fitting_consent_required
+                code: catalog.external_image_refused
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -69980,13 +70048,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+                type: https://docs.sellvex.com.br/problems/catalog.external_image_refused
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.external_image_refused`
             - `catalog.fitting_consent_required`
             - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
