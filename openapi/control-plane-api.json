@@ -1477,6 +1477,24 @@
         ],
         "type": "object"
       },
+      "ConversationsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppConversation"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
       "CourierSignup": {
         "additionalProperties": false,
         "properties": {
@@ -1651,6 +1669,35 @@
         "required": [
           "endpoint",
           "event_types"
+        ],
+        "type": "object"
+      },
+      "CreateLineInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "phone": {
+            "description": "The line's number, with the country code.",
+            "maxLength": 32,
+            "minLength": 10,
+            "type": "string"
+          },
+          "provider": {
+            "enum": [
+              "cloud",
+              "twilio",
+              "evolution",
+              "waha"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "phone"
         ],
         "type": "object"
       },
@@ -3243,6 +3290,24 @@
         ],
         "type": "object"
       },
+      "LinesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppLine"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
       "ListDeliveriesOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -3710,6 +3775,24 @@
         },
         "required": [
           "roles"
+        ],
+        "type": "object"
+      },
+      "MessagesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppMessage"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
         ],
         "type": "object"
       },
@@ -8481,6 +8564,165 @@
           "status",
           "created_at",
           "updated_at"
+        ],
+        "type": "object"
+      },
+      "WhatsAppConversation": {
+        "additionalProperties": false,
+        "properties": {
+          "cart_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "last_body": {
+            "type": "string"
+          },
+          "line_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "state": {},
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "line_id",
+          "contact",
+          "state",
+          "last_body",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "WhatsAppInboundOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "outcome": {
+            "enum": [
+              "answered",
+              "ignored",
+              "duplicate",
+              "off"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "type": "object"
+      },
+      "WhatsAppLine": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "provider": {
+            "enum": [
+              "cloud",
+              "twilio",
+              "evolution",
+              "waha"
+            ],
+            "type": "string"
+          },
+          "store_id": {
+            "description": "Absent for a line of the platform.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "provider",
+          "phone",
+          "label",
+          "active",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "WhatsAppLineCreated": {
+        "additionalProperties": false,
+        "properties": {
+          "inbound_path": {
+            "description": "Path, with the token, the provider posts the buyer's messages to. Shown this once.",
+            "type": "string"
+          },
+          "line": {
+            "$ref": "#/components/schemas/WhatsAppLine"
+          }
+        },
+        "required": [
+          "line",
+          "inbound_path"
+        ],
+        "type": "object"
+      },
+      "WhatsAppMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "in",
+              "out"
+            ],
+            "type": "string"
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "direction",
+          "body",
+          "created_at"
         ],
         "type": "object"
       },
@@ -20063,7 +20305,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -20081,7 +20323,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -20123,7 +20365,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -20260,7 +20502,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -20278,7 +20520,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -20356,7 +20598,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -20471,7 +20713,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -20489,7 +20731,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -20531,7 +20773,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -33165,7 +33407,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -33183,7 +33425,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -33225,7 +33467,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -33391,7 +33633,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -33409,7 +33651,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -33451,7 +33693,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -41947,6 +42189,950 @@
         "x-sellvex-scope": "platform"
       }
     },
+    "/v1/platform/whatsapp-conversations": {
+      "get": {
+        "operationId": "notifications.platformWhatsappConversations.list",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the WhatsApp conversations, newest first",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "notifications.templates.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      }
+    },
+    "/v1/platform/whatsapp-conversations/{conversation_id}/messages": {
+      "get": {
+        "operationId": "notifications.platformWhatsappMessages.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List every message of a WhatsApp conversation",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "notifications.templates.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      }
+    },
+    "/v1/platform/whatsapp-lines": {
+      "get": {
+        "operationId": "notifications.platformWhatsappLines.list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the WhatsApp lines that sell in conversations",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "notifications.templates.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      },
+      "post": {
+        "description": "The answer carries the inbound path with its token, shown this once: configure it as the provider's webhook. Sending uses the WhatsApp accounts already set in the integrations, the store's before the platform's.",
+        "operationId": "notifications.platformWhatsappLines.create",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLineInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatsAppLineCreated"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.idempotency_key_required",
+                  "detail": "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 400,
+                  "title": "Requisição malformada",
+                  "type": "https://docs.sellvex.com.br/problems/request.idempotency_key_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.idempotency_key_required`\n- `request.malformed`"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.body_too_large",
+                  "detail": "O corpo passa do limite da operação.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 413,
+                  "title": "Corpo grande demais",
+                  "type": "https://docs.sellvex.com.br/problems/request.body_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Corpo grande demais.** O corpo passa do limite da operação.\n\nCódigos possíveis (`code`):\n- `request.body_too_large`"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.unsupported_media_type",
+                  "detail": "Envie o corpo como application/json.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 415,
+                  "title": "Tipo de conteúdo não suportado",
+                  "type": "https://docs.sellvex.com.br/problems/request.unsupported_media_type"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Tipo de conteúdo não suportado.** Envie o corpo como application/json.\n\nCódigos possíveis (`code`):\n- `request.unsupported_media_type`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a WhatsApp line that sells in conversations",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "notifications.templates.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      }
+    },
+    "/v1/platform/whatsapp-lines/{line_id}": {
+      "delete": {
+        "operationId": "notifications.platformWhatsappLines.delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "line_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove a WhatsApp line with its conversations",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "notifications.templates.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      }
+    },
     "/v1/platform/whatsapp-settings": {
       "get": {
         "operationId": "identity.whatsappSettings.get",
@@ -46761,7 +47947,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `notifications.consent_required`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -46779,7 +47965,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -46821,7 +48007,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -59890,7 +61076,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -59908,7 +61094,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -60004,7 +61190,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -60146,7 +61332,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -60164,7 +61350,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -60224,7 +61410,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -60384,7 +61570,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -60402,7 +61588,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -60498,7 +61684,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -60629,7 +61815,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -60647,7 +61833,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -60707,7 +61893,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -60849,7 +62035,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -60867,7 +62053,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -60927,7 +62113,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -61087,7 +62273,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -61105,7 +62291,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -61201,7 +62387,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -61332,7 +62518,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
           },
           "404": {
             "content": {
@@ -61350,7 +62536,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -61410,7 +62596,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -69063,6 +70249,1055 @@
         "x-sellvex-scope": "store"
       }
     },
+    "/v1/stores/{store_id}/whatsapp-conversations": {
+      "get": {
+        "operationId": "notifications.whatsappConversations.list",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the WhatsApp conversations, newest first",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "notifications.templates.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/whatsapp-conversations/{conversation_id}/messages": {
+      "get": {
+        "operationId": "notifications.whatsappMessages.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List every message of a WhatsApp conversation",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "notifications.templates.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/whatsapp-lines": {
+      "get": {
+        "operationId": "notifications.whatsappLines.list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the WhatsApp lines that sell in conversations",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "notifications.templates.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      },
+      "post": {
+        "description": "The answer carries the inbound path with its token, shown this once: configure it as the provider's webhook. Sending uses the WhatsApp accounts already set in the integrations, the store's before the platform's.",
+        "operationId": "notifications.whatsappLines.create",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLineInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatsAppLineCreated"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.idempotency_key_required",
+                  "detail": "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 400,
+                  "title": "Requisição malformada",
+                  "type": "https://docs.sellvex.com.br/problems/request.idempotency_key_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.idempotency_key_required`\n- `request.malformed`"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.body_too_large",
+                  "detail": "O corpo passa do limite da operação.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 413,
+                  "title": "Corpo grande demais",
+                  "type": "https://docs.sellvex.com.br/problems/request.body_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Corpo grande demais.** O corpo passa do limite da operação.\n\nCódigos possíveis (`code`):\n- `request.body_too_large`"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.unsupported_media_type",
+                  "detail": "Envie o corpo como application/json.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 415,
+                  "title": "Tipo de conteúdo não suportado",
+                  "type": "https://docs.sellvex.com.br/problems/request.unsupported_media_type"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Tipo de conteúdo não suportado.** Envie o corpo como application/json.\n\nCódigos possíveis (`code`):\n- `request.unsupported_media_type`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.store_relocating",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/routing.store_relocating"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `routing.store_relocating`\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a WhatsApp line that sells in conversations",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "notifications.templates.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/whatsapp-lines/{line_id}": {
+      "delete": {
+        "operationId": "notifications.whatsappLines.delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "line_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.store_relocating",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/routing.store_relocating"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `routing.store_relocating`\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove a WhatsApp line with its conversations",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "notifications.templates.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
     "/v1/verifications": {
       "post": {
         "description": "Sends a single-use code to the e-mail, or to the phone by SMS or WhatsApp. At most the platform's number of codes per address per hour (429 identity.verification_rate_limited); a channel this installation cannot send by is 409 identity.verification_channel_unavailable; a provider that failed to take the code now is 503 identity.verification_unavailable with Retry-After.",
@@ -69517,6 +71752,434 @@
         "x-sellvex-latency-budget-p99-ms": 1000,
         "x-sellvex-max-database-queries": 2,
         "x-sellvex-performance-class": "control-plane",
+        "x-sellvex-replica-allowed": false
+      }
+    },
+    "/v1/whatsapp-inbound/{line_id}": {
+      "get": {
+        "description": "Meta checks the URL before posting: hub.verify_token must be the line's token, and the hub.challenge comes back as plain text.",
+        "operationId": "notifications.whatsappInbound.verify",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "line_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "token",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "hub.mode",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "hub.verify_token",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "hub.challenge",
+            "schema": {
+              "maxLength": 256,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "contentEncoding": "base64",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "Content-Type": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.consent_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.consent_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "summary": "Answer the Cloud API's webhook check",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 200,
+        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-performance-class": "webhook-ingestion",
+        "x-sellvex-replica-allowed": false
+      },
+      "post": {
+        "description": "Authenticated by the token of the line's inbound URL, not by a login. Reads the post of the line's provider (Cloud API, Twilio, Evolution or WAHA), keeps the message once, answers it with the catalogue, the cart or the Pix and keeps the answer. Off while notifications.whatsapp_commerce is off.",
+        "operationId": "notifications.whatsappInbound.receive",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "line_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "token",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Content-Type",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "contentMediaType": "application/octet-stream",
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatsAppInboundOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.malformed",
+                  "detail": "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 400,
+                  "title": "Requisição malformada",
+                  "type": "https://docs.sellvex.com.br/problems/request.malformed"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.malformed`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.consent_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.consent_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `notifications.consent_required`\n- `notifications.whatsapp_bad_token`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.delivery_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.delivery_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `notifications.delivery_not_found`\n- `notifications.device_not_found`\n- `notifications.template_not_found`\n- `notifications.whatsapp_line_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.concurrent_write",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.concurrent_write"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `notifications.concurrent_write`\n- `notifications.quota_exceeded`\n- `notifications.web_push_off`\n- `request.conflict`"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.body_too_large",
+                  "detail": "O corpo passa do limite da operação.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 413,
+                  "title": "Corpo grande demais",
+                  "type": "https://docs.sellvex.com.br/problems/request.body_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Corpo grande demais.** O corpo passa do limite da operação.\n\nCódigos possíveis (`code`):\n- `request.body_too_large`"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.unsupported_media_type",
+                  "detail": "Envie o corpo como application/json.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 415,
+                  "title": "Tipo de conteúdo não suportado",
+                  "type": "https://docs.sellvex.com.br/problems/request.unsupported_media_type"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Tipo de conteúdo não suportado.** Envie o corpo como application/json.\n\nCódigos possíveis (`code`):\n- `request.unsupported_media_type`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "notifications.invalid_delivery",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/notifications.invalid_delivery"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `notifications.invalid_delivery`\n- `notifications.invalid_device`\n- `notifications.invalid_template`\n- `notifications.invalid_whatsapp_line`\n- `notifications.missing_variable`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "summary": "Receive a buyer's WhatsApp message",
+        "tags": [
+          "notifications"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 200,
+        "x-sellvex-max-database-queries": 60,
+        "x-sellvex-performance-class": "webhook-ingestion",
         "x-sellvex-replica-allowed": false
       }
     }
