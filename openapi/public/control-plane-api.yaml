@@ -79,7 +79,7 @@ components:
       additionalProperties: false
       properties:
         image:
-          description: "With upload: a PNG, JPEG or WebP data URL, shrunk by the browser."
+          description: "With upload: a PNG, JPEG or WebP data URL, shrunk by the browser. With icon: JSON {set,name,fg,bg}; with emoji: JSON {emoji,bg}."
           maxLength: 280000
           type: string
         mode:
@@ -89,6 +89,8 @@ components:
             - gravatar
             - initials
             - upload
+            - icon
+            - emoji
           type: string
       required:
         - mode
