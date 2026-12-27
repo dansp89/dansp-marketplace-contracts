@@ -14703,6 +14703,15 @@
             "format": "int64",
             "type": "integer"
           },
+          "guarantee": {
+            "description": "\"Compra garantida\": an order that did not arrive or arrived different from the listing is refunded through the dispute. Off unless the platform turned returns.purchase_guarantee on.",
+            "type": "boolean"
+          },
+          "guarantee_window_hours": {
+            "description": "How long after the delivery the guarantee lasts; 0 while it is off.",
+            "format": "int64",
+            "type": "integer"
+          },
           "max_buyer_evidence": {
             "description": "How many files the buyer attaches to one dispute.",
             "format": "int64",
@@ -14741,7 +14750,9 @@
           "auto_resolve",
           "max_buyer_evidence",
           "min_reason_length",
-          "max_reason_length"
+          "max_reason_length",
+          "guarantee",
+          "guarantee_window_hours"
         ],
         "type": "object"
       },
