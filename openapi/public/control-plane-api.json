@@ -12458,7 +12458,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -12476,7 +12476,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {
@@ -12696,7 +12696,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -12714,7 +12714,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "413": {
             "content": {
@@ -12972,7 +12972,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -12990,7 +12990,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "413": {
             "content": {
@@ -14422,7 +14422,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -14440,7 +14440,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {
@@ -14635,7 +14635,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -14653,7 +14653,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {
@@ -16735,7 +16735,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -16753,7 +16753,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {
@@ -16973,7 +16973,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -16991,7 +16991,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "413": {
             "content": {
@@ -17249,7 +17249,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -17267,7 +17267,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "413": {
             "content": {
@@ -17517,7 +17517,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -17535,7 +17535,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {
@@ -17756,7 +17756,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -17774,7 +17774,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {
@@ -21070,7 +21070,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -21088,7 +21088,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {
@@ -21270,7 +21270,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -21288,7 +21288,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {
@@ -21508,7 +21508,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -21526,7 +21526,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "413": {
             "content": {
@@ -21774,7 +21774,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `edge.hostname_unknown`\n- `request.not_found`\n- `stores.application_not_found`\n- `stores.contact_message_not_found`\n- `stores.store_not_found`\n- `stores.warning_not_found`"
           },
           "409": {
             "content": {
@@ -21792,7 +21792,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `edge.hostname_taken`\n- `edge.invalid_hostname`\n- `edge.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`\n- `stores.application_locked`\n- `stores.application_not_in_review`\n- `stores.branding_media_not_ready`\n- `stores.concurrent_modification`\n- `stores.contact_rate_limited`\n- `stores.invalid_transition`\n- `stores.onboarding_policy_is_managed`\n- `stores.store_unavailable`\n- `stores.verification_criteria_unmet`\n- `stores.verification_not_pending`\n- `stores.verification_off`\n- `stores.warning_closed`\n- `stores.warning_pending`\n- `stores.warning_required`"
           },
           "421": {
             "content": {

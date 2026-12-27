@@ -13190,6 +13190,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -13218,6 +13219,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:
@@ -13427,6 +13434,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -13456,6 +13464,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "413":
           content:
             application/problem+json:
@@ -13702,6 +13716,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -13731,6 +13746,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "413":
           content:
             application/problem+json:
@@ -15148,6 +15169,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -15176,6 +15198,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:
@@ -15362,6 +15390,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -15390,6 +15419,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:
@@ -17438,6 +17473,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -17466,6 +17502,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:
@@ -17675,6 +17717,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -17704,6 +17747,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "413":
           content:
             application/problem+json:
@@ -17950,6 +17999,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -17979,6 +18029,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "413":
           content:
             application/problem+json:
@@ -18221,6 +18277,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -18250,6 +18307,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:
@@ -18462,6 +18525,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -18491,6 +18555,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:
@@ -21672,6 +21742,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -21701,6 +21772,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:
@@ -21880,6 +21957,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -21908,6 +21986,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:
@@ -22117,6 +22201,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -22146,6 +22231,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "413":
           content:
             application/problem+json:
@@ -22386,6 +22477,7 @@ paths:
             - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
+            - `stores.warning_not_found`
         "409":
           content:
             application/problem+json:
@@ -22415,6 +22507,12 @@ paths:
             - `stores.invalid_transition`
             - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
+            - `stores.verification_criteria_unmet`
+            - `stores.verification_not_pending`
+            - `stores.verification_off`
+            - `stores.warning_closed`
+            - `stores.warning_pending`
+            - `stores.warning_required`
         "421":
           content:
             application/problem+json:

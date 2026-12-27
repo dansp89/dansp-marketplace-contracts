@@ -4509,6 +4509,77 @@
       ]
     },
     {
+      "module": "stores",
+      "type": "verification.changed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.verification.changed.v1",
+      "payload": [
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "recipient",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "stores",
+      "type": "warning.changed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.warning.changed.v1",
+      "payload": [
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "warning_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "reason_code",
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "deadline",
+          "type": "timestamp"
+        },
+        {
+          "name": "recipient",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
       "module": "tax",
       "type": "invoice_fee.charged",
       "version": 1,
