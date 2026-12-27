@@ -1672,7 +1672,7 @@
         ],
         "type": "object"
       },
-      "CreateLineInputBody": {
+      "CreateLineBody": {
         "additionalProperties": false,
         "properties": {
           "label": {
@@ -42736,7 +42736,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateLineInputBody"
+                "$ref": "#/components/schemas/CreateLineBody"
               }
             }
           },
@@ -70254,6 +70254,15 @@
         "operationId": "notifications.whatsappConversations.list",
         "parameters": [
           {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
             "explode": false,
             "in": "query",
             "name": "limit",
@@ -70457,6 +70466,15 @@
         "parameters": [
           {
             "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
             "name": "conversation_id",
             "required": true,
             "schema": {
@@ -70654,6 +70672,17 @@
     "/v1/stores/{store_id}/whatsapp-lines": {
       "get": {
         "operationId": "notifications.whatsappLines.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -70853,13 +70882,22 @@
               "minLength": 1,
               "type": "string"
             }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateLineInputBody"
+                "$ref": "#/components/schemas/CreateLineBody"
               }
             }
           },
@@ -71109,6 +71147,15 @@
       "delete": {
         "operationId": "notifications.whatsappLines.delete",
         "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
           {
             "in": "path",
             "name": "line_id",
