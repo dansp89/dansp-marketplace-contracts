@@ -20066,7 +20066,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -20311,7 +20311,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -20492,7 +20492,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -20761,7 +20761,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -22237,7 +22237,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -22492,7 +22492,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -22740,7 +22740,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -23363,7 +23363,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -23533,7 +23533,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -23703,7 +23703,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -23950,7 +23950,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -24130,7 +24130,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -24386,7 +24386,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -24642,7 +24642,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -24898,7 +24898,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -25154,7 +25154,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -25374,7 +25374,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -25584,7 +25584,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -33402,7 +33402,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -33655,7 +33655,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -37492,7 +37492,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -37689,7 +37689,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -39569,7 +39569,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -39813,7 +39813,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -40004,7 +40004,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -40198,7 +40198,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -40458,7 +40458,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -43292,7 +43292,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -45454,7 +45454,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -46056,7 +46056,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -46242,7 +46242,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -46696,7 +46696,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -46940,7 +46940,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -52410,7 +52410,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -52656,7 +52656,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -61150,7 +61150,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -61424,7 +61424,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -61634,7 +61634,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -61919,7 +61919,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -62214,7 +62214,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -64864,7 +64864,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -65140,7 +65140,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -65382,7 +65382,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -65595,7 +65595,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -65883,7 +65883,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -66122,7 +66122,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -66361,7 +66361,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -66571,7 +66571,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -66784,7 +66784,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.delivery_photo_required`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {

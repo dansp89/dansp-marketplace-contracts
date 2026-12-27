@@ -11069,6 +11069,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -11333,6 +11334,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -16559,6 +16561,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -16843,6 +16846,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -17069,6 +17073,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -17369,6 +17374,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -20010,6 +20016,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -20295,6 +20302,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -20546,6 +20554,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -20772,6 +20781,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -21065,6 +21075,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -21318,6 +21329,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -21571,6 +21583,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -21797,6 +21810,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
@@ -22023,6 +22037,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `dispatch.courier_rating_invalid`
+            - `dispatch.delivery_photo_required`
             - `dispatch.invalid_area`
             - `dispatch.invalid_courier_dispute`
             - `dispatch.invalid_failure`
