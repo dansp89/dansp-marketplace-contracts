@@ -939,6 +939,200 @@
       ]
     },
     {
+      "module": "digital",
+      "type": "grant.issued",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.digital.grant.issued.v1",
+      "payload": [
+        {
+          "name": "grant_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "digital_product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid",
+          "optional": true
+        },
+        {
+          "name": "buyer_actor",
+          "type": "string"
+        },
+        {
+          "name": "product_title",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "available_at",
+          "type": "timestamp"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "digital",
+      "type": "grant.revoked",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.digital.grant.revoked.v1",
+      "payload": [
+        {
+          "name": "grant_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "digital_product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid",
+          "optional": true
+        },
+        {
+          "name": "buyer_actor",
+          "type": "string"
+        },
+        {
+          "name": "product_title",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "available_at",
+          "type": "timestamp"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "digital",
+      "type": "license.activated",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.digital.license.activated.v1",
+      "payload": [
+        {
+          "name": "license_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "digital_product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "activation_id",
+          "type": "uuid"
+        },
+        {
+          "name": "device_label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "platform",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "activations",
+          "type": "integer"
+        },
+        {
+          "name": "seats",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "module": "digital",
+      "type": "license.deactivated",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.digital.license.deactivated.v1",
+      "payload": [
+        {
+          "name": "license_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "digital_product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "activation_id",
+          "type": "uuid"
+        },
+        {
+          "name": "device_label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "platform",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "activations",
+          "type": "integer"
+        },
+        {
+          "name": "seats",
+          "type": "integer"
+        }
+      ]
+    },
+    {
       "module": "dispatch",
       "type": "courier_dispute.opened",
       "version": 1,
