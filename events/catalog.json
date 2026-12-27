@@ -1524,6 +1524,38 @@
       ]
     },
     {
+      "module": "i18n",
+      "type": "translation.published",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.i18n.translation.published.v1",
+      "payload": [
+        {
+          "name": "translation_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "entity_kind",
+          "type": "string"
+        },
+        {
+          "name": "entity_id",
+          "type": "string"
+        },
+        {
+          "name": "field",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "module": "identity",
       "type": "impersonation.started",
       "version": 1,
