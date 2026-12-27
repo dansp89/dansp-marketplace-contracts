@@ -32873,6 +32873,26 @@
       "post": {
         "description": "A página da live conta quem assiste, os cliques nos produtos fixados e as adições ao carrinho. Só soma contadores; nada do visitante é guardado.",
         "operationId": "storefront.lives.track",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "live_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -32904,6 +32924,24 @@
               }
             },
             "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.malformed`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/request.not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `request.not_found`"
           },
           "413": {
             "content": {
