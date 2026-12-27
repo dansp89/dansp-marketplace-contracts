@@ -2044,6 +2044,135 @@ components:
         - priority
         - outcome
       type: object
+    CounterSale:
+      additionalProperties: false
+      properties:
+        actor_id:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        currency:
+          type: string
+        id:
+          format: uuid
+          type: string
+        lines:
+          items:
+            $ref: "#/components/schemas/CounterSaleLine"
+          type:
+            - array
+            - "null"
+        note:
+          type: string
+        payment_method:
+          enum:
+            - cash
+            - pix
+            - card
+            - other
+          type: string
+        total_minor:
+          format: int64
+          type: integer
+      required:
+        - id
+        - payment_method
+        - total_minor
+        - currency
+        - note
+        - actor_id
+        - created_at
+        - lines
+      type: object
+    CounterSaleInputBody:
+      additionalProperties: false
+      properties:
+        lines:
+          items:
+            $ref: "#/components/schemas/CounterSaleItemInput"
+          maxItems: 100
+          minItems: 1
+          type:
+            - array
+            - "null"
+        note:
+          maxLength: 500
+          type: string
+        payment_method:
+          enum:
+            - cash
+            - pix
+            - card
+            - other
+          type: string
+      required:
+        - payment_method
+        - lines
+      type: object
+    CounterSaleItemInput:
+      additionalProperties: false
+      properties:
+        quantity:
+          format: int64
+          maximum: 1000000
+          minimum: 1
+          type: integer
+        unit_price_minor:
+          description: Preço cobrado, em centavos.
+          format: int64
+          maximum: 10000000000
+          minimum: 0
+          type: integer
+        variant_id:
+          format: uuid
+          type: string
+      required:
+        - variant_id
+        - quantity
+        - unit_price_minor
+      type: object
+    CounterSaleLine:
+      additionalProperties: false
+      properties:
+        quantity:
+          format: int64
+          type: integer
+        sku:
+          type: string
+        title:
+          type: string
+        unit_price_minor:
+          format: int64
+          type: integer
+        variant_id:
+          format: uuid
+          type: string
+        warehouse_id:
+          format: uuid
+          type: string
+      required:
+        - variant_id
+        - warehouse_id
+        - sku
+        - title
+        - quantity
+        - unit_price_minor
+      type: object
+    CounterSalesOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/CounterSale"
+          type:
+            - array
+            - "null"
+        next_cursor:
+          type: string
+      required:
+        - items
+      type: object
     CouponInputBody:
       additionalProperties: false
       properties:
@@ -23930,6 +24059,481 @@ paths:
       x-sellvex-permission: catalog.products.write
       x-sellvex-replica-allowed: false
       x-sellvex-scope: store
+  /v1/stores/{store_id}/counter-sales:
+    get:
+      operationId: inventory.counterSales.list
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: cursor
+          schema:
+            maxLength: 512
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CounterSalesOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: inventory.reservation_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/inventory.reservation_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `inventory.reservation_not_found`
+            - `inventory.warehouse_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: inventory.below_reserved
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/inventory.below_reserved
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `inventory.below_reserved`
+            - `inventory.counter_sale_disabled`
+            - `inventory.insufficient_stock`
+            - `inventory.no_warehouse_for_return`
+            - `inventory.reference_reused`
+            - `inventory.reservation_expired`
+            - `inventory.reservation_not_active`
+            - `inventory.reservation_policy_undefined`
+            - `inventory.warehouse_inactive`
+            - `request.conflict`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: inventory.invalid_adjustment
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/inventory.invalid_adjustment
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `inventory.invalid_adjustment`
+            - `inventory.invalid_allocation_strategy`
+            - `inventory.invalid_counter_sale`
+            - `inventory.invalid_reservation`
+            - `inventory.invalid_warehouse`
+            - `inventory.unknown_variant`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List counter sales
+      tags:
+        - inventory
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 4
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: inventory.counter_sales.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
+    post:
+      description: "Venda no balcão (PDV simples): cada item sai do mesmo estoque da loja online, na mesma transação; um item sem estoque recusa a venda inteira. Precisa da chave inventory.counter_sale_enabled."
+      operationId: inventory.counterSales.create
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CounterSaleInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CounterSale"
+          description: Created
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: inventory.reservation_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/inventory.reservation_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `inventory.reservation_not_found`
+            - `inventory.warehouse_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: inventory.below_reserved
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/inventory.below_reserved
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `inventory.below_reserved`
+            - `inventory.counter_sale_disabled`
+            - `inventory.insufficient_stock`
+            - `inventory.no_warehouse_for_return`
+            - `inventory.reference_reused`
+            - `inventory.reservation_expired`
+            - `inventory.reservation_not_active`
+            - `inventory.reservation_policy_undefined`
+            - `inventory.warehouse_inactive`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: inventory.invalid_adjustment
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/inventory.invalid_adjustment
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `inventory.invalid_adjustment`
+            - `inventory.invalid_allocation_strategy`
+            - `inventory.invalid_counter_sale`
+            - `inventory.invalid_reservation`
+            - `inventory.invalid_warehouse`
+            - `inventory.unknown_variant`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Sell at the counter
+      tags:
+        - inventory
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 24
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: inventory.counter_sales.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
   /v1/stores/{store_id}/media:
     get:
       operationId: media.objects.list
@@ -38460,6 +39064,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `inventory.below_reserved`
+            - `inventory.counter_sale_disabled`
             - `inventory.insufficient_stock`
             - `inventory.no_warehouse_for_return`
             - `inventory.reference_reused`
@@ -38506,6 +39111,7 @@ paths:
             Códigos possíveis (`code`):
             - `inventory.invalid_adjustment`
             - `inventory.invalid_allocation_strategy`
+            - `inventory.invalid_counter_sale`
             - `inventory.invalid_reservation`
             - `inventory.invalid_warehouse`
             - `inventory.unknown_variant`
@@ -40307,6 +40913,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `inventory.below_reserved`
+            - `inventory.counter_sale_disabled`
             - `inventory.insufficient_stock`
             - `inventory.no_warehouse_for_return`
             - `inventory.reference_reused`
@@ -40387,6 +40994,7 @@ paths:
             Códigos possíveis (`code`):
             - `inventory.invalid_adjustment`
             - `inventory.invalid_allocation_strategy`
+            - `inventory.invalid_counter_sale`
             - `inventory.invalid_reservation`
             - `inventory.invalid_warehouse`
             - `inventory.unknown_variant`
@@ -40550,6 +41158,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `inventory.below_reserved`
+            - `inventory.counter_sale_disabled`
             - `inventory.insufficient_stock`
             - `inventory.no_warehouse_for_return`
             - `inventory.reference_reused`
@@ -40596,6 +41205,7 @@ paths:
             Códigos possíveis (`code`):
             - `inventory.invalid_adjustment`
             - `inventory.invalid_allocation_strategy`
+            - `inventory.invalid_counter_sale`
             - `inventory.invalid_reservation`
             - `inventory.invalid_warehouse`
             - `inventory.unknown_variant`
@@ -40775,6 +41385,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `inventory.below_reserved`
+            - `inventory.counter_sale_disabled`
             - `inventory.insufficient_stock`
             - `inventory.no_warehouse_for_return`
             - `inventory.reference_reused`
@@ -40856,6 +41467,7 @@ paths:
             Códigos possíveis (`code`):
             - `inventory.invalid_adjustment`
             - `inventory.invalid_allocation_strategy`
+            - `inventory.invalid_counter_sale`
             - `inventory.invalid_reservation`
             - `inventory.invalid_warehouse`
             - `inventory.unknown_variant`
@@ -41045,6 +41657,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `inventory.below_reserved`
+            - `inventory.counter_sale_disabled`
             - `inventory.insufficient_stock`
             - `inventory.no_warehouse_for_return`
             - `inventory.reference_reused`
@@ -41126,6 +41739,7 @@ paths:
             Códigos possíveis (`code`):
             - `inventory.invalid_adjustment`
             - `inventory.invalid_allocation_strategy`
+            - `inventory.invalid_counter_sale`
             - `inventory.invalid_reservation`
             - `inventory.invalid_warehouse`
             - `inventory.unknown_variant`
@@ -41296,6 +41910,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `inventory.below_reserved`
+            - `inventory.counter_sale_disabled`
             - `inventory.insufficient_stock`
             - `inventory.no_warehouse_for_return`
             - `inventory.reference_reused`
@@ -41342,6 +41957,7 @@ paths:
             Códigos possíveis (`code`):
             - `inventory.invalid_adjustment`
             - `inventory.invalid_allocation_strategy`
+            - `inventory.invalid_counter_sale`
             - `inventory.invalid_reservation`
             - `inventory.invalid_warehouse`
             - `inventory.unknown_variant`
