@@ -61735,5 +61735,7 @@ tags:
     x-displayName: Risco
   - name: health
     x-displayName: Saúde do serviço
+  - name: partners
+    x-displayName: Sócios e investidores
   - name: storefront
     x-displayName: Vitrine
