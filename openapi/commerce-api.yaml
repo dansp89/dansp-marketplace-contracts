@@ -947,6 +947,73 @@ components:
       required:
         - answer
       type: object
+    ApparelFitting:
+      additionalProperties: false
+      properties:
+        content_type:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        expires_at:
+          description: Quando foto e imagem são apagadas; ausente quando nada foi guardado.
+          format: date-time
+          type: string
+        id:
+          format: uuid
+          type: string
+        image:
+          description: A imagem gerada, em base64.
+          type: string
+        product_id:
+          format: uuid
+          type: string
+        provider:
+          type: string
+        store_id:
+          format: uuid
+          type: string
+        stored:
+          description: "false: nada foi guardado e esta resposta é a única cópia."
+          type: boolean
+      required:
+        - id
+        - store_id
+        - product_id
+        - image
+        - content_type
+        - provider
+        - created_at
+        - stored
+      type: object
+    ApparelFittingBody:
+      additionalProperties: false
+      properties:
+        consent:
+          description: O comprador leu e aceitou o envio da foto ao provedor. Sem true, a prova é recusada.
+          type: boolean
+        photo:
+          description: A foto do comprador, JPEG, PNG ou WebP de até 5 MB, em base64.
+          maxLength: 7000000
+          type: string
+      required:
+        - photo
+        - consent
+      type: object
+    ApparelFittingSettings:
+      additionalProperties: false
+      properties:
+        available:
+          description: A loja tem o provador, o modo roupa e um provedor.
+          type: boolean
+        retention_minutes:
+          description: Por quantos minutos foto e imagem ficam guardadas; 0 não guarda nada.
+          format: int64
+          type: integer
+      required:
+        - available
+        - retention_minutes
+      type: object
     Applied:
       additionalProperties: false
       properties:
@@ -11079,6 +11146,419 @@ paths:
       x-sellvex-permission: reviews.favorites.write
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
+  /v1/my-fittings/{fitting_id}:
+    delete:
+      operationId: catalog.myFittings.delete
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: fitting_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.fitting_no_buyer
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
+            - `catalog.invalid_category`
+            - `catalog.product_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_duplicate
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_duplicate
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_duplicate`
+            - `catalog.attribute_limit`
+            - `catalog.attributes_disabled`
+            - `catalog.attributes_unavailable`
+            - `catalog.bulk_unavailable`
+            - `catalog.category_cycle`
+            - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
+            - `catalog.invalid_category`
+            - `catalog.invalid_transition`
+            - `catalog.product_archived`
+            - `catalog.product_has_no_variants`
+            - `catalog.seo_disabled`
+            - `catalog.sku_taken`
+            - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.fitting_consent_required
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
+            - `catalog.invalid_attribute`
+            - `catalog.invalid_category`
+            - `catalog.invalid_import_file`
+            - `catalog.invalid_product`
+            - `catalog.invalid_registration`
+            - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
+            - `catalog.invalid_variant`
+            - `catalog.too_many_import_rows`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Delete my photo and the generated image now
+      tags:
+        - catalog
+      x-sellvex-actor-types:
+        - customer
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 2
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: catalog.fittings.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+    get:
+      operationId: catalog.myFittings.get
+      parameters:
+        - in: path
+          name: fitting_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApparelFitting"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.fitting_no_buyer
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
+            - `catalog.invalid_category`
+            - `catalog.product_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_duplicate
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_duplicate
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_duplicate`
+            - `catalog.attribute_limit`
+            - `catalog.attributes_disabled`
+            - `catalog.attributes_unavailable`
+            - `catalog.bulk_unavailable`
+            - `catalog.category_cycle`
+            - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
+            - `catalog.invalid_category`
+            - `catalog.invalid_transition`
+            - `catalog.product_archived`
+            - `catalog.product_has_no_variants`
+            - `catalog.seo_disabled`
+            - `catalog.sku_taken`
+            - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.fitting_consent_required
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
+            - `catalog.invalid_attribute`
+            - `catalog.invalid_category`
+            - `catalog.invalid_import_file`
+            - `catalog.invalid_product`
+            - `catalog.invalid_registration`
+            - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
+            - `catalog.invalid_variant`
+            - `catalog.too_many_import_rows`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Read my apparel try-on, while it is kept
+      tags:
+        - catalog
+      x-sellvex-actor-types:
+        - customer
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 1
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: catalog.fittings.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
   /v1/my-purchases/{order_id}/attachments:
     post:
       description: "The buyer declares a file about one of its orders — a JPEG, PNG or WebP picture or a PDF, at most 10 MB — and receives a short-lived URL to PUT the bytes to, then finalizes it. The file is the buyer's and the order's: the buyer, the order's store and the platform read it. An order holds at most 20 of its buyer's files; a dispute and the conversation accept 10 each. Another buyer's order answers 404."
@@ -19566,12 +20046,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -19580,6 +20060,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -19600,6 +20081,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -19626,6 +20108,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -19641,7 +20126,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -19649,13 +20134,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -21226,6 +21713,218 @@ paths:
       x-sellvex-max-database-queries: 10
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: alerts.mine.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
+  /v1/storefronts/{store_id}/apparel-fitting-settings:
+    get:
+      operationId: catalog.myFittings.settings
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApparelFittingSettings"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.fitting_no_buyer
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
+            - `catalog.invalid_category`
+            - `catalog.product_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_duplicate
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_duplicate
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_duplicate`
+            - `catalog.attribute_limit`
+            - `catalog.attributes_disabled`
+            - `catalog.attributes_unavailable`
+            - `catalog.bulk_unavailable`
+            - `catalog.category_cycle`
+            - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
+            - `catalog.invalid_category`
+            - `catalog.invalid_transition`
+            - `catalog.product_archived`
+            - `catalog.product_has_no_variants`
+            - `catalog.seo_disabled`
+            - `catalog.sku_taken`
+            - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
+            - `request.conflict`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.fitting_consent_required
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
+            - `catalog.invalid_attribute`
+            - `catalog.invalid_category`
+            - `catalog.invalid_import_file`
+            - `catalog.invalid_product`
+            - `catalog.invalid_registration`
+            - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
+            - `catalog.invalid_variant`
+            - `catalog.too_many_import_rows`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Whether the store offers apparel try-on by photo, and for how long it keeps the photo
+      tags:
+        - catalog
+      x-sellvex-actor-types:
+        - customer
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 8
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: catalog.fittings.read
       x-sellvex-replica-allowed: false
       x-sellvex-scope: store
   /v1/storefronts/{store_id}/carts:
@@ -22843,6 +23542,294 @@ paths:
       x-sellvex-performance-class: public-read
       x-sellvex-replica-allowed: true
       x-sellvex-replica-max-lag-ms: 5000
+  /v1/storefronts/{store_id}/products/{product_id}/apparel-fittings:
+    post:
+      description: O comprador consente e envia a foto; o provedor configurado gera a imagem vestindo a peça. Com prazo zero (o padrão) nada é guardado. Recusada com catalog.fitting_consent_required, catalog.tryon_disabled, catalog.tryon_mode_disabled, catalog.fitting_not_apparel ou catalog.fitting_provider_unavailable.
+      operationId: catalog.myFittings.create
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApparelFittingBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApparelFitting"
+          description: Created
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.fitting_no_buyer
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
+            - `catalog.invalid_category`
+            - `catalog.product_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.attribute_duplicate
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/catalog.attribute_duplicate
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `catalog.attribute_duplicate`
+            - `catalog.attribute_limit`
+            - `catalog.attributes_disabled`
+            - `catalog.attributes_unavailable`
+            - `catalog.bulk_unavailable`
+            - `catalog.category_cycle`
+            - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
+            - `catalog.invalid_category`
+            - `catalog.invalid_transition`
+            - `catalog.product_archived`
+            - `catalog.product_has_no_variants`
+            - `catalog.seo_disabled`
+            - `catalog.sku_taken`
+            - `catalog.too_many_images`
+            - `catalog.tryon_disabled`
+            - `catalog.tryon_mode_disabled`
+            - `catalog.tryon_unavailable`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: catalog.fitting_consent_required
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
+            - `catalog.invalid_attribute`
+            - `catalog.invalid_category`
+            - `catalog.invalid_import_file`
+            - `catalog.invalid_product`
+            - `catalog.invalid_registration`
+            - `catalog.invalid_transition`
+            - `catalog.invalid_tryon`
+            - `catalog.invalid_variant`
+            - `catalog.too_many_import_rows`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Try a garment on my photo
+      tags:
+        - catalog
+      x-sellvex-actor-types:
+        - customer
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 16
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: catalog.fittings.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
   /v1/storefronts/{store_id}/products/{product_id}/questions:
     get:
       description: What shoppers asked about the product and the store answered, newest answer first. Questions waiting for an answer, refused or withdrawn never appear, and neither does who asked.
@@ -33166,12 +34153,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -33180,6 +34167,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -33200,6 +34188,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -33226,6 +34215,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -33258,7 +34250,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -33266,13 +34258,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -33375,12 +34369,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -33389,6 +34383,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -33409,6 +34404,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -33435,6 +34431,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -33467,7 +34466,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -33475,13 +34474,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -33615,12 +34616,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -33629,6 +34630,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -33649,6 +34651,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -33675,6 +34678,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -33742,7 +34748,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -33750,13 +34756,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -33867,12 +34875,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -33881,6 +34889,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -33901,6 +34910,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -33927,6 +34937,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -33959,7 +34972,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -33967,13 +34980,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -34113,12 +35128,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -34127,6 +35142,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -34147,6 +35163,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -34173,6 +35190,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -34240,7 +35260,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -34248,13 +35268,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -34387,12 +35409,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -34401,6 +35423,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -34421,6 +35444,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -34447,6 +35471,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -34480,7 +35507,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -34488,13 +35515,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -34636,12 +35665,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -34650,6 +35679,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -34670,6 +35700,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -34696,6 +35727,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -34763,7 +35797,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -34771,13 +35805,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -43416,12 +44452,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -43430,6 +44466,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -43450,6 +44487,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -43476,6 +44514,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -43508,7 +44549,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -43516,13 +44557,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -43657,12 +44700,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -43671,6 +44714,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -43691,6 +44735,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -43717,6 +44762,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -43784,7 +44832,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -43792,13 +44840,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -43903,12 +44953,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -43917,6 +44967,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -43937,6 +44988,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -43963,6 +45015,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -43995,7 +45050,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -44003,13 +45058,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -44135,12 +45192,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -44149,6 +45206,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -44169,6 +45227,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -44195,6 +45254,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -44227,7 +45289,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -44235,13 +45297,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -44379,12 +45443,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -44393,6 +45457,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -44413,6 +45478,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -44439,6 +45505,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -44506,7 +45575,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -44514,13 +45583,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -44657,12 +45728,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -44671,6 +45742,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -44691,6 +45763,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -44717,6 +45790,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -44784,7 +45860,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -44792,13 +45868,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -44919,12 +45997,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -44933,6 +46011,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -44953,6 +46032,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -44979,6 +46059,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -45011,7 +46094,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -45019,13 +46102,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -45169,12 +46254,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -45183,6 +46268,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -45203,6 +46289,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -45229,6 +46316,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -45296,7 +46386,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -45304,13 +46394,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -45451,12 +46543,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -45465,6 +46557,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -45485,6 +46578,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -45511,6 +46605,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -45544,7 +46641,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -45552,13 +46649,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -45669,12 +46768,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -45683,6 +46782,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -45703,6 +46803,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -45729,6 +46830,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -45761,7 +46865,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -45769,13 +46873,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -45915,12 +47021,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -45929,6 +47035,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -45949,6 +47056,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -45975,6 +47083,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -46042,7 +47153,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -46050,13 +47161,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -46199,12 +47312,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -46213,6 +47326,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -46233,6 +47347,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -46259,6 +47374,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -46326,7 +47444,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -46334,13 +47452,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -46483,12 +47603,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -46497,6 +47617,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -46517,6 +47638,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -46543,6 +47665,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -46610,7 +47735,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -46618,13 +47743,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -46767,12 +47894,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -46781,6 +47908,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -46801,6 +47929,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -46827,6 +47956,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -46894,7 +48026,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -46902,13 +48034,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -47049,12 +48183,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -47063,6 +48197,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -47083,6 +48218,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -47109,6 +48245,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -47142,7 +48281,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -47150,13 +48289,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -47487,12 +48628,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -47501,6 +48642,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -47521,6 +48663,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -47547,6 +48690,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -47580,7 +48726,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -47588,13 +48734,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -47704,12 +48852,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -47718,6 +48866,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -47738,6 +48887,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -47764,6 +48914,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -47796,7 +48949,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -47804,13 +48957,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -47950,12 +49105,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -47964,6 +49119,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -47984,6 +49140,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -48010,6 +49167,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -48077,7 +49237,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -48085,13 +49245,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -48232,12 +49394,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -48246,6 +49408,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -48266,6 +49429,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -48292,6 +49456,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -48325,7 +49492,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -48333,13 +49500,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
@@ -48481,12 +49650,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: catalog.fitting_no_buyer
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_no_buyer
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -48495,6 +49664,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `catalog.fitting_no_buyer`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -48515,6 +49685,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `catalog.attribute_not_found`
+            - `catalog.fitting_not_found`
             - `catalog.invalid_category`
             - `catalog.product_not_found`
             - `request.not_found`
@@ -48541,6 +49712,9 @@ paths:
             - `catalog.bulk_unavailable`
             - `catalog.category_cycle`
             - `catalog.concurrent_modification`
+            - `catalog.fitting_not_apparel`
+            - `catalog.fitting_provider_failed`
+            - `catalog.fitting_provider_unavailable`
             - `catalog.invalid_category`
             - `catalog.invalid_transition`
             - `catalog.product_archived`
@@ -48608,7 +49782,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: catalog.invalid_attribute
+                code: catalog.fitting_consent_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -48616,13 +49790,15 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/catalog.invalid_attribute
+                type: https://docs.sellvex.com.br/problems/catalog.fitting_consent_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `catalog.fitting_consent_required`
+            - `catalog.fitting_invalid_photo`
             - `catalog.invalid_attribute`
             - `catalog.invalid_category`
             - `catalog.invalid_import_file`
