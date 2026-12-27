@@ -4218,6 +4218,14 @@ components:
           maximum: 5
           minimum: 1
           type: integer
+        photo_media_ids:
+          description: "Photos: files you attached to the reviewed order (media.myAttachments.create). Shown with sensitive regions hidden, once the review is published. Only where the store has reviews.photos on."
+          items:
+            type: string
+          maxItems: 10
+          type:
+            - array
+            - "null"
         product_id:
           description: The product reviewed. Either this or variant_id.
           format: uuid
@@ -5888,8 +5896,17 @@ components:
         delivery_rating:
           description: A loja pede a nota da entrega, de 1 a 5, além da nota do produto (reviews.delivery_rating).
           type: boolean
+        max_photos:
+          description: Quantas fotos uma avaliação leva.
+          format: int64
+          type: integer
+        photos:
+          description: A loja aceita fotos na avaliação (reviews.photos).
+          type: boolean
       required:
         - delivery_rating
+        - photos
+        - max_photos
       type: object
     SearchHit:
       additionalProperties: false
@@ -6810,6 +6827,66 @@ components:
         - rating_hundredths
         - dispute_lost_rate_bp
         - dispute_unanswered_rate_bp
+      type: object
+    StorefrontReview:
+      additionalProperties: false
+      properties:
+        body:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        delivery_rating:
+          format: int64
+          maximum: 5
+          minimum: 1
+          type: integer
+        id:
+          format: uuid
+          type: string
+        photos:
+          items:
+            $ref: "#/components/schemas/StorefrontReviewPhoto"
+          type:
+            - array
+            - "null"
+        rating:
+          format: int64
+          maximum: 5
+          minimum: 1
+          type: integer
+        title:
+          type: string
+      required:
+        - id
+        - rating
+        - created_at
+        - photos
+      type: object
+    StorefrontReviewPhoto:
+      additionalProperties: false
+      properties:
+        media_id:
+          format: uuid
+          type: string
+        url:
+          description: Caminho da foto pública (storefront.reviewPhotos.get), relativo à API.
+          type: string
+      required:
+        - media_id
+        - url
+      type: object
+    StorefrontReviewsOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/StorefrontReview"
+          type:
+            - array
+            - "null"
+      required:
+        - items
       type: object
     StorefrontSEOSettings:
       additionalProperties: false
@@ -11090,6 +11167,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -11119,6 +11197,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -11290,6 +11370,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -11320,6 +11401,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -11500,6 +11583,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -11564,6 +11648,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -12135,6 +12221,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -12160,6 +12247,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -12358,6 +12446,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -12383,6 +12472,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -12571,6 +12661,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -12596,6 +12687,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -12768,6 +12860,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -12797,6 +12890,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -12970,6 +13065,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -13034,6 +13130,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -13204,6 +13302,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -13234,6 +13333,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -13380,6 +13481,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -13409,6 +13511,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -13589,6 +13693,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -13653,6 +13758,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -13829,6 +13936,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -13859,6 +13967,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -14040,6 +14150,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -14104,6 +14215,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -19345,6 +19458,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -19374,6 +19488,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -22479,6 +22595,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -22508,6 +22625,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -22659,6 +22778,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -22688,6 +22808,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -22870,6 +22992,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -22899,6 +23022,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -23392,6 +23517,115 @@ paths:
       x-sellvex-performance-class: public-read
       x-sellvex-replica-allowed: true
       x-sellvex-replica-max-lag-ms: 5000
+  /v1/storefronts/stores/{store_id}/products/{product_id}/reviews:
+    get:
+      description: As avaliações que a moderação aprovou, das mais novas às mais antigas, sem dizer quem escreveu, com as fotos já com os dados sensíveis ocultos (reviews.photos).
+      operationId: storefront.productReviews.list
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StorefrontReviewsOutputBody"
+          description: OK
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: request.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/request.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `request.not_found`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: request.validation_failed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/request.validation_failed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      summary: Avaliações publicadas de um produto
+      tags:
+        - storefront
+      x-sellvex-cache-policy: shared
+      x-sellvex-latency-budget-p99-ms: 50
+      x-sellvex-max-database-queries: 6
+      x-sellvex-performance-class: public-read
+      x-sellvex-replica-allowed: true
+      x-sellvex-replica-max-lag-ms: 5000
   /v1/storefronts/stores/{store_id}/review-form:
     get:
       description: Diz se a loja pede a nota da entrega, para a vitrine mostrar o campo.
@@ -23491,7 +23725,121 @@ paths:
         - storefront
       x-sellvex-cache-policy: shared
       x-sellvex-latency-budget-p99-ms: 50
-      x-sellvex-max-database-queries: 1
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: public-read
+      x-sellvex-replica-allowed: true
+      x-sellvex-replica-max-lag-ms: 5000
+  /v1/storefronts/stores/{store_id}/review-photos/{media_id}:
+    get:
+      description: A versão pública da foto que o comprador anexou à avaliação, com os dados sensíveis ocultos (etiqueta, documento, tela). Só existe depois de pronta e com a avaliação publicada; o original nunca sai por aqui.
+      operationId: storefront.reviewPhotos.get
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: media_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            image/jpeg:
+              schema:
+                contentMediaType: application/octet-stream
+                format: binary
+                type: string
+          description: A foto, em JPEG.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Content-Type:
+              schema:
+                type: string
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: request.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/request.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `request.not_found`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: request.validation_failed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/request.validation_failed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      summary: Foto pública de uma avaliação
+      tags:
+        - storefront
+      x-sellvex-cache-policy: shared
+      x-sellvex-latency-budget-p99-ms: 50
+      x-sellvex-max-database-queries: 2
       x-sellvex-performance-class: public-read
       x-sellvex-replica-allowed: true
       x-sellvex-replica-max-lag-ms: 5000
@@ -40198,6 +40546,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -40223,6 +40572,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -40431,6 +40781,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -40456,6 +40807,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -40701,6 +41053,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -40726,6 +41079,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -40965,6 +41319,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -40990,6 +41345,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -41168,6 +41524,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -41193,6 +41550,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -41374,6 +41732,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -41399,6 +41758,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -41606,6 +41966,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -41631,6 +41992,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -41841,6 +42203,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -41866,6 +42229,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -42077,6 +42441,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -42102,6 +42467,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -42312,6 +42678,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -42337,6 +42704,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -42522,6 +42890,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -42547,6 +42916,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -42761,6 +43131,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -42786,6 +43157,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -43031,6 +43403,7 @@ paths:
             - `media.no_renditions`
             - `media.not_found`
             - `media.order_not_found`
+            - `media.redacted_not_found`
             - `request.not_found`
         "409":
           content:
@@ -43056,6 +43429,7 @@ paths:
             - `media.orders_unavailable`
             - `media.page_unavailable`
             - `media.quota_exceeded`
+            - `media.redaction_unavailable`
             - `media.storage_unavailable`
             - `media.upload_missing`
             - `request.conflict`
@@ -43264,6 +43638,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -43310,6 +43685,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -43490,6 +43867,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -43571,6 +43949,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -43753,6 +44133,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -43800,6 +44181,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -43949,6 +44332,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -43995,6 +44379,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -44175,6 +44561,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -44256,6 +44643,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -44301,7 +44690,7 @@ paths:
         - customer
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
-      x-sellvex-max-database-queries: 4
+      x-sellvex-max-database-queries: 40
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: reviews.mine.write
       x-sellvex-replica-allowed: false
@@ -44438,6 +44827,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -44485,6 +44875,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -50961,6 +51353,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -51007,6 +51400,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -54017,6 +54412,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -54063,6 +54459,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -54250,6 +54648,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -54296,6 +54695,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -54453,6 +54854,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -54499,6 +54901,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -54689,6 +55093,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -54770,6 +55175,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -55187,6 +55594,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -55268,6 +55676,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -55420,6 +55830,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -55466,6 +55877,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -55833,6 +56246,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -55879,6 +56293,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -56062,6 +56478,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -56143,6 +56560,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -56301,6 +56720,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -56347,6 +56767,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -56531,6 +56953,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -56578,6 +57001,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -56769,6 +57194,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -56850,6 +57276,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
@@ -57041,6 +57469,7 @@ paths:
             - `reviews.already_reviewed`
             - `reviews.eligibility_unavailable`
             - `reviews.invalid_transition`
+            - `reviews.photos_off`
             - `reviews.too_many_favorites`
             - `reviews.too_many_wishlist_items`
             - `reviews.too_many_wishlists`
@@ -57122,6 +57551,8 @@ paths:
             - `reviews.invalid_question`
             - `reviews.invalid_review`
             - `reviews.invalid_wishlist`
+            - `reviews.photo_not_of_this_order`
+            - `reviews.too_many_photos`
         "500":
           content:
             application/problem+json:
