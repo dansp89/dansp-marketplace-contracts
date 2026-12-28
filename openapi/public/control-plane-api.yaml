@@ -2697,18 +2697,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -2974,18 +2975,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -3255,18 +3257,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -3530,12 +3533,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -3544,6 +3547,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -3806,12 +3810,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -3820,6 +3824,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -4094,12 +4099,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -4108,6 +4113,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -4371,12 +4377,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -4385,6 +4391,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -4662,12 +4669,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -4676,6 +4683,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -4945,12 +4953,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -4959,6 +4967,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -5235,18 +5244,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -5512,18 +5522,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -5793,18 +5804,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -6167,12 +6179,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -6181,6 +6193,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -6446,12 +6459,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -6460,6 +6473,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -6736,12 +6750,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -6750,6 +6764,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -7021,12 +7036,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -7035,6 +7050,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -7314,12 +7330,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -7328,6 +7344,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -7567,12 +7584,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -7581,6 +7598,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -7862,12 +7880,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -7876,6 +7894,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -8157,12 +8176,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -8171,6 +8190,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -8440,12 +8460,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -8454,6 +8474,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -8738,12 +8759,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -8752,6 +8773,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -8995,12 +9017,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -9009,6 +9031,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -9285,12 +9308,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -9299,6 +9322,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -9617,12 +9641,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -9631,6 +9655,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -9933,12 +9958,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -9947,6 +9972,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -10230,18 +10256,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -10529,12 +10556,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -10543,6 +10570,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -10787,12 +10815,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -10801,6 +10829,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -11073,12 +11102,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -11087,6 +11116,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -11398,12 +11428,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -11412,6 +11442,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -11710,12 +11741,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -11724,6 +11755,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -12567,12 +12599,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -12581,6 +12613,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -12853,12 +12886,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -12867,6 +12900,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -13094,18 +13128,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -13340,18 +13375,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -13987,18 +14023,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -14245,18 +14282,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -14659,18 +14697,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -26121,18 +26160,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
@@ -26409,18 +26449,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.cobrowse_disabled
+                code: identity.buyer_needs_customer_route
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/identity.cobrowse_disabled
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `identity.buyer_needs_customer_route`
             - `identity.cobrowse_disabled`
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_role_forbidden`
