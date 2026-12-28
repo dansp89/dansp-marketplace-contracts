@@ -3598,7 +3598,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -3814,7 +3814,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -4037,7 +4037,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -4249,7 +4249,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -4463,7 +4463,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -4687,7 +4687,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -4902,7 +4902,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -5130,7 +5130,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -5355,7 +5355,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -5583,7 +5583,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -5799,7 +5799,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -6022,7 +6022,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -6351,7 +6351,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -6568,7 +6568,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -6794,7 +6794,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -7017,7 +7017,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -7244,7 +7244,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -7428,7 +7428,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -7669,7 +7669,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -7901,7 +7901,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -8124,7 +8124,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -8362,7 +8362,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -8553,7 +8553,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -8785,7 +8785,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -9062,7 +9062,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -9317,7 +9317,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -9555,7 +9555,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -9792,7 +9792,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -9981,7 +9981,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -10206,7 +10206,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -10473,7 +10473,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -10721,7 +10721,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -11527,7 +11527,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -11751,7 +11751,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -11924,7 +11924,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -12109,7 +12109,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -12737,7 +12737,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -12932,7 +12932,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -13317,7 +13317,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -24831,7 +24831,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
@@ -25065,7 +25065,7 @@
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `identity.buyer_needs_customer_route`\n- `identity.cobrowse_disabled`\n- `identity.cobrowse_invalid`\n- `identity.cobrowse_role_forbidden`\n- `identity.hierarchy_violation`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invite_unavailable`\n- `identity.not_self_service`\n- `identity.password_recovery_disabled`\n- `identity.permission_escalation`\n- `identity.seller_signup_closed`\n- `identity.store_block_by_platform`"
           },
           "404": {
             "content": {
