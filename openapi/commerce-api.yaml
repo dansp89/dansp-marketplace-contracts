@@ -6186,6 +6186,9 @@ components:
           type:
             - array
             - "null"
+        cover_image_url:
+          description: "Address of the first picture of the gallery, for a listing: a published media object or an allowed CDN address. Absent when the product has no picture or it cannot be shown yet."
+          type: string
         created_at:
           format: date-time
           type: string
