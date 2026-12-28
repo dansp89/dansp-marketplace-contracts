@@ -131,6 +131,35 @@
         ],
         "type": "object"
       },
+      "AvatarModerationNotice": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "replace",
+              "remove"
+            ],
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "reason_code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "reason_code",
+          "reason",
+          "created_at"
+        ],
+        "type": "object"
+      },
       "ChangedContact": {
         "additionalProperties": false,
         "properties": {
@@ -1862,6 +1891,33 @@
         "required": [
           "secret",
           "uri"
+        ],
+        "type": "object"
+      },
+      "MyAvatarBody": {
+        "additionalProperties": false,
+        "properties": {
+          "image": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "auto",
+              "gravatar",
+              "initials",
+              "upload",
+              "icon",
+              "emoji"
+            ],
+            "type": "string"
+          },
+          "moderation": {
+            "$ref": "#/components/schemas/AvatarModerationNotice",
+            "description": "Set when an operator replaced or removed the photo and it has not changed since (FR-ID-009)."
+          }
+        },
+        "required": [
+          "mode"
         ],
         "type": "object"
       },
@@ -3615,7 +3671,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -3626,14 +3682,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -3831,7 +3887,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -3842,14 +3898,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -4054,7 +4110,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -4065,14 +4121,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -4230,7 +4286,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -4241,14 +4297,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -4480,7 +4536,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -4491,14 +4547,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -4668,7 +4724,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -4679,14 +4735,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -4919,7 +4975,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -4930,14 +4986,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -5111,7 +5167,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -5122,14 +5178,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -5372,7 +5428,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -5383,14 +5439,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -5600,7 +5656,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -5611,14 +5667,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -5816,7 +5872,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -5827,14 +5883,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -6039,7 +6095,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -6050,14 +6106,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -6332,7 +6388,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -6343,14 +6399,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -6585,7 +6641,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -6596,14 +6652,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -6693,7 +6749,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Avatar"
+                  "$ref": "#/components/schemas/MyAvatarBody"
                 }
               }
             },
@@ -6775,7 +6831,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -6786,14 +6842,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -6867,7 +6923,7 @@
         ],
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-max-database-queries": 4,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "identity.profile.read",
         "x-sellvex-replica-allowed": false,
@@ -7034,7 +7090,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -7045,14 +7101,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -7225,7 +7281,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -7236,14 +7292,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -7409,7 +7465,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -7420,14 +7476,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -7686,7 +7742,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -7697,14 +7753,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -7882,7 +7938,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -7893,14 +7949,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -8141,7 +8197,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -8152,14 +8208,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -8343,7 +8399,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -8354,14 +8410,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -8534,7 +8590,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -8545,14 +8601,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -8802,7 +8858,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -8813,14 +8869,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -9079,7 +9135,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -9090,14 +9146,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -9334,7 +9390,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -9345,14 +9401,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -9572,7 +9628,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -9583,14 +9639,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -9773,7 +9829,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -9784,14 +9840,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -9865,7 +9921,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 6,
+        "x-sellvex-max-database-queries": 8,
         "x-sellvex-no-remote-control": true,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "identity.profile.write",
@@ -9962,7 +10018,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -9973,14 +10029,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -10223,7 +10279,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -10234,14 +10290,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -10315,7 +10371,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 6,
+        "x-sellvex-max-database-queries": 8,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "identity.profile.write",
         "x-sellvex-replica-allowed": false,
@@ -10490,7 +10546,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -10501,14 +10557,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -10582,7 +10638,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 6,
+        "x-sellvex-max-database-queries": 8,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "identity.profile.write",
         "x-sellvex-replica-allowed": false,
@@ -10738,7 +10794,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -10749,14 +10805,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -11508,7 +11564,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -11519,14 +11575,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -11732,7 +11788,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -11743,14 +11799,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -11824,7 +11880,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 6,
+        "x-sellvex-max-database-queries": 8,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "identity.profile.write",
         "x-sellvex-replica-allowed": false,
@@ -11905,7 +11961,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -11916,14 +11972,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -12126,7 +12182,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -12137,14 +12193,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -12754,7 +12810,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -12765,14 +12821,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -12913,7 +12969,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -12924,14 +12980,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -13334,7 +13390,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -13345,14 +13401,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -24848,7 +24904,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -24859,14 +24915,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {
@@ -25082,7 +25138,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "identity.bootstrap_code",
+                  "code": "identity.avatar_moderation_invalid",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -25093,14 +25149,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/identity.bootstrap_code"
+                  "type": "https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `identity.avatar_moderation_invalid`\n- `identity.bootstrap_code`\n- `identity.cobrowse_invalid`\n- `identity.consent_needs_store`\n- `identity.contact_unchanged`\n- `identity.email_unchanged`\n- `identity.invalid`\n- `identity.invalid_email`\n- `identity.invalid_impersonation`\n- `identity.invalid_membership`\n- `identity.invalid_role`\n- `identity.invalid_signup`\n- `identity.invalid_signup_settings`\n- `identity.invalid_verification`\n- `identity.invalid_whatsapp_settings`\n- `identity.mfa_invalid`\n- `identity.mfa_invalid_code`\n- `identity.override_invalid`\n- `identity.password_confirmation_mismatch`\n- `identity.password_unchanged`\n- `identity.recovery_app_invalid`\n- `identity.recovery_invalid`\n- `identity.revocation_invalid`\n- `identity.unknown_role`\n- `identity.verification_code_invalid`\n- `identity.verification_proof_invalid`\n- `identity.verification_required`\n- `identity.wrong_password`\n- `request.validation_failed`"
           },
           "429": {
             "content": {

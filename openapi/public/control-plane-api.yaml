@@ -95,6 +95,27 @@ components:
       required:
         - mode
       type: object
+    AvatarModerationNotice:
+      additionalProperties: false
+      properties:
+        action:
+          enum:
+            - replace
+            - remove
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        reason:
+          type: string
+        reason_code:
+          type: string
+      required:
+        - action
+        - reason_code
+        - reason
+        - created_at
+      type: object
     ChangedContact:
       additionalProperties: false
       properties:
@@ -1374,6 +1395,26 @@ components:
       required:
         - secret
         - uri
+      type: object
+    MyAvatarBody:
+      additionalProperties: false
+      properties:
+        image:
+          type: string
+        mode:
+          enum:
+            - auto
+            - gravatar
+            - initials
+            - upload
+            - icon
+            - emoji
+          type: string
+        moderation:
+          $ref: "#/components/schemas/AvatarModerationNotice"
+          description: Set when an operator replaced or removed the photo and it has not changed since (FR-ID-009).
+      required:
+        - mode
       type: object
     MyContact:
       additionalProperties: false
@@ -2790,7 +2831,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -2798,13 +2839,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -3063,7 +3105,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -3071,13 +3113,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -3340,7 +3383,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -3348,13 +3391,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -3582,7 +3626,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -3590,13 +3634,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -3888,7 +3933,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -3896,13 +3941,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -4138,7 +4184,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -4146,13 +4192,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -4445,7 +4492,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -4453,13 +4500,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -4698,7 +4746,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -4706,13 +4754,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -5011,7 +5060,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -5019,13 +5068,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -5292,7 +5342,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -5300,13 +5350,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -5565,7 +5616,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -5573,13 +5624,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -5842,7 +5894,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -5850,13 +5902,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -6183,7 +6236,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -6191,13 +6244,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -6492,7 +6546,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -6500,13 +6554,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -6615,7 +6670,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Avatar"
+                $ref: "#/components/schemas/MyAvatarBody"
           description: OK
         "401":
           content:
@@ -6744,7 +6799,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -6752,13 +6807,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -6853,7 +6909,7 @@ paths:
         - customer
       x-sellvex-cache-policy: private
       x-sellvex-latency-budget-p99-ms: 150
-      x-sellvex-max-database-queries: 3
+      x-sellvex-max-database-queries: 4
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: identity.profile.read
       x-sellvex-replica-allowed: false
@@ -7060,7 +7116,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -7068,13 +7124,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -7314,7 +7371,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -7322,13 +7379,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -7563,7 +7621,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -7571,13 +7629,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -7888,7 +7947,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -7896,13 +7955,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -8145,7 +8205,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -8153,13 +8213,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -8458,7 +8519,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -8466,13 +8527,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -8718,7 +8780,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -8726,13 +8788,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -8971,7 +9034,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -8979,13 +9042,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -9292,7 +9356,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -9300,13 +9364,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -9620,7 +9685,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -9628,13 +9693,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -9931,7 +9997,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -9939,13 +10005,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -10219,7 +10286,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -10227,13 +10294,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -10486,7 +10554,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -10494,13 +10562,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -10596,7 +10665,7 @@ paths:
         - customer
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
-      x-sellvex-max-database-queries: 6
+      x-sellvex-max-database-queries: 8
       x-sellvex-no-remote-control: true
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: identity.profile.write
@@ -10739,7 +10808,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -10747,13 +10816,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -11056,7 +11126,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -11064,13 +11134,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -11166,7 +11237,7 @@ paths:
         - customer
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
-      x-sellvex-max-database-queries: 6
+      x-sellvex-max-database-queries: 8
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: identity.profile.write
       x-sellvex-replica-allowed: false
@@ -11377,7 +11448,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -11385,13 +11456,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -11487,7 +11559,7 @@ paths:
         - customer
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
-      x-sellvex-max-database-queries: 6
+      x-sellvex-max-database-queries: 8
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: identity.profile.write
       x-sellvex-replica-allowed: false
@@ -11684,7 +11756,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -11692,13 +11764,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -12503,7 +12576,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -12511,13 +12584,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -12786,7 +12860,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -12794,13 +12868,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -12896,7 +12971,7 @@ paths:
         - customer
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
-      x-sellvex-max-database-queries: 6
+      x-sellvex-max-database-queries: 8
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: identity.profile.write
       x-sellvex-replica-allowed: false
@@ -13017,7 +13092,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13025,13 +13100,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -13293,7 +13369,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13301,13 +13377,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -13936,7 +14013,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13944,13 +14021,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -14156,7 +14234,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -14164,13 +14242,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -14600,7 +14679,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -14608,13 +14687,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -26058,7 +26138,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -26066,13 +26146,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
@@ -26342,7 +26423,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.bootstrap_code
+                code: identity.avatar_moderation_invalid
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -26350,13 +26431,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/identity.bootstrap_code
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
             - `identity.bootstrap_code`
             - `identity.cobrowse_invalid`
             - `identity.consent_needs_store`
