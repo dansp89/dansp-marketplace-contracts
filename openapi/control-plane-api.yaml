@@ -1906,6 +1906,37 @@ components:
         - password
         - terms_version
       type: object
+    CustomerStoreBlock:
+      additionalProperties: false
+      properties:
+        actor_id:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        reason:
+          description: Why the buyer is suspended. Only operators read it; the buyer never does.
+          type: string
+        store_id:
+          format: uuid
+          type: string
+      required:
+        - store_id
+        - reason
+        - actor_id
+        - created_at
+      type: object
+    CustomerStoreBlockInputBody:
+      additionalProperties: false
+      properties:
+        reason:
+          description: Why the buyer is suspended in this store. Recorded in the audit trail; the buyer never reads it.
+          maxLength: 500
+          minLength: 3
+          type: string
+      required:
+        - reason
+      type: object
     CustomerStorePurchases:
       additionalProperties: false
       properties:
@@ -4432,6 +4463,13 @@ components:
         signup_store_id:
           format: uuid
           type: string
+        store_blocks:
+          description: The stores where the buyer is suspended now; the buyer keeps buying in every other.
+          items:
+            $ref: "#/components/schemas/CustomerStoreBlock"
+          type:
+            - array
+            - "null"
         stores:
           items:
             $ref: "#/components/schemas/CustomerStorePurchases"
@@ -4462,6 +4500,7 @@ components:
         - amount
         - masked
         - avatar
+        - store_blocks
       type: object
     PlatformCustomersOutputBody:
       additionalProperties: false
@@ -7493,6 +7532,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -7771,6 +7811,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -10277,6 +10318,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -10573,6 +10615,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -10866,6 +10909,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -11146,6 +11190,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -11437,6 +11482,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -11693,6 +11739,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -11965,6 +12012,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -12279,6 +12327,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -14259,6 +14308,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -14540,6 +14590,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -14817,6 +14868,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -15106,6 +15158,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -15384,6 +15437,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -15676,6 +15730,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -15960,6 +16015,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -16246,6 +16302,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -16524,6 +16581,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -16806,6 +16864,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -18459,6 +18518,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -18739,6 +18799,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -19030,6 +19091,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -19316,6 +19378,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -19610,6 +19673,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -19864,6 +19928,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -20160,6 +20225,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -20456,6 +20522,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -20740,6 +20807,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -21039,6 +21107,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -21297,6 +21366,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -21588,6 +21658,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -21921,6 +21992,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -22238,6 +22310,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -22531,6 +22604,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -22836,6 +22910,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -23095,6 +23170,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -23382,6 +23458,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -23708,6 +23785,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -24021,6 +24099,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -24314,6 +24393,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -25134,6 +25214,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -25421,6 +25502,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -30313,6 +30395,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -30624,6 +30707,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -30917,6 +31001,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -31216,6 +31301,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -31506,6 +31592,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -32053,6 +32140,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -32342,6 +32430,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -32672,6 +32761,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -32970,6 +33060,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -33263,6 +33354,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -33563,6 +33655,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -33862,6 +33955,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -36401,6 +36495,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -36648,6 +36743,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -37231,6 +37327,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -37495,6 +37592,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -37658,7 +37756,7 @@ paths:
         - platform_operator
       x-sellvex-cache-policy: private
       x-sellvex-latency-budget-p99-ms: 150
-      x-sellvex-max-database-queries: 9
+      x-sellvex-max-database-queries: 10
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: identity.customers.read
       x-sellvex-reads:
@@ -37759,6 +37857,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -38054,6 +38153,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -38373,6 +38473,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -38664,6 +38765,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -38966,6 +39068,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -39129,7 +39232,7 @@ paths:
         - platform_operator
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 150
-      x-sellvex-max-database-queries: 14
+      x-sellvex-max-database-queries: 15
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: identity.customers.export
       x-sellvex-reads:
@@ -39230,6 +39333,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -39525,6 +39629,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -39851,6 +39956,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -40181,6 +40287,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -40478,6 +40585,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -40770,6 +40878,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -40940,6 +41049,631 @@ paths:
       x-sellvex-permission: identity.customers.sessions_revoke
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
+  /v1/platform/customers/{subject}/stores/{store}/block:
+    delete:
+      description: The buyer buys in the store again. Recorded in the audit trail; lifting what is not suspended changes nothing.
+      operationId: identity.platformCustomers.unblockInStore
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: subject
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.buyer_needs_customer_route
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
+            - `identity.cobrowse_disabled`
+            - `identity.cobrowse_invalid`
+            - `identity.cobrowse_role_forbidden`
+            - `identity.hierarchy_violation`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `identity.invalid_impersonation`
+            - `identity.invalid_membership`
+            - `identity.invite_unavailable`
+            - `identity.not_self_service`
+            - `identity.password_recovery_disabled`
+            - `identity.permission_escalation`
+            - `identity.seller_signup_closed`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: identity.address_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/identity.address_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `identity.address_not_found`
+            - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
+            - `identity.email_change_not_found`
+            - `identity.impersonation_not_found`
+            - `identity.membership_not_found`
+            - `identity.role_not_found`
+            - `identity.session_not_found`
+            - `identity.store_not_found`
+            - `identity.verification_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: identity.access_separation
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `identity.access_separation`
+            - `identity.account_unavailable`
+            - `identity.avatars_unavailable`
+            - `identity.bootstrap_closed`
+            - `identity.bootstrap_disabled`
+            - `identity.cobrowse_invalid`
+            - `identity.cobrowse_not_live`
+            - `identity.contact_taken`
+            - `identity.customers_unavailable`
+            - `identity.email_change_unavailable`
+            - `identity.email_taken`
+            - `identity.impersonation_is_read_only`
+            - `identity.invalid_impersonation`
+            - `identity.login_admin_unavailable`
+            - `identity.login_exists`
+            - `identity.membership_exists`
+            - `identity.mfa_unavailable`
+            - `identity.override_invalid`
+            - `identity.recovery_unavailable`
+            - `identity.role_exists`
+            - `identity.role_in_use`
+            - `identity.seller_signup_unavailable`
+            - `identity.sessions_unavailable`
+            - `identity.signup_login_exists`
+            - `identity.signup_settings_conflict`
+            - `identity.signup_unavailable`
+            - `identity.too_many_addresses`
+            - `identity.users_unavailable`
+            - `identity.verification_channel_unavailable`
+            - `identity.verification_exhausted`
+            - `identity.verification_expired`
+            - `identity.whatsapp_secrets_unavailable`
+            - `identity.whatsapp_settings_conflict`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: identity.avatar_moderation_invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
+            - `identity.bootstrap_code`
+            - `identity.cobrowse_invalid`
+            - `identity.consent_needs_store`
+            - `identity.contact_unchanged`
+            - `identity.email_unchanged`
+            - `identity.invalid`
+            - `identity.invalid_email`
+            - `identity.invalid_impersonation`
+            - `identity.invalid_membership`
+            - `identity.invalid_role`
+            - `identity.invalid_signup`
+            - `identity.invalid_signup_settings`
+            - `identity.invalid_verification`
+            - `identity.invalid_whatsapp_settings`
+            - `identity.mfa_invalid`
+            - `identity.mfa_invalid_code`
+            - `identity.override_invalid`
+            - `identity.password_confirmation_mismatch`
+            - `identity.password_unchanged`
+            - `identity.recovery_app_invalid`
+            - `identity.recovery_invalid`
+            - `identity.revocation_invalid`
+            - `identity.unknown_role`
+            - `identity.verification_code_invalid`
+            - `identity.verification_proof_invalid`
+            - `identity.verification_required`
+            - `identity.wrong_password`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "429":
+          content:
+            application/problem+json:
+              example:
+                code: identity.password_attempts
+                detail: Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 429
+                title: Muitas requisições
+                type: https://docs.sellvex.com.br/problems/identity.password_attempts
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Muitas requisições.** Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+
+            Códigos possíveis (`code`):
+            - `identity.password_attempts`
+            - `identity.verification_rate_limited`
+            - `request.rate_limited`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Lift a buyer's suspension in one store
+      tags:
+        - identity
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 6
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: identity.customers.store_block
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+    post:
+      description: The buyer cannot add to a cart, check out nor place an order in this store, and keeps buying in every other. The reason is recorded in the audit trail; the buyer only reads a neutral refusal. Suspending again while suspended changes nothing.
+      operationId: identity.platformCustomers.blockInStore
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: subject
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerStoreBlockInputBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.buyer_needs_customer_route
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.buyer_needs_customer_route
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.buyer_needs_customer_route`
+            - `identity.cobrowse_disabled`
+            - `identity.cobrowse_invalid`
+            - `identity.cobrowse_role_forbidden`
+            - `identity.hierarchy_violation`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `identity.invalid_impersonation`
+            - `identity.invalid_membership`
+            - `identity.invite_unavailable`
+            - `identity.not_self_service`
+            - `identity.password_recovery_disabled`
+            - `identity.permission_escalation`
+            - `identity.seller_signup_closed`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: identity.address_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/identity.address_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `identity.address_not_found`
+            - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
+            - `identity.email_change_not_found`
+            - `identity.impersonation_not_found`
+            - `identity.membership_not_found`
+            - `identity.role_not_found`
+            - `identity.session_not_found`
+            - `identity.store_not_found`
+            - `identity.verification_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: identity.access_separation
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `identity.access_separation`
+            - `identity.account_unavailable`
+            - `identity.avatars_unavailable`
+            - `identity.bootstrap_closed`
+            - `identity.bootstrap_disabled`
+            - `identity.cobrowse_invalid`
+            - `identity.cobrowse_not_live`
+            - `identity.contact_taken`
+            - `identity.customers_unavailable`
+            - `identity.email_change_unavailable`
+            - `identity.email_taken`
+            - `identity.impersonation_is_read_only`
+            - `identity.invalid_impersonation`
+            - `identity.login_admin_unavailable`
+            - `identity.login_exists`
+            - `identity.membership_exists`
+            - `identity.mfa_unavailable`
+            - `identity.override_invalid`
+            - `identity.recovery_unavailable`
+            - `identity.role_exists`
+            - `identity.role_in_use`
+            - `identity.seller_signup_unavailable`
+            - `identity.sessions_unavailable`
+            - `identity.signup_login_exists`
+            - `identity.signup_settings_conflict`
+            - `identity.signup_unavailable`
+            - `identity.too_many_addresses`
+            - `identity.users_unavailable`
+            - `identity.verification_channel_unavailable`
+            - `identity.verification_exhausted`
+            - `identity.verification_expired`
+            - `identity.whatsapp_secrets_unavailable`
+            - `identity.whatsapp_settings_conflict`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: identity.avatar_moderation_invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/identity.avatar_moderation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `identity.avatar_moderation_invalid`
+            - `identity.bootstrap_code`
+            - `identity.cobrowse_invalid`
+            - `identity.consent_needs_store`
+            - `identity.contact_unchanged`
+            - `identity.email_unchanged`
+            - `identity.invalid`
+            - `identity.invalid_email`
+            - `identity.invalid_impersonation`
+            - `identity.invalid_membership`
+            - `identity.invalid_role`
+            - `identity.invalid_signup`
+            - `identity.invalid_signup_settings`
+            - `identity.invalid_verification`
+            - `identity.invalid_whatsapp_settings`
+            - `identity.mfa_invalid`
+            - `identity.mfa_invalid_code`
+            - `identity.override_invalid`
+            - `identity.password_confirmation_mismatch`
+            - `identity.password_unchanged`
+            - `identity.recovery_app_invalid`
+            - `identity.recovery_invalid`
+            - `identity.revocation_invalid`
+            - `identity.unknown_role`
+            - `identity.verification_code_invalid`
+            - `identity.verification_proof_invalid`
+            - `identity.verification_required`
+            - `identity.wrong_password`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "429":
+          content:
+            application/problem+json:
+              example:
+                code: identity.password_attempts
+                detail: Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 429
+                title: Muitas requisições
+                type: https://docs.sellvex.com.br/problems/identity.password_attempts
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Muitas requisições.** Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+
+            Códigos possíveis (`code`):
+            - `identity.password_attempts`
+            - `identity.verification_rate_limited`
+            - `request.rate_limited`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Suspend a buyer in one store
+      tags:
+        - identity
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 7
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: identity.customers.store_block
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
   /v1/platform/memberships:
     get:
       description: Who operates the platform, newest first. Revoked memberships are absent.
@@ -41041,6 +41775,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -41327,6 +42062,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -41646,6 +42382,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -41931,6 +42668,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -42216,6 +42954,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -42471,6 +43210,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -42753,6 +43493,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -44023,6 +44764,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -45173,6 +45915,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -45426,6 +46169,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -45712,6 +46456,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -49272,6 +50017,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -49534,6 +50280,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -49798,6 +50545,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -50093,6 +50841,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -50412,6 +51161,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -50703,6 +51453,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -51023,6 +51774,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -51285,6 +52037,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -51575,6 +52328,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -51873,6 +52627,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -52164,6 +52919,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -52466,6 +53222,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -52796,6 +53553,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -53093,6 +53851,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -53383,6 +54142,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -54956,6 +55716,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -55242,6 +56003,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -58490,6 +59252,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -58749,6 +59512,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -59164,6 +59928,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -67139,6 +67904,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -67449,6 +68215,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -67766,6 +68533,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -70123,6 +70891,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -70433,6 +71202,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -70750,6 +71520,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -78323,6 +79094,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -78633,6 +79405,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -78951,6 +79724,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -79268,6 +80042,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -83989,6 +84764,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -84278,6 +85054,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":

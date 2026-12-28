@@ -2745,6 +2745,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -3023,6 +3024,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -3305,6 +3307,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -3586,6 +3589,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -3863,6 +3867,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -4152,6 +4157,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -4430,6 +4436,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -4722,6 +4729,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -5006,6 +5014,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -5292,6 +5301,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -5570,6 +5580,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -5852,6 +5863,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -6232,6 +6244,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -6512,6 +6525,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -6803,6 +6817,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -7089,6 +7104,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -7383,6 +7399,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -7637,6 +7654,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -7933,6 +7951,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -8229,6 +8248,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -8513,6 +8533,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -8812,6 +8833,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -9070,6 +9092,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -9361,6 +9384,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -9694,6 +9718,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -10011,6 +10036,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -10304,6 +10330,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -10609,6 +10636,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -10868,6 +10896,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -11155,6 +11184,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -11481,6 +11511,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -11794,6 +11825,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -12652,6 +12684,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -12939,6 +12972,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -13176,6 +13210,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -13423,6 +13458,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -14071,6 +14107,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -14330,6 +14367,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -14745,6 +14783,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -26208,6 +26247,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":
@@ -26497,6 +26537,7 @@ paths:
             - `identity.membership_not_found`
             - `identity.role_not_found`
             - `identity.session_not_found`
+            - `identity.store_not_found`
             - `identity.verification_not_found`
             - `request.not_found`
         "409":

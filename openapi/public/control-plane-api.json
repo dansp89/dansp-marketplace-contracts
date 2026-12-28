@@ -3611,7 +3611,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -3827,7 +3827,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -4050,7 +4050,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -4262,7 +4262,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -4476,7 +4476,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -4700,7 +4700,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -4915,7 +4915,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -5143,7 +5143,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -5368,7 +5368,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -5596,7 +5596,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -5812,7 +5812,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -6035,7 +6035,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -6364,7 +6364,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -6581,7 +6581,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -6807,7 +6807,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -7030,7 +7030,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -7257,7 +7257,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -7441,7 +7441,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -7682,7 +7682,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -7914,7 +7914,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -8137,7 +8137,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -8375,7 +8375,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -8566,7 +8566,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -8798,7 +8798,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -9075,7 +9075,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -9330,7 +9330,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -9568,7 +9568,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -9805,7 +9805,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -9994,7 +9994,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -10219,7 +10219,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -10486,7 +10486,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -10734,7 +10734,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -11540,7 +11540,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -11764,7 +11764,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -11937,7 +11937,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12122,7 +12122,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12750,7 +12750,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12945,7 +12945,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -13330,7 +13330,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -24844,7 +24844,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -25078,7 +25078,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `identity.address_not_found`\n- `identity.cobrowse_not_found`\n- `identity.customer_not_found`\n- `identity.email_change_not_found`\n- `identity.impersonation_not_found`\n- `identity.membership_not_found`\n- `identity.role_not_found`\n- `identity.session_not_found`\n- `identity.store_not_found`\n- `identity.verification_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {

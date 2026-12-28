@@ -9221,18 +9221,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: orders.chat_own_channel_not_allowed
+                code: orders.buyer_unavailable
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.sellvex.com.br/problems/orders.chat_own_channel_not_allowed
+                type: https://docs.sellvex.com.br/problems/orders.buyer_unavailable
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -13616,6 +13617,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -13807,6 +13809,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -14463,6 +14466,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -15066,6 +15070,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -15288,6 +15293,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -15515,6 +15521,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -15706,6 +15713,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -17371,7 +17379,7 @@ paths:
         - storefront
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 500
-      x-sellvex-max-database-queries: 40
+      x-sellvex-max-database-queries: 42
       x-sellvex-performance-class: checkout
       x-sellvex-replica-allowed: false
   /v1/storefronts/{store_id}/checkouts/{checkout_id}:
@@ -18363,6 +18371,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -18616,6 +18625,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -18880,6 +18890,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -19106,12 +19117,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: checkout.buyer_unavailable
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/checkout.buyer_unavailable
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -19120,6 +19131,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `checkout.buyer_unavailable`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -19287,7 +19299,7 @@ paths:
         - extension
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 500
-      x-sellvex-max-database-queries: 12
+      x-sellvex-max-database-queries: 14
       x-sellvex-no-remote-control: true
       x-sellvex-performance-class: checkout
       x-sellvex-permission: checkout.checkouts.create
@@ -19339,12 +19351,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: checkout.buyer_unavailable
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/checkout.buyer_unavailable
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -19353,6 +19365,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `checkout.buyer_unavailable`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -19560,12 +19573,12 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.impersonation_invalid
+                code: checkout.buyer_unavailable
                 detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Sem permissão
-                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+                type: https://docs.sellvex.com.br/problems/checkout.buyer_unavailable
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
@@ -19574,6 +19587,7 @@ paths:
             Códigos possíveis (`code`):
             - `auth.forbidden`
             - `auth.mfa_required`
+            - `checkout.buyer_unavailable`
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
@@ -19707,7 +19721,7 @@ paths:
         - extension
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 500
-      x-sellvex-max-database-queries: 12
+      x-sellvex-max-database-queries: 13
       x-sellvex-no-remote-control: true
       x-sellvex-performance-class: checkout
       x-sellvex-permission: checkout.checkouts.create
@@ -40962,6 +40976,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -44672,6 +44687,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -46081,6 +46097,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -46306,6 +46323,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -46523,6 +46541,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -46775,6 +46794,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -47029,6 +47049,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -47277,6 +47298,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -47531,6 +47553,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -47781,6 +47804,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -48067,6 +48091,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`
@@ -48353,6 +48378,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `orders.buyer_unavailable`
             - `orders.chat_own_channel_not_allowed`
             - `orders.chat_reply_rejected`
             - `orders.no_buyer`

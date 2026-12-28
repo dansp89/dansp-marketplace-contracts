@@ -12980,19 +12980,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -38578,7 +38578,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 6,
+        "x-sellvex-max-database-queries": 7,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-replica-allowed": false
       }
@@ -38787,19 +38787,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -38930,7 +38930,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-max-database-queries": 9,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "carts.mine.use",
         "x-sellvex-replica-allowed": false,
@@ -39508,7 +39508,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-max-database-queries": 9,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-replica-allowed": false
       }
@@ -50721,19 +50721,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -50955,19 +50955,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -51155,19 +51155,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -51393,19 +51393,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -51649,19 +51649,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -51886,19 +51886,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -52068,7 +52068,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-max-database-queries": 9,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "carts.carts.write",
         "x-sellvex-replica-allowed": false,
@@ -52132,19 +52132,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -52370,19 +52370,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -52616,19 +52616,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -52899,19 +52899,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -53155,19 +53155,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -53337,7 +53337,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 300,
-        "x-sellvex-max-database-queries": 11,
+        "x-sellvex-max-database-queries": 12,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "carts.carts.write",
         "x-sellvex-replica-allowed": false,
@@ -53440,19 +53440,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "carts.cart_claimed",
+                  "code": "carts.buyer_unavailable",
                   "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Sem permissão",
-                  "type": "https://docs.sellvex.com.br/problems/carts.cart_claimed"
+                  "type": "https://docs.sellvex.com.br/problems/carts.buyer_unavailable"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `carts.buyer_unavailable`\n- `carts.cart_claimed`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
