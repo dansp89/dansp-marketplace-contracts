@@ -2738,6 +2738,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -2749,18 +2750,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -2768,6 +2770,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -3012,6 +3015,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -3023,18 +3027,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -3042,6 +3047,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -3290,6 +3296,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -3301,18 +3308,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -3320,6 +3328,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -3567,6 +3576,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -3578,18 +3588,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -3597,6 +3608,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -3840,6 +3852,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -3851,18 +3864,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -3870,6 +3884,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -4125,6 +4140,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -4136,18 +4152,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -4155,6 +4172,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -4399,6 +4417,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -4410,18 +4429,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -4429,6 +4449,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -4687,6 +4708,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -4698,18 +4720,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -4717,6 +4740,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -4967,6 +4991,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -4978,18 +5003,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -4997,6 +5023,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -5249,6 +5276,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -5260,18 +5288,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -5279,6 +5308,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -5523,6 +5553,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -5534,18 +5565,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -5553,6 +5585,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -5801,6 +5834,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -5812,18 +5846,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -5831,6 +5866,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -6177,6 +6213,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -6188,18 +6225,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -6207,6 +6245,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -6453,6 +6492,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -6464,18 +6504,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -6483,6 +6524,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -6740,6 +6782,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -6751,18 +6794,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -6770,6 +6814,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -7022,6 +7067,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -7033,18 +7079,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -7052,6 +7099,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -7312,6 +7360,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -7323,18 +7372,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -7342,6 +7392,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -7562,6 +7613,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -7573,18 +7625,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -7592,6 +7645,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -7854,6 +7908,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -7865,18 +7920,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -7884,6 +7940,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -8146,6 +8203,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -8157,18 +8215,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -8176,6 +8235,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -8426,6 +8486,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -8437,18 +8498,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -8456,6 +8518,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -8721,6 +8784,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -8732,18 +8796,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -8751,6 +8816,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -8975,6 +9041,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -8986,18 +9053,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -9005,6 +9073,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -9262,6 +9331,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -9273,18 +9343,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -9292,6 +9363,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -9591,6 +9663,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -9602,18 +9675,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -9621,6 +9695,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -9904,6 +9979,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -9915,18 +9991,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -9934,6 +10011,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -10193,6 +10271,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -10204,18 +10283,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -10223,6 +10303,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -10494,6 +10575,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -10505,18 +10587,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -10524,6 +10607,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -10749,6 +10833,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -10760,18 +10845,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -10779,6 +10865,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -11032,6 +11119,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -11043,18 +11131,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -11062,6 +11151,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -11354,6 +11444,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -11365,18 +11456,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -11384,6 +11476,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -11663,6 +11756,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -11674,18 +11768,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -11693,6 +11788,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -12517,6 +12613,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -12528,18 +12625,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -12547,6 +12645,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -12800,6 +12899,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -12811,18 +12911,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -12830,6 +12931,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -13033,6 +13135,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -13044,18 +13147,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -13063,6 +13167,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -13276,6 +13381,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -13287,18 +13393,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -13306,6 +13413,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -13920,6 +14028,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -13931,18 +14040,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -13950,6 +14060,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -14175,6 +14286,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -14186,18 +14298,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -14205,6 +14318,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -14586,6 +14700,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -14597,18 +14712,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -14616,6 +14732,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -26045,6 +26162,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -26056,18 +26174,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -26075,6 +26194,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`
@@ -26330,6 +26450,7 @@ paths:
             Códigos possíveis (`code`):
             - `identity.address_not_found`
             - `identity.cobrowse_not_found`
+            - `identity.customer_not_found`
             - `identity.email_change_not_found`
             - `identity.impersonation_not_found`
             - `identity.membership_not_found`
@@ -26341,18 +26462,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: identity.account_unavailable
+                code: identity.access_separation
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/identity.account_unavailable
+                type: https://docs.sellvex.com.br/problems/identity.access_separation
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `identity.access_separation`
             - `identity.account_unavailable`
             - `identity.avatars_unavailable`
             - `identity.bootstrap_closed`
@@ -26360,6 +26482,7 @@ paths:
             - `identity.cobrowse_invalid`
             - `identity.cobrowse_not_live`
             - `identity.contact_taken`
+            - `identity.customers_unavailable`
             - `identity.email_change_unavailable`
             - `identity.email_taken`
             - `identity.impersonation_is_read_only`

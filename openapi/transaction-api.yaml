@@ -51525,6 +51525,14 @@ paths:
             description: Keeps the orders of one store.
             format: uuid
             type: string
+        - description: Keeps the orders of one buyer (the buyer's subject).
+          explode: false
+          in: query
+          name: buyer
+          schema:
+            description: Keeps the orders of one buyer (the buyer's subject).
+            maxLength: 255
+            type: string
         - description: Orders placed on or after this day (UTC).
           explode: false
           in: query
