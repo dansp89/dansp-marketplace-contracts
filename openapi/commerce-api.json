@@ -35389,7 +35389,7 @@
     },
     "/v1/platform/reviews": {
       "get": {
-        "description": "Newest first, with the total, for the platform's operators. Filter by state, store or organization.",
+        "description": "Newest first, with the total, for the platform's operators. Filter by state, store, organization or buyer.",
         "operationId": "reviews.platformReviews.list",
         "parameters": [
           {
@@ -35422,6 +35422,17 @@
             "schema": {
               "description": "Only reviews of the stores of this organization.",
               "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Keeps the rows of one buyer (the buyer's subject).",
+            "explode": false,
+            "in": "query",
+            "name": "buyer",
+            "schema": {
+              "description": "Keeps the rows of one buyer (the buyer's subject).",
+              "maxLength": 255,
               "type": "string"
             }
           },

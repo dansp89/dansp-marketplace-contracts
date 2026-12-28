@@ -11057,7 +11057,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -11065,13 +11065,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -11256,7 +11257,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -11264,13 +11265,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -11522,7 +11524,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -11530,13 +11532,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -11785,7 +11788,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -11793,13 +11796,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -12593,7 +12597,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -12601,13 +12605,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -12787,7 +12792,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -12795,13 +12800,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -13009,7 +13015,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13017,13 +13023,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -13209,7 +13216,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13217,13 +13224,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -13475,7 +13483,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13483,13 +13491,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -16678,7 +16687,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -16686,13 +16695,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
@@ -16831,7 +16841,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: loyalty.invalid_gift_card
+                code: loyalty.buyer_required
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -16839,13 +16849,14 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/loyalty.invalid_gift_card
+                type: https://docs.sellvex.com.br/problems/loyalty.buyer_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `loyalty.buyer_required`
             - `loyalty.invalid_gift_card`
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
