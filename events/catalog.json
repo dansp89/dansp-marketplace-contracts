@@ -53,7 +53,7 @@
       "module": "ads",
       "type": "ad_charge.billed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.ads.ad_charge.billed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.ads.ad_charge.billed.v1",
       "payload": [
         {
           "name": "charge_id",
@@ -94,7 +94,7 @@
       "module": "ads",
       "type": "ad_charge.refunded",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.ads.ad_charge.refunded.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.ads.ad_charge.refunded.v1",
       "payload": [
         {
           "name": "charge_id",
@@ -135,7 +135,7 @@
       "module": "alerts",
       "type": "watch.triggered",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.alerts.watch.triggered.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.alerts.watch.triggered.v1",
       "payload": [
         {
           "name": "watch_id",
@@ -180,7 +180,7 @@
       "module": "carts",
       "type": "cart.abandoned",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.carts.cart.abandoned.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.carts.cart.abandoned.v1",
       "payload": [
         {
           "name": "cart_id",
@@ -201,7 +201,7 @@
       "module": "carts",
       "type": "cart.checked_out",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.carts.cart.checked_out.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.carts.cart.checked_out.v1",
       "payload": [
         {
           "name": "cart_id",
@@ -221,7 +221,7 @@
       "module": "carts",
       "type": "cart.expired",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.carts.cart.expired.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.carts.cart.expired.v1",
       "payload": [
         {
           "name": "cart_id",
@@ -242,7 +242,7 @@
       "module": "catalog",
       "type": "brand.reviewed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.brand.reviewed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.catalog.brand.reviewed.v1",
       "payload": [
         {
           "name": "brand_id",
@@ -281,7 +281,7 @@
       "module": "catalog",
       "type": "product.archived",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.product.archived.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.catalog.product.archived.v1",
       "payload": [
         {
           "name": "product_id",
@@ -309,7 +309,7 @@
       "module": "catalog",
       "type": "product.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.product.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.catalog.product.created.v1",
       "payload": [
         {
           "name": "product_id",
@@ -337,7 +337,7 @@
       "module": "catalog",
       "type": "product.published",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.product.published.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.catalog.product.published.v1",
       "payload": [
         {
           "name": "product_id",
@@ -365,7 +365,7 @@
       "module": "catalog",
       "type": "product.unpublished",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.product.unpublished.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.catalog.product.unpublished.v1",
       "payload": [
         {
           "name": "product_id",
@@ -393,7 +393,7 @@
       "module": "catalog",
       "type": "product.updated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.product.updated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.catalog.product.updated.v1",
       "payload": [
         {
           "name": "product_id",
@@ -421,7 +421,7 @@
       "module": "catalog",
       "type": "variant.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.variant.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.catalog.variant.created.v1",
       "payload": [
         {
           "name": "variant_id",
@@ -445,7 +445,7 @@
       "module": "cdl",
       "type": "store.imported",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.cdl.store.imported.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.cdl.store.imported.v1",
       "payload": [
         {
           "name": "cdl_id",
@@ -473,7 +473,7 @@
       "module": "channels",
       "type": "channel.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.channels.channel.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.channels.channel.created.v1",
       "payload": [
         {
           "name": "channel_id",
@@ -507,7 +507,7 @@
       "module": "channels",
       "type": "channel.status_changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.channels.channel.status_changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.channels.channel.status_changed.v1",
       "payload": [
         {
           "name": "channel_id",
@@ -541,7 +541,7 @@
       "module": "commissions",
       "type": "commission.calculated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.commissions.commission.calculated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.commissions.commission.calculated.v1",
       "payload": [
         {
           "name": "seller_order_id",
@@ -591,7 +591,7 @@
       "module": "commissions",
       "type": "refund.decided",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.commissions.refund.decided.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.commissions.refund.decided.v1",
       "payload": [
         {
           "name": "decision_id",
@@ -701,7 +701,7 @@
       "module": "controlplane",
       "type": "cell.status_changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.cell.status_changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.cell.status_changed.v1",
       "payload": [
         {
           "name": "cell_id",
@@ -721,7 +721,7 @@
       "module": "controlplane",
       "type": "module.disabled",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.module.disabled.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.module.disabled.v1",
       "payload": [
         {
           "name": "store_id",
@@ -749,7 +749,7 @@
       "module": "controlplane",
       "type": "module.enabled",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.module.enabled.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.module.enabled.v1",
       "payload": [
         {
           "name": "store_id",
@@ -777,7 +777,7 @@
       "module": "controlplane",
       "type": "module.installed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.module.installed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.module.installed.v1",
       "payload": [
         {
           "name": "store_id",
@@ -805,7 +805,7 @@
       "module": "controlplane",
       "type": "module.kill_switch_changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.module.kill_switch_changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.module.kill_switch_changed.v1",
       "payload": [
         {
           "name": "module_id",
@@ -821,7 +821,7 @@
       "module": "controlplane",
       "type": "module.uninstalled",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.module.uninstalled.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.module.uninstalled.v1",
       "payload": [
         {
           "name": "store_id",
@@ -849,7 +849,7 @@
       "module": "controlplane",
       "type": "policy.changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.policy.changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.policy.changed.v1",
       "payload": [
         {
           "name": "store_id",
@@ -880,7 +880,7 @@
       "module": "controlplane",
       "type": "store.placed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.store.placed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.store.placed.v1",
       "payload": [
         {
           "name": "store_id",
@@ -900,7 +900,7 @@
       "module": "controlplane",
       "type": "store.relocated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.store.relocated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.controlplane.store.relocated.v1",
       "payload": [
         {
           "name": "relocation_id",
@@ -936,7 +936,7 @@
       "module": "couriers",
       "type": "courier.reviewed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.couriers.courier.reviewed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.couriers.courier.reviewed.v1",
       "payload": [
         {
           "name": "courier_id",
@@ -957,7 +957,7 @@
       "module": "couriers",
       "type": "document.expired",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.couriers.document.expired.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.couriers.document.expired.v1",
       "payload": [
         {
           "name": "document_id",
@@ -981,7 +981,7 @@
       "module": "digital",
       "type": "grant.issued",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.digital.grant.issued.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.digital.grant.issued.v1",
       "payload": [
         {
           "name": "grant_id",
@@ -1036,7 +1036,7 @@
       "module": "digital",
       "type": "grant.revoked",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.digital.grant.revoked.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.digital.grant.revoked.v1",
       "payload": [
         {
           "name": "grant_id",
@@ -1091,7 +1091,7 @@
       "module": "digital",
       "type": "license.activated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.digital.license.activated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.digital.license.activated.v1",
       "payload": [
         {
           "name": "license_id",
@@ -1133,7 +1133,7 @@
       "module": "digital",
       "type": "license.deactivated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.digital.license.deactivated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.digital.license.deactivated.v1",
       "payload": [
         {
           "name": "license_id",
@@ -1175,7 +1175,7 @@
       "module": "dispatch",
       "type": "courier_dispute.opened",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.courier_dispute.opened.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.dispatch.courier_dispute.opened.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -1237,7 +1237,7 @@
       "module": "dispatch",
       "type": "courier_dispute.resolved",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.courier_dispute.resolved.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.dispatch.courier_dispute.resolved.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -1299,7 +1299,7 @@
       "module": "dispatch",
       "type": "offer.made",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.offer.made.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.dispatch.offer.made.v1",
       "payload": [
         {
           "name": "offer_id",
@@ -1343,7 +1343,7 @@
       "module": "dispatch",
       "type": "period.closed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.period.closed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.dispatch.period.closed.v1",
       "payload": [
         {
           "name": "closing_id",
@@ -1395,7 +1395,7 @@
       "module": "dispatch",
       "type": "ride.completed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.ride.completed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.dispatch.ride.completed.v1",
       "payload": [
         {
           "name": "ride_id",
@@ -1459,7 +1459,7 @@
       "module": "dispatch",
       "type": "task.escalated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.task.escalated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.dispatch.task.escalated.v1",
       "payload": [
         {
           "name": "task_id",
@@ -1483,7 +1483,7 @@
       "module": "dispatch",
       "type": "task.progressed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.task.progressed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.dispatch.task.progressed.v1",
       "payload": [
         {
           "name": "task_id",
@@ -1527,7 +1527,7 @@
       "module": "i18n",
       "type": "translation.published",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.i18n.translation.published.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.i18n.translation.published.v1",
       "payload": [
         {
           "name": "translation_id",
@@ -1559,7 +1559,7 @@
       "module": "identity",
       "type": "cobrowse.ended",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.cobrowse.ended.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.identity.cobrowse.ended.v1",
       "payload": [
         {
           "name": "session_id",
@@ -1583,7 +1583,7 @@
       "module": "identity",
       "type": "cobrowse.started",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.cobrowse.started.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.identity.cobrowse.started.v1",
       "payload": [
         {
           "name": "session_id",
@@ -1607,7 +1607,7 @@
       "module": "identity",
       "type": "impersonation.started",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.impersonation.started.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.identity.impersonation.started.v1",
       "payload": [
         {
           "name": "session_id",
@@ -1639,7 +1639,7 @@
       "module": "identity",
       "type": "membership.granted",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.membership.granted.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.identity.membership.granted.v1",
       "payload": [
         {
           "name": "membership_id",
@@ -1664,7 +1664,7 @@
       "module": "identity",
       "type": "membership.overridden",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.membership.overridden.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.identity.membership.overridden.v1",
       "payload": [
         {
           "name": "membership_id",
@@ -1689,7 +1689,7 @@
       "module": "identity",
       "type": "membership.revoked",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.membership.revoked.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.identity.membership.revoked.v1",
       "payload": [
         {
           "name": "membership_id",
@@ -1714,7 +1714,7 @@
       "module": "identity",
       "type": "role.changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.role.changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.identity.role.changed.v1",
       "payload": [
         {
           "name": "organization_id",
@@ -1739,7 +1739,7 @@
       "module": "integrations",
       "type": "erp_sync.completed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.integrations.erp_sync.completed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.integrations.erp_sync.completed.v1",
       "payload": [
         {
           "name": "run_id",
@@ -1791,7 +1791,7 @@
       "module": "integrations",
       "type": "erp_sync.failed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.integrations.erp_sync.failed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.integrations.erp_sync.failed.v1",
       "payload": [
         {
           "name": "run_id",
@@ -1843,7 +1843,7 @@
       "module": "inventory",
       "type": "reservation.confirmed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.inventory.reservation.confirmed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.inventory.reservation.confirmed.v1",
       "payload": [
         {
           "name": "reservation_id",
@@ -1875,7 +1875,7 @@
       "module": "inventory",
       "type": "reservation.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.inventory.reservation.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.inventory.reservation.created.v1",
       "payload": [
         {
           "name": "reservation_id",
@@ -1907,7 +1907,7 @@
       "module": "inventory",
       "type": "reservation.expired",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.inventory.reservation.expired.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.inventory.reservation.expired.v1",
       "payload": [
         {
           "name": "reservation_id",
@@ -1939,7 +1939,7 @@
       "module": "inventory",
       "type": "reservation.released",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.inventory.reservation.released.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.inventory.reservation.released.v1",
       "payload": [
         {
           "name": "reservation_id",
@@ -1971,7 +1971,7 @@
       "module": "inventory",
       "type": "stock.adjusted",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.inventory.stock.adjusted.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.inventory.stock.adjusted.v1",
       "payload": [
         {
           "name": "store_id",
@@ -2003,7 +2003,7 @@
       "module": "jobs",
       "type": "job.finished",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.jobs.job.finished.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.jobs.job.finished.v1",
       "payload": [
         {
           "name": "job_id",
@@ -2041,7 +2041,7 @@
       "module": "jobs",
       "type": "job.submitted",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.jobs.job.submitted.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.jobs.job.submitted.v1",
       "payload": [
         {
           "name": "job_id",
@@ -2079,7 +2079,7 @@
       "module": "ledger",
       "type": "transaction.posted",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.ledger.transaction.posted.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.ledger.transaction.posted.v1",
       "payload": [
         {
           "name": "transaction_id",
@@ -2133,7 +2133,7 @@
       "module": "loyalty",
       "type": "points.earned",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.earned.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.loyalty.points.earned.v1",
       "payload": [
         {
           "name": "movement_id",
@@ -2173,7 +2173,7 @@
       "module": "loyalty",
       "type": "points.expired",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.expired.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.loyalty.points.expired.v1",
       "payload": [
         {
           "name": "movement_id",
@@ -2213,7 +2213,7 @@
       "module": "loyalty",
       "type": "points.redeemed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.redeemed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.loyalty.points.redeemed.v1",
       "payload": [
         {
           "name": "movement_id",
@@ -2253,7 +2253,7 @@
       "module": "loyalty",
       "type": "points.restored",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.restored.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.loyalty.points.restored.v1",
       "payload": [
         {
           "name": "movement_id",
@@ -2293,7 +2293,7 @@
       "module": "loyalty",
       "type": "points.reversed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.reversed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.loyalty.points.reversed.v1",
       "payload": [
         {
           "name": "movement_id",
@@ -2333,7 +2333,7 @@
       "module": "media",
       "type": "media.archived",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.media.media.archived.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.media.media.archived.v1",
       "payload": [
         {
           "name": "media_id",
@@ -2375,7 +2375,7 @@
       "module": "media",
       "type": "media.deleted",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.media.media.deleted.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.media.media.deleted.v1",
       "payload": [
         {
           "name": "media_id",
@@ -2417,7 +2417,7 @@
       "module": "media",
       "type": "media.published",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.media.media.published.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.media.media.published.v1",
       "payload": [
         {
           "name": "media_id",
@@ -2459,7 +2459,7 @@
       "module": "media",
       "type": "media.ready",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.media.media.ready.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.media.media.ready.v1",
       "payload": [
         {
           "name": "media_id",
@@ -2501,7 +2501,7 @@
       "module": "media",
       "type": "media.rejected",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.media.media.rejected.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.media.media.rejected.v1",
       "payload": [
         {
           "name": "media_id",
@@ -2543,7 +2543,7 @@
       "module": "media",
       "type": "media.uploaded",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.media.media.uploaded.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.media.media.uploaded.v1",
       "payload": [
         {
           "name": "media_id",
@@ -2585,7 +2585,7 @@
       "module": "notifications",
       "type": "delivery.failed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.notifications.delivery.failed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.notifications.delivery.failed.v1",
       "payload": [
         {
           "name": "delivery_id",
@@ -2621,7 +2621,7 @@
       "module": "notifications",
       "type": "delivery.requested",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.notifications.delivery.requested.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.notifications.delivery.requested.v1",
       "payload": [
         {
           "name": "delivery_id",
@@ -2657,7 +2657,7 @@
       "module": "notifications",
       "type": "delivery.sent",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.notifications.delivery.sent.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.notifications.delivery.sent.v1",
       "payload": [
         {
           "name": "delivery_id",
@@ -2693,7 +2693,7 @@
       "module": "orders",
       "type": "fulfillment.changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.orders.fulfillment.changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.orders.fulfillment.changed.v1",
       "payload": [
         {
           "name": "seller_order_id",
@@ -2726,7 +2726,7 @@
       "module": "orders",
       "type": "message.posted",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.orders.message.posted.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.orders.message.posted.v1",
       "payload": [
         {
           "name": "message_id",
@@ -2759,7 +2759,7 @@
       "module": "orders",
       "type": "order.cancelled",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.orders.order.cancelled.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.orders.order.cancelled.v1",
       "payload": [
         {
           "name": "seller_order_id",
@@ -2801,7 +2801,7 @@
       "module": "orders",
       "type": "order.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.orders.order.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.orders.order.created.v1",
       "payload": [
         {
           "name": "seller_order_id",
@@ -2843,7 +2843,7 @@
       "module": "orders",
       "type": "order.placed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.orders.order.placed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.orders.order.placed.v1",
       "payload": [
         {
           "name": "seller_order_id",
@@ -2885,7 +2885,7 @@
       "module": "organizations",
       "type": "account.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.organizations.account.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.organizations.account.created.v1",
       "payload": [
         {
           "name": "account_id",
@@ -2905,7 +2905,7 @@
       "module": "organizations",
       "type": "organization.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.organizations.organization.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.organizations.organization.created.v1",
       "payload": [
         {
           "name": "organization_id",
@@ -2921,7 +2921,7 @@
       "module": "payments",
       "type": "payment.authorized",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.payments.payment.authorized.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.payments.payment.authorized.v1",
       "payload": [
         {
           "name": "payment_id",
@@ -2974,7 +2974,7 @@
       "module": "payments",
       "type": "payment.captured",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.payments.payment.captured.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.payments.payment.captured.v1",
       "payload": [
         {
           "name": "payment_id",
@@ -3027,7 +3027,7 @@
       "module": "payments",
       "type": "payment.failed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.payments.payment.failed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.payments.payment.failed.v1",
       "payload": [
         {
           "name": "payment_id",
@@ -3080,7 +3080,7 @@
       "module": "payments",
       "type": "payment.refunded",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.payments.payment.refunded.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.payments.payment.refunded.v1",
       "payload": [
         {
           "name": "payment_id",
@@ -3133,7 +3133,7 @@
       "module": "payments",
       "type": "payment.voided",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.payments.payment.voided.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.payments.payment.voided.v1",
       "payload": [
         {
           "name": "payment_id",
@@ -3186,7 +3186,7 @@
       "module": "payouts",
       "type": "courier.paid",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.payouts.courier.paid.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.payouts.courier.paid.v1",
       "payload": [
         {
           "name": "payout_id",
@@ -3222,7 +3222,7 @@
       "module": "pricing",
       "type": "price_list.activated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.pricing.price_list.activated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.pricing.price_list.activated.v1",
       "payload": [
         {
           "name": "price_list_id",
@@ -3254,7 +3254,7 @@
       "module": "pricing",
       "type": "price_list.archived",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.pricing.price_list.archived.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.pricing.price_list.archived.v1",
       "payload": [
         {
           "name": "price_list_id",
@@ -3286,7 +3286,7 @@
       "module": "pricing",
       "type": "price_list.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.pricing.price_list.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.pricing.price_list.created.v1",
       "payload": [
         {
           "name": "price_list_id",
@@ -3318,7 +3318,7 @@
       "module": "pricing",
       "type": "price_list.updated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.pricing.price_list.updated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.pricing.price_list.updated.v1",
       "payload": [
         {
           "name": "price_list_id",
@@ -3350,7 +3350,7 @@
       "module": "promotions",
       "type": "promotion.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.promotions.promotion.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.promotions.promotion.created.v1",
       "payload": [
         {
           "name": "promotion_id",
@@ -3382,7 +3382,7 @@
       "module": "promotions",
       "type": "promotion.redeemed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.promotions.promotion.redeemed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.promotions.promotion.redeemed.v1",
       "payload": [
         {
           "name": "promotion_id",
@@ -3414,7 +3414,7 @@
       "module": "promotions",
       "type": "promotion.status_changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.promotions.promotion.status_changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.promotions.promotion.status_changed.v1",
       "payload": [
         {
           "name": "promotion_id",
@@ -3446,7 +3446,7 @@
       "module": "reconciliation",
       "type": "case.closed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.reconciliation.case.closed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.reconciliation.case.closed.v1",
       "payload": [
         {
           "name": "case_id",
@@ -3495,7 +3495,7 @@
       "module": "reconciliation",
       "type": "case.opened",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.reconciliation.case.opened.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.reconciliation.case.opened.v1",
       "payload": [
         {
           "name": "case_id",
@@ -3544,7 +3544,7 @@
       "module": "returns",
       "type": "dispute.answered",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.answered.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.dispute.answered.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -3644,7 +3644,7 @@
       "module": "returns",
       "type": "dispute.appeal_decided",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.appeal_decided.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.dispute.appeal_decided.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -3744,7 +3744,7 @@
       "module": "returns",
       "type": "dispute.appealed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.appealed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.dispute.appealed.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -3844,7 +3844,7 @@
       "module": "returns",
       "type": "dispute.cancelled",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.cancelled.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.dispute.cancelled.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -3944,7 +3944,7 @@
       "module": "returns",
       "type": "dispute.escalated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.escalated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.dispute.escalated.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -4044,7 +4044,7 @@
       "module": "returns",
       "type": "dispute.opened",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.opened.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.dispute.opened.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -4144,7 +4144,7 @@
       "module": "returns",
       "type": "dispute.resolved",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.resolved.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.dispute.resolved.v1",
       "payload": [
         {
           "name": "dispute_id",
@@ -4244,7 +4244,7 @@
       "module": "returns",
       "type": "return.decided",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.return.decided.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.return.decided.v1",
       "payload": [
         {
           "name": "request_id",
@@ -4281,7 +4281,7 @@
       "module": "returns",
       "type": "return.received",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.return.received.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.return.received.v1",
       "payload": [
         {
           "name": "request_id",
@@ -4318,7 +4318,7 @@
       "module": "returns",
       "type": "return.refunded",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.return.refunded.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.return.refunded.v1",
       "payload": [
         {
           "name": "request_id",
@@ -4355,7 +4355,7 @@
       "module": "returns",
       "type": "return.requested",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.return.requested.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.returns.return.requested.v1",
       "payload": [
         {
           "name": "request_id",
@@ -4392,7 +4392,7 @@
       "module": "reviews",
       "type": "question.answered",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.reviews.question.answered.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.reviews.question.answered.v1",
       "payload": [
         {
           "name": "question_id",
@@ -4425,7 +4425,7 @@
       "module": "reviews",
       "type": "question.asked",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.reviews.question.asked.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.reviews.question.asked.v1",
       "payload": [
         {
           "name": "question_id",
@@ -4458,7 +4458,7 @@
       "module": "reviews",
       "type": "question.pending",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.reviews.question.pending.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.reviews.question.pending.v1",
       "payload": [
         {
           "name": "question_id",
@@ -4491,7 +4491,7 @@
       "module": "shipping",
       "type": "shipment.cancelled",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.shipping.shipment.cancelled.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.shipping.shipment.cancelled.v1",
       "payload": [
         {
           "name": "shipment_id",
@@ -4536,7 +4536,7 @@
       "module": "shipping",
       "type": "shipment.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.shipping.shipment.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.shipping.shipment.created.v1",
       "payload": [
         {
           "name": "shipment_id",
@@ -4581,7 +4581,7 @@
       "module": "shipping",
       "type": "shipment.delivered",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.shipping.shipment.delivered.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.shipping.shipment.delivered.v1",
       "payload": [
         {
           "name": "shipment_id",
@@ -4626,7 +4626,7 @@
       "module": "shipping",
       "type": "shipment.tracked",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.shipping.shipment.tracked.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.shipping.shipment.tracked.v1",
       "payload": [
         {
           "name": "shipment_id",
@@ -4671,7 +4671,7 @@
       "module": "stores",
       "type": "application.changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.application.changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.stores.application.changed.v1",
       "payload": [
         {
           "name": "store_id",
@@ -4701,7 +4701,7 @@
       "module": "stores",
       "type": "hostname.changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.hostname.changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.stores.hostname.changed.v1",
       "payload": [
         {
           "name": "store_id",
@@ -4733,7 +4733,7 @@
       "module": "stores",
       "type": "store.activated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.store.activated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.stores.store.activated.v1",
       "payload": [
         {
           "name": "store_id",
@@ -4753,7 +4753,7 @@
       "module": "stores",
       "type": "store.availability",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.store.availability.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.stores.store.availability.v1",
       "payload": [
         {
           "name": "store_id",
@@ -4781,7 +4781,7 @@
       "module": "stores",
       "type": "store.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.store.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.stores.store.created.v1",
       "payload": [
         {
           "name": "store_id",
@@ -4809,7 +4809,7 @@
       "module": "stores",
       "type": "store.updated",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.store.updated.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.stores.store.updated.v1",
       "payload": [
         {
           "name": "store_id",
@@ -4825,7 +4825,7 @@
       "module": "stores",
       "type": "verification.changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.verification.changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.stores.verification.changed.v1",
       "payload": [
         {
           "name": "store_id",
@@ -4855,7 +4855,7 @@
       "module": "stores",
       "type": "warning.changed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.warning.changed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.stores.warning.changed.v1",
       "payload": [
         {
           "name": "store_id",
@@ -4896,7 +4896,7 @@
       "module": "tax",
       "type": "invoice_fee.charged",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.tax.invoice_fee.charged.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.tax.invoice_fee.charged.v1",
       "payload": [
         {
           "name": "document_id",
@@ -4940,7 +4940,7 @@
       "module": "tax",
       "type": "invoice_fee.reversed",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.tax.invoice_fee.reversed.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.tax.invoice_fee.reversed.v1",
       "payload": [
         {
           "name": "document_id",
@@ -4984,7 +4984,7 @@
       "module": "webhooks",
       "type": "subscription.created",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.webhooks.subscription.created.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.webhooks.subscription.created.v1",
       "payload": [
         {
           "name": "subscription_id",
@@ -5016,7 +5016,7 @@
       "module": "webhooks",
       "type": "subscription.deleted",
       "version": 1,
-      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.webhooks.subscription.deleted.v1",
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.webhooks.subscription.deleted.v1",
       "payload": [
         {
           "name": "subscription_id",

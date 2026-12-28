@@ -10,7 +10,7 @@ set -euo pipefail
 cat >&2 <<'MSG'
 sync.sh is superseded. From the core checkout, run:
 
-  sellvex contracts-publish --local --reason "why this is being published"
+  dansp contracts-publish --local --reason "why this is being published"
 
 It publishes both audiences (openapi/ and openapi/public/), records the
 checksums, and leaves the commit to you.
