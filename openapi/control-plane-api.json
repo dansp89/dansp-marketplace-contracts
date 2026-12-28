@@ -2665,6 +2665,11 @@
             "description": "Empty removes it.",
             "maxLength": 30,
             "type": "string"
+          },
+          "tax_id": {
+            "description": "The buyer's CPF or CNPJ, formatted or not, for the platform to find the account by it. Empty removes it; check digits are verified.",
+            "maxLength": 20,
+            "type": "string"
           }
         },
         "type": "object"
@@ -5904,6 +5909,10 @@
           },
           "created_at": {
             "format": "date-time",
+            "type": "string"
+          },
+          "document": {
+            "description": "CPF or CNPJ, digits only. Masked without identity.customers.reveal.",
             "type": "string"
           },
           "email": {
@@ -16712,7 +16721,7 @@
             "bearer": []
           }
         ],
-        "summary": "Change my name or phone",
+        "summary": "Change my name, phone or CPF/CNPJ",
         "tags": [
           "identity"
         ],
@@ -18272,7 +18281,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 1000,
-        "x-sellvex-max-database-queries": 7,
+        "x-sellvex-max-database-queries": 8,
         "x-sellvex-performance-class": "control-plane",
         "x-sellvex-replica-allowed": false
       }
@@ -36253,16 +36262,16 @@
     },
     "/v1/platform/customers": {
       "get": {
-        "description": "The buyers' own accounts, newest first, never the platform staff nor the store teams (DEC-ID-012). E-mail and phone are masked without identity.customers.reveal.",
+        "description": "The buyers' own accounts, newest first, never the platform staff nor the store teams (DEC-ID-012). q finds a buyer by part of the name (accents ignored), of the e-mail or of the phone, or by the whole CPF/CNPJ. E-mail, phone and document are masked without identity.customers.reveal; a search by document is recorded in the audit trail.",
         "operationId": "identity.platformCustomers.list",
         "parameters": [
           {
-            "description": "An e-mail (exact match), or part of the identifier or of the phone.",
+            "description": "Part of the name (accents and case ignored), of the e-mail, of the phone or of the identifier; or a whole CPF or CNPJ, formatted or not, which matches exactly and is recorded in the audit trail. Without identity.customers.reveal the results come masked.",
             "explode": false,
             "in": "query",
             "name": "q",
             "schema": {
-              "description": "An e-mail (exact match), or part of the identifier or of the phone.",
+              "description": "Part of the name (accents and case ignored), of the e-mail, of the phone or of the identifier; or a whole CPF or CNPJ, formatted or not, which matches exactly and is recorded in the audit trail. Without identity.customers.reveal the results come masked.",
               "maxLength": 254,
               "type": "string"
             }
@@ -55875,7 +55884,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 1000,
-        "x-sellvex-max-database-queries": 214,
+        "x-sellvex-max-database-queries": 215,
         "x-sellvex-performance-class": "control-plane",
         "x-sellvex-replica-allowed": false
       }

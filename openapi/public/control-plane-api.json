@@ -1076,6 +1076,11 @@
             "description": "Empty removes it.",
             "maxLength": 30,
             "type": "string"
+          },
+          "tax_id": {
+            "description": "The buyer's CPF or CNPJ, formatted or not, for the platform to find the account by it. Empty removes it; check digits are verified.",
+            "maxLength": 20,
+            "type": "string"
           }
         },
         "type": "object"
@@ -4616,7 +4621,7 @@
             "bearer": []
           }
         ],
-        "summary": "Change my name or phone",
+        "summary": "Change my name, phone or CPF/CNPJ",
         "tags": [
           "identity"
         ],
@@ -6176,7 +6181,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 1000,
-        "x-sellvex-max-database-queries": 7,
+        "x-sellvex-max-database-queries": 8,
         "x-sellvex-performance-class": "control-plane",
         "x-sellvex-replica-allowed": false
       }
@@ -12891,7 +12896,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 1000,
-        "x-sellvex-max-database-queries": 214,
+        "x-sellvex-max-database-queries": 215,
         "x-sellvex-performance-class": "control-plane",
         "x-sellvex-replica-allowed": false
       }
