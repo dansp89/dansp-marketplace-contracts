@@ -12677,6 +12677,16 @@
               "null"
             ]
           },
+          "share_visibility": {
+            "description": "What this partner sees of the split in the portal; empty follows partners.share_visibility.",
+            "enum": [
+              "all",
+              "own",
+              "none",
+              ""
+            ],
+            "type": "string"
+          },
           "version": {
             "description": "Required on update: the version read.",
             "format": "int64",
@@ -12883,6 +12893,15 @@
               "null"
             ]
           },
+          "share_visibility": {
+            "description": "What the viewer sees of the split: every partner's part, only its own (the platform's rest hidden too), or none.",
+            "enum": [
+              "all",
+              "own",
+              "none"
+            ],
+            "type": "string"
+          },
           "to": {
             "description": "Last month of the range, inclusive.",
             "type": "string"
@@ -12927,6 +12946,7 @@
         },
         "required": [
           "manager",
+          "share_visibility",
           "sections",
           "currency",
           "from",
@@ -14461,6 +14481,10 @@
               "null"
             ]
           },
+          "share_visibility": {
+            "description": "What this partner sees of the split: all, own, none; empty follows partners.share_visibility.",
+            "type": "string"
+          },
           "status": {
             "enum": [
               "invited",
@@ -14487,6 +14511,7 @@
           "revenue_share",
           "revenue_share_percent",
           "remainder_receiver",
+          "share_visibility",
           "joined_on",
           "contribution",
           "currency",
