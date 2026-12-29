@@ -701,7 +701,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (457 operações)
+## transaction-api (458 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -919,6 +919,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/public/loyalty` | `loyalty.publicPrograms.get` | Programas de fidelidade em vigor | sim |  |  |  |  |
 | GET | `/v1/public/stores/{store_id}/gift-cards` | `loyalty.publicGiftCards.get` | A loja aceita vale-presente? | sim |  |  |  |  |
 | POST | `/v1/shipping-notifications/{carrier}` | `shipping.notifications.receive` | Receive a carrier notification | sim |  |  |  |  |
+| GET | `/v1/storefronts/stores/{store_id}/boleto-installments` | `storefront.boletoInstallments.get` | Se a loja parcela no boleto (crediário) | sim |  |  |  |  |
 | GET | `/v1/storefronts/stores/{store_id}/pay-on-delivery` | `storefront.payOnDelivery.get` | Se a loja aceita pagar na entrega | sim |  |  |  |  |
 | POST | `/v1/storefronts/{store_id}/checkouts` | `storefront.checkouts.create` | Buy what is in a cart | sim |  |  |  |  |
 | GET | `/v1/storefronts/{store_id}/checkouts/{checkout_id}` | `storefront.checkouts.get` | Read a checkout | sim |  |  |  |  |
