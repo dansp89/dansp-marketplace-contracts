@@ -9437,6 +9437,9 @@ components:
             - pf
             - pj
           type: string
+        remainder_receiver:
+          description: Marks the one partner that takes the cents left under partners.remainder_rule fixed_partner (409 partners.remainder_receiver_taken when another has it).
+          type: boolean
         revenue_share:
           $ref: "#/components/schemas/Fraction"
           description: Exact part of the platform fee as num/den (den up to 1000000); the partners together never pass the whole fee (409 partners.revenue_share_over_100). The rest stays with the platform.
@@ -10759,6 +10762,9 @@ components:
             - pf
             - pj
           type: string
+        remainder_receiver:
+          description: Takes the cents left when partners.remainder_rule is fixed_partner.
+          type: boolean
         revenue_share:
           $ref: "#/components/schemas/Fraction"
           description: Exact part of the platform fee as num/den (1/3 is a third of the fee). Each order is split to the cent by largest remainder.
@@ -10792,6 +10798,7 @@ components:
         - equity_bp
         - revenue_share
         - revenue_share_percent
+        - remainder_receiver
         - joined_on
         - contribution
         - currency
@@ -14382,7 +14389,12 @@ components:
           type: integer
         milestone:
           type: string
+        reconcile_after:
+          format: int64
+          type: integer
         refund_after_release:
+          type: string
+        remainder_rule:
           type: string
         retention_years:
           format: int64
@@ -14403,6 +14415,8 @@ components:
         - dual_control
         - retention_years
         - base
+        - remainder_rule
+        - reconcile_after
       type: object
     ShareProjection:
       additionalProperties: false
@@ -46225,6 +46239,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -46402,6 +46417,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -46577,6 +46593,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -46752,6 +46769,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -46984,6 +47002,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -47161,6 +47180,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -47338,6 +47358,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -47546,6 +47567,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -56176,6 +56198,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -56383,6 +56406,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -56623,6 +56647,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -56835,6 +56860,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -57046,6 +57072,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -57253,6 +57280,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -57464,6 +57492,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -57671,6 +57700,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -57922,6 +57952,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -58108,6 +58139,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -58312,6 +58344,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -58508,6 +58541,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -58685,6 +58719,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -58862,6 +58897,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -59072,6 +59108,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -59312,6 +59349,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -59509,6 +59547,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -59724,6 +59763,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -59973,6 +60013,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -60222,6 +60263,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -60466,6 +60508,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -60681,6 +60724,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -60892,6 +60936,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -61101,6 +61146,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -61341,6 +61387,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -61524,6 +61571,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -61739,6 +61787,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -61957,6 +62006,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -62172,6 +62222,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -62418,6 +62469,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -62607,6 +62659,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -62828,6 +62881,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -63077,6 +63131,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
@@ -63326,6 +63381,7 @@ paths:
             - `partners.has_ledger`
             - `partners.no_payout_wallet`
             - `partners.not_a_company`
+            - `partners.remainder_receiver_taken`
             - `partners.revenue_share_over_100`
             - `partners.transfer_unavailable`
             - `partners.transfer_uncertain`
