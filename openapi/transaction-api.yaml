@@ -892,7 +892,6 @@ components:
         postal_code:
           type: string
       required:
-        - buyer_reference
         - holder_name
         - number
         - expiry_month
@@ -48737,6 +48736,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -48801,6 +48801,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -48979,6 +48980,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -49008,6 +49010,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -49224,6 +49227,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -49254,6 +49258,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -49470,6 +49475,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -49534,6 +49540,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -49751,6 +49758,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -49815,6 +49823,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -50023,6 +50032,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -50086,6 +50096,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -50306,6 +50317,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -50336,6 +50348,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -50553,6 +50566,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -50617,6 +50631,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -50834,6 +50849,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -50898,6 +50914,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -51088,6 +51105,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -51151,6 +51169,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -54947,6 +54966,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -54976,6 +54996,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -64787,6 +64808,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -64817,6 +64839,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -68440,6 +68463,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -68520,6 +68544,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -69323,6 +69348,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -69369,6 +69395,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -101351,6 +101378,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -101397,6 +101425,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -106493,6 +106522,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -106539,6 +106569,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -110708,6 +110739,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -110754,6 +110786,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -110959,6 +110992,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -111005,6 +111039,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -111230,6 +111265,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -111277,6 +111313,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -111503,6 +111540,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -111584,6 +111622,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -111811,6 +111850,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -111892,6 +111932,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -112110,6 +112151,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -112190,6 +112232,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -112420,6 +112463,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -112467,6 +112511,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -112694,6 +112739,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -112775,6 +112821,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -113007,6 +113054,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -113053,6 +113101,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -113263,6 +113312,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -113343,6 +113393,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -113541,6 +113592,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -113587,6 +113639,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -113774,6 +113827,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -113820,6 +113874,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -114013,6 +114068,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -114059,6 +114115,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -114278,6 +114335,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -114325,6 +114383,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -114546,6 +114605,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -114593,6 +114653,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -114820,6 +114881,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -114901,6 +114963,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -115128,6 +115191,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -115209,6 +115273,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -115436,6 +115501,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -115517,6 +115583,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -115744,6 +115811,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -115825,6 +115893,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -116046,6 +116115,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -116093,6 +116163,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -116314,6 +116385,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_refused`
             - `payments.sandbox_unsupported`
             - `payments.tokenization_unavailable`
             - `payments.unresolved`
@@ -116361,6 +116433,7 @@ paths:
             - `payments.card_expiry_invalid`
             - `payments.card_holder_invalid`
             - `payments.card_number_invalid`
+            - `payments.card_refused`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
