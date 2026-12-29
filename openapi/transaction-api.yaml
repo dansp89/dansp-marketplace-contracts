@@ -13586,6 +13586,76 @@ components:
         - visibility
         - regime_id
       type: object
+    StorePayment:
+      additionalProperties: false
+      properties:
+        amount:
+          format: int64
+          type: integer
+        captured_amount:
+          format: int64
+          type: integer
+        created_at:
+          format: date-time
+          type: string
+        currency:
+          type: string
+        failure_code:
+          type: string
+        id:
+          format: uuid
+          type: string
+        installments:
+          format: int64
+          type: integer
+        marketplace_order_id:
+          format: uuid
+          type: string
+        method:
+          description: "How the buyer paid, when known: pix, card, boleto, manual, on_delivery."
+          type: string
+        provider:
+          type: string
+        refunded_amount:
+          format: int64
+          type: integer
+        status:
+          enum:
+            - pending
+            - authorized
+            - failed
+            - unknown
+            - voided
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+      required:
+        - id
+        - marketplace_order_id
+        - provider
+        - status
+        - currency
+        - amount
+        - captured_amount
+        - refunded_amount
+        - created_at
+        - updated_at
+      type: object
+    StorePaymentListOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/StorePayment"
+          type:
+            - array
+            - "null"
+        next_cursor:
+          type: string
+      required:
+        - items
+      type: object
     StoreScanInputBody:
       additionalProperties: false
       properties:
@@ -21450,6 +21520,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -37543,6 +37614,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -37754,6 +37826,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -39391,6 +39464,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -44893,6 +44967,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -45075,6 +45150,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -45286,6 +45362,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -45541,6 +45618,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -45757,6 +45835,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -46013,6 +46092,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -46234,6 +46314,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -47210,6 +47291,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -49142,6 +49224,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -50024,6 +50107,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -56591,6 +56675,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -56803,6 +56888,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -80548,6 +80634,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -80762,6 +80849,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -80998,6 +81086,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -81268,6 +81357,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -89861,6 +89951,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -94974,6 +95065,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -98919,6 +99011,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -99156,6 +99249,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -99438,6 +99532,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -99493,6 +99588,258 @@ paths:
       x-dansp-max-database-queries: 8
       x-dansp-performance-class: transactional-write
       x-dansp-permission: payments.credentials.manage
+      x-dansp-replica-allowed: false
+      x-dansp-scope: store
+  /v1/stores/{store_id}/payments:
+    get:
+      description: Every payment of the store, newest first, by cursor, optionally in one state and within a creation period (created_from inclusive, created_to exclusive). Each payment's provider operations are on its own page.
+      operationId: payments.payments.list
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - description: Only payments in this state.
+          explode: false
+          in: query
+          name: status
+          schema:
+            description: Only payments in this state.
+            enum:
+              - pending
+              - authorized
+              - failed
+              - unknown
+              - voided
+            type: string
+        - description: Created at or after this instant (RFC 3339).
+          explode: false
+          in: query
+          name: created_from
+          schema:
+            description: Created at or after this instant (RFC 3339).
+            format: date-time
+            type: string
+        - description: Created before this instant (RFC 3339).
+          explode: false
+          in: query
+          name: created_to
+          schema:
+            description: Created before this instant (RFC 3339).
+            format: date-time
+            type: string
+        - explode: false
+          in: query
+          name: cursor
+          schema:
+            maxLength: 512
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StorePaymentListOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `payments.own_credentials_not_granted`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: payments.credential_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/payments.credential_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `payments.credential_not_found`
+            - `payments.payment_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: payments.capture_exceeds_authorized
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/payments.capture_exceeds_authorized
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `payments.capture_exceeds_authorized`
+            - `payments.credential_sealing_unavailable`
+            - `payments.idempotency_key_reused`
+            - `payments.manual_amount_mismatch`
+            - `payments.manual_deadline_passed`
+            - `payments.manual_method_not_accepted`
+            - `payments.manual_needs_deadline`
+            - `payments.no_credential`
+            - `payments.not_authorized`
+            - `payments.not_manual_pending`
+            - `payments.not_on_delivery_pending`
+            - `payments.not_voidable`
+            - `payments.on_delivery_amount_above_limit`
+            - `payments.on_delivery_fulfilment`
+            - `payments.on_delivery_needs_buyer`
+            - `payments.on_delivery_off`
+            - `payments.on_delivery_open_limit`
+            - `payments.provider_unavailable`
+            - `payments.provider_undefined`
+            - `payments.refund_exceeds_captured`
+            - `payments.unresolved`
+            - `request.conflict`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.dansp.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: payments.installment_amount_invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/payments.installment_amount_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `payments.installment_amount_invalid`
+            - `payments.invalid_credential`
+            - `payments.invalid_filter`
+            - `payments.invalid_payment`
+            - `payments.invalid_webhook`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List the store's payments
+      tags:
+        - payments
+      x-dansp-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-dansp-cache-policy: private
+      x-dansp-latency-budget-p99-ms: 150
+      x-dansp-max-database-queries: 3
+      x-dansp-performance-class: authenticated-read
+      x-dansp-permission: payments.payments.read
       x-dansp-replica-allowed: false
       x-dansp-scope: store
   /v1/stores/{store_id}/payments/installments:
@@ -99658,6 +100005,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -99866,6 +100214,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -100080,6 +100429,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.validation_failed`
@@ -100361,6 +100711,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -100644,6 +100995,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -100927,6 +101279,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -101210,6 +101563,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -101453,6 +101807,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -101696,6 +102051,7 @@ paths:
             Códigos possíveis (`code`):
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
+            - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
             - `request.idempotency_key_reused`
@@ -101810,6 +102166,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -101941,15 +102298,18 @@ paths:
         - payouts
       x-dansp-actor-types:
         - platform_operator
+        - store_member
+        - api_client
+        - extension
       x-dansp-cache-policy: private
       x-dansp-latency-budget-p99-ms: 150
       x-dansp-max-database-queries: 3
       x-dansp-performance-class: authenticated-read
-      x-dansp-permission: payouts.accounts.read
+      x-dansp-permission: payouts.wallets.read
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     post:
-      description: "Creates or replaces the store's wallet at a provider. It starts pending: no transfer goes to it until an operator activates it. Audited."
+      description: "Creates or replaces the store's wallet at a provider, by the store itself or an operator. It starts pending, also when it replaces an active one: no transfer goes to it until a platform operator activates it. Audited."
       operationId: payouts.accounts.set
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -102036,6 +102396,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -102204,17 +102565,20 @@ paths:
         - payouts
       x-dansp-actor-types:
         - platform_operator
+        - store_member
+        - api_client
+        - extension
       x-dansp-cache-policy: none
       x-dansp-latency-budget-p99-ms: 300
       x-dansp-max-database-queries: 8
       x-dansp-no-remote-control: true
       x-dansp-performance-class: transactional-write
-      x-dansp-permission: payouts.accounts.manage
+      x-dansp-permission: payouts.wallets.write
       x-dansp-replica-allowed: false
       x-dansp-scope: store
   /v1/stores/{store_id}/payout-accounts/{provider}/status:
     put:
-      description: Active, the transfer job sends the store's due escrow to it; disabled, nothing is sent and the escrow waits. Audited.
+      description: Active, the transfer job sends the store's due escrow to it; disabled, nothing is sent and the escrow waits. The store may disable its wallet; only a platform operator holding payouts.accounts.manage activates one (payouts.account_activation_reserved otherwise). Audited.
       operationId: payouts.accounts.status
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -102307,6 +102671,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -102475,11 +102840,14 @@ paths:
         - payouts
       x-dansp-actor-types:
         - platform_operator
+        - store_member
+        - api_client
+        - extension
       x-dansp-cache-policy: none
       x-dansp-latency-budget-p99-ms: 300
       x-dansp-max-database-queries: 8
       x-dansp-performance-class: transactional-write
-      x-dansp-permission: payouts.accounts.manage
+      x-dansp-permission: payouts.wallets.write
       x-dansp-replica-allowed: false
       x-dansp-scope: store
   /v1/stores/{store_id}/performance/ads:
@@ -106982,6 +107350,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -107211,6 +107580,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -107462,6 +107832,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -107668,6 +108039,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
@@ -107872,6 +108244,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payouts.account_activation_reserved`
         "404":
           content:
             application/problem+json:
