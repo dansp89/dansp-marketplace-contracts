@@ -13219,16 +13219,21 @@
             "description": "Computed by the platform (kind real or ai), not written by the develop.",
             "type": "boolean"
           },
+          "generator": {
+            "description": "Who wrote a suggestion: the model's name, or regras.",
+            "type": "string"
+          },
           "gmv_growth_bp": {
             "format": "int64",
             "type": "integer"
           },
           "kind": {
-            "description": "real: the measured trend; human: the develop's; ai: suggested from the measured data; market: a published reference with its source.",
+            "description": "real: the measured trend; human: the develop's; ai: suggested by the platform's language model; rules: suggested by fixed rules when no model answers; market: a published reference with its source.",
             "enum": [
               "real",
               "human",
               "ai",
+              "rules",
               "market"
             ],
             "type": "string"
@@ -50686,7 +50691,7 @@
         ],
         "x-dansp-cache-policy": "private",
         "x-dansp-latency-budget-p99-ms": 150,
-        "x-dansp-max-database-queries": 12,
+        "x-dansp-max-database-queries": 15,
         "x-dansp-performance-class": "authenticated-read",
         "x-dansp-permission": "partners.portal.read",
         "x-dansp-reads": [
