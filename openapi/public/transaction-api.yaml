@@ -11333,6 +11333,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -11516,6 +11517,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -11748,6 +11750,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -12012,6 +12015,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -12873,6 +12877,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -13068,6 +13073,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -13273,6 +13279,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -13475,6 +13482,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -13707,6 +13715,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -16971,6 +16980,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`
@@ -17125,6 +17135,7 @@ paths:
             Códigos possíveis (`code`):
             - `loyalty.balance_currency`
             - `loyalty.below_minimum`
+            - `loyalty.gift_card_code_taken`
             - `loyalty.gift_card_not_pending`
             - `loyalty.gift_cards_off`
             - `loyalty.insufficient_points`

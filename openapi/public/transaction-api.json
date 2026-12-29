@@ -14680,7 +14680,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -14868,7 +14868,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -15112,7 +15112,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -15385,7 +15385,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -16203,7 +16203,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -16406,7 +16406,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -16616,7 +16616,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -16820,7 +16820,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -17064,7 +17064,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -20234,7 +20234,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -20394,7 +20394,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `loyalty.balance_currency`\n- `loyalty.below_minimum`\n- `loyalty.gift_card_code_taken`\n- `loyalty.gift_card_not_pending`\n- `loyalty.gift_cards_off`\n- `loyalty.insufficient_points`\n- `loyalty.program_inactive`\n- `loyalty.version_conflict`\n- `request.conflict`"
           },
           "422": {
             "content": {
