@@ -10969,7 +10969,7 @@
             "type": "string"
           },
           "method": {
-            "description": "How the buyer paid, when known: pix, card, boleto, manual, on_delivery.",
+            "description": "How the buyer paid, when known: pix, boleto, card, bank_transfer, arranged, on_delivery.",
             "type": "string"
           },
           "provider": {
