@@ -2794,6 +2794,16 @@
           "name": "discount_amount",
           "type": "integer",
           "optional": true
+        },
+        {
+          "name": "items",
+          "type": "array\u003cobject\u003e",
+          "optional": true
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -2836,6 +2846,16 @@
           "name": "discount_amount",
           "type": "integer",
           "optional": true
+        },
+        {
+          "name": "items",
+          "type": "array\u003cobject\u003e",
+          "optional": true
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -2877,6 +2897,16 @@
         {
           "name": "discount_amount",
           "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "items",
+          "type": "array\u003cobject\u003e",
+          "optional": true
+        },
+        {
+          "name": "region",
+          "type": "string",
           "optional": true
         }
       ]
@@ -2967,6 +2997,11 @@
         {
           "name": "operation_amount",
           "type": "integer"
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -3020,6 +3055,11 @@
         {
           "name": "operation_amount",
           "type": "integer"
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -3073,6 +3113,11 @@
         {
           "name": "operation_amount",
           "type": "integer"
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -3126,6 +3171,11 @@
         {
           "name": "operation_amount",
           "type": "integer"
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -3179,6 +3229,11 @@
         {
           "name": "operation_amount",
           "type": "integer"
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "optional": true
         }
       ]
     },

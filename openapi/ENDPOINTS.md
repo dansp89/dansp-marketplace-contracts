@@ -702,7 +702,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (480 operações)
+## transaction-api (482 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -852,6 +852,8 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/partner-portal/me` | `partners.portal.me` | Who I am in the partners' area |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/reports` | `partners.portal.reports` | The history of generated investor reports |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/reports/download` | `partners.portal.download` | Download the investor report (PDF, CSV or XLSX) |  | `partners.portal.read` | platform |  |  |
+| GET | `/v1/partner-portal/sales` | `partners.portal.sales` | The platform's sales performance |  | `partners.portal.read` | platform |  | sim |
+| GET | `/v1/partner-portal/sales/export` | `partners.sales.export` | Export the platform's sales performance (CSV) |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/share` | `partners.portal.share` | My share of the platform fee |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/updates` | `partners.portal.updates` | The investors' wall: milestones and updates from the develop |  | `partners.portal.read` | platform |  |  |
 | POST | `/v1/partner-portal/withdrawals` | `partners.portal.withdraw` | Ask for a withdrawal of my available balance |  | `partners.withdrawals.create` | platform | sim |  |
