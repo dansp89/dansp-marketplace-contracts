@@ -346,7 +346,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/whatsapp-inbound/{line_id}` | `notifications.whatsappInbound.verify` | Answer the Cloud API's webhook check | sim |  |  |  |  |
 | POST | `/v1/whatsapp-inbound/{line_id}` | `notifications.whatsappInbound.receive` | Receive a buyer's WhatsApp message | sim |  |  |  |  |
 
-## commerce-api (340 operações)
+## commerce-api (341 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -455,6 +455,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/platform/marketplace/ranking` | `listings.ranking.get` | The default order of the marketplace browse |  | `listings.ranking.read` | platform |  |  |
 | PUT | `/v1/platform/marketplace/ranking` | `listings.ranking.update` | Set the default order of the marketplace browse |  | `listings.ranking.write` | platform | sim |  |
 | GET | `/v1/platform/marketplace/search-misses` | `listings.searchMisses.report` | O que a cidade procura e não encontra |  | `listings.ranking.read` | platform |  | sim |
+| GET | `/v1/platform/price-lists` | `pricing.platformPriceLists.list` | List the price lists of every store |  | `pricing.price_lists.read` | platform |  | sim |
 | GET | `/v1/platform/products` | `catalog.platformProducts.list` | List the products of every store |  | `catalog.products.read` | platform |  | sim |
 | GET | `/v1/platform/promotions` | `promotions.platformPromotions.list` | List the promotions of every store |  | `promotions.promotions.read` | platform |  | sim |
 | GET | `/v1/platform/questions` | `reviews.platformQuestions.list` | List the questions of every store |  | `reviews.questions.read` | platform |  | sim |
