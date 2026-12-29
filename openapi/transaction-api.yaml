@@ -16324,6 +16324,7 @@ components:
           enum:
             - requested
             - approved
+            - processing
             - rejected
             - paid
             - failed
@@ -59410,6 +59411,7 @@ paths:
             enum:
               - requested
               - approved
+              - processing
               - rejected
               - paid
               - failed
@@ -60337,7 +60339,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/partner-withdrawals/{withdrawal_id}/pay:
     post:
-      description: "Transfers from the platform's Asaas account to the partner's payout_wallet with a key fixed by the withdrawal: repeating never pays twice. A certain refusal records it as failed and returns the amount to available; an uncertain answer (409 partners.transfer_uncertain) keeps it approved to try again. Requires a recent authentication."
+      description: "Transfers from the platform's Asaas account to the partner's payout_wallet with a key fixed by the withdrawal: repeating never pays twice. A certain refusal records it as failed and returns the amount to available; an uncertain answer (409 partners.transfer_uncertain) keeps it approved to try again. Accepted, it becomes processing (amount on hold) until Asaas notifies TRANSFER_DONE (paid) or FAILED/CANCELLED (failed, back to available); an hourly reconciliation asks about one whose notification never came. Requires a recent authentication."
       operationId: partners.withdrawals.pay
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
