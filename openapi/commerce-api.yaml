@@ -6201,9 +6201,17 @@ components:
         on_hand:
           format: int64
           type: integer
+        product_id:
+          format: uuid
+          type: string
+        product_title:
+          type: string
         reserved:
           format: int64
           type: integer
+        sku:
+          description: The variant's SKU; empty when the catalog does not know it.
+          type: string
         store_id:
           format: uuid
           type: string
@@ -6213,11 +6221,20 @@ components:
         variant_id:
           format: uuid
           type: string
+        variant_title:
+          type: string
         warehouse_id:
           format: uuid
           type: string
+        warehouse_name:
+          description: The warehouse's name; empty when unknown.
+          type: string
       required:
         - store_id
+        - warehouse_name
+        - sku
+        - variant_title
+        - product_title
         - warehouse_id
         - variant_id
         - on_hand
@@ -34148,7 +34165,7 @@ paths:
         - platform_operator
       x-dansp-cache-policy: private
       x-dansp-latency-budget-p99-ms: 150
-      x-dansp-max-database-queries: 3
+      x-dansp-max-database-queries: 4
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: inventory.stock.read
       x-dansp-replica-allowed: false
