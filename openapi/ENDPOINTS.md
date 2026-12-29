@@ -4,7 +4,7 @@ Gerado por `tools/openapigen` a partir das operações registradas. Não edite �
 
 Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite de taxa, assinatura ou prova de trabalho), **Permissão** (`x-dansp-permission`), **Escopo** (`store`, `platform`, `organization`…), **Idem.** (exige `Idempotency-Key`), **Pág.** (aceita `limit`/`page`/`cursor`).
 
-## control-plane-api (338 operações)
+## control-plane-api (339 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -230,6 +230,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/public/storefront-appearance` | `brand.publicStorefrontAppearance.get` | The look a storefront shows now | sim |  |  |  |  |
 | GET | `/v1/public/tools` | `integrations.publicTools.list` | Public tools of the platform | sim |  |  |  |  |
 | POST | `/v1/sellers/signup` | `identity.sellers.signup` | Open my store | sim |  |  |  |  |
+| POST | `/v1/shield/challenge` | `controlplane.shield.challenge` | Get a proof-of-work challenge for a form | sim |  |  |  |  |
 | GET | `/v1/signup/options` | `identity.signup.options` | What a signup asks for | sim |  |  |  |  |
 | POST | `/v1/storefronts/{store_id}/contact-messages` | `storefront.contactMessages.create` | Write to the store | sim |  |  |  |  |
 | POST | `/v1/storefronts/{store_id}/customers/signup` | `identity.customers.signupAtStore` | Create my buyer account at a shop | sim |  |  |  |  |
