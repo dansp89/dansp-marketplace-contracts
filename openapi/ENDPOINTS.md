@@ -702,7 +702,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (466 operações)
+## transaction-api (478 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -852,7 +852,9 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/partner-portal/me` | `partners.portal.me` | Who I am in the partners' area |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/reports` | `partners.portal.reports` | The history of generated investor reports |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/reports/download` | `partners.portal.download` | Download the investor report (PDF, CSV or XLSX) |  | `partners.portal.read` | platform |  |  |
+| GET | `/v1/partner-portal/share` | `partners.portal.share` | My share of the platform fee |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/updates` | `partners.portal.updates` | The investors' wall: milestones and updates from the develop |  | `partners.portal.read` | platform |  |  |
+| POST | `/v1/partner-portal/withdrawals` | `partners.portal.withdraw` | Ask for a withdrawal of my available balance |  | `partners.withdrawals.create` | platform | sim |  |
 | PUT | `/v1/payment-options` | `payments.platformOptions.set` | Set the platform payment options |  | `payments.credentials.manage` | platform | sim |  |
 | GET | `/v1/payment-providers` | `payments.platformProviders.list` | List payment providers |  | `payments.credentials.read` | platform |  |  |
 | DELETE | `/v1/payment-providers/{provider}/credential` | `payments.platformCredentials.retire` | Retire the platform credential |  | `payments.credentials.manage` | platform | sim |  |
@@ -898,8 +900,18 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | PUT | `/v1/platform/partner-report-schedules` | `partners.schedules.set` | Schedule (or stop) a report e-mailed to the partners |  | `partners.reports.write` | platform | sim |  |
 | GET | `/v1/platform/partner-scenarios` | `partners.scenarios.list` | List the projection scenarios |  | `partners.finance.read` | platform |  |  |
 | PUT | `/v1/platform/partner-scenarios` | `partners.scenarios.replace` | Replace the projection scenarios |  | `partners.finance.write` | platform | sim |  |
+| GET | `/v1/platform/partner-shares/balances` | `partners.shares.balances` | Partners' balances at a moment |  | `partners.shares.read` | platform |  |  |
+| POST | `/v1/platform/partner-shares/close` | `partners.shares.close` | Run the closing now |  | `partners.shares.manage` | platform | sim |  |
+| GET | `/v1/platform/partner-shares/entries` | `partners.shares.entries` | The partners' ledger (statement) |  | `partners.shares.read` | platform |  |  |
+| GET | `/v1/platform/partner-shares/policies` | `partners.shares.policies` | Share policies in force, now and before |  | `partners.shares.read` | platform |  |  |
+| GET | `/v1/platform/partner-shares/verify` | `partners.shares.verify` | Check the partners' ledger for divergences |  | `partners.shares.read` | platform |  |  |
 | POST | `/v1/platform/partner-updates` | `partners.updates.post` | Post on the investors' wall |  | `partners.updates.write` | platform | sim |  |
 | DELETE | `/v1/platform/partner-updates/{update_id}` | `partners.updates.delete` | Remove a post from the wall |  | `partners.updates.write` | platform | sim |  |
+| GET | `/v1/platform/partner-withdrawals` | `partners.withdrawals.list` | The partners' withdrawals |  | `partners.withdrawals.read` | platform |  |  |
+| POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/approve` | `partners.withdrawals.approve` | Approve a withdrawal |  | `partners.withdrawals.decide` | platform | sim |  |
+| POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/failed` | `partners.withdrawals.failed` | Record a withdrawal that failed: the amount returns to available |  | `partners.withdrawals.decide` | platform | sim |  |
+| POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/paid` | `partners.withdrawals.paid` | Record a withdrawal paid, with the transfer id and receipt |  | `partners.withdrawals.decide` | platform | sim |  |
+| POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/reject` | `partners.withdrawals.reject` | Reject a withdrawal: the amount returns to available |  | `partners.withdrawals.decide` | platform | sim |  |
 | GET | `/v1/platform/partners` | `partners.partners.list` | List the partners, investors and advisors |  | `partners.partners.read` | platform |  |  |
 | POST | `/v1/platform/partners` | `partners.partners.create` | Register and invite a partner |  | `partners.partners.write` | platform | sim |  |
 | DELETE | `/v1/platform/partners/{partner_id}` | `partners.partners.delete` | Remove a partner and revoke the partner role |  | `partners.partners.write` | platform | sim |  |

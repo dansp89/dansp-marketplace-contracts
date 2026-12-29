@@ -380,6 +380,27 @@ components:
         - to
         - items
       type: object
+    Balances:
+      additionalProperties: false
+      properties:
+        available:
+          format: int64
+          type: integer
+        hold:
+          format: int64
+          type: integer
+        pending:
+          format: int64
+          type: integer
+        withdrawn:
+          format: int64
+          type: integer
+      required:
+        - pending
+        - available
+        - hold
+        - withdrawn
+      type: object
     BoletoInstallmentsOffer:
       additionalProperties: false
       properties:
@@ -801,6 +822,19 @@ components:
         - operation
         - source_cfop
         - cfop
+      type: object
+    CalendarDay:
+      additionalProperties: false
+      properties:
+        amount:
+          format: int64
+          type: integer
+        day:
+          format: date-time
+          type: string
+      required:
+        - day
+        - amount
       type: object
     CancelInputBody:
       additionalProperties: false
@@ -1243,6 +1277,25 @@ components:
           type: string
       required:
         - cause
+      type: object
+    CloseResult:
+      additionalProperties: false
+      properties:
+        already:
+          type: boolean
+        end:
+          format: date-time
+          type: string
+        period:
+          type: string
+        released:
+          format: int64
+          type: integer
+      required:
+        - period
+        - end
+        - released
+        - already
       type: object
     CollectInputBody:
       additionalProperties: false
@@ -6425,6 +6478,20 @@ components:
       required:
         - items
       type: object
+    Issue:
+      additionalProperties: false
+      properties:
+        detail:
+          type: string
+        kind:
+          type: string
+        ref:
+          type: string
+      required:
+        - kind
+        - ref
+        - detail
+      type: object
     Item:
       additionalProperties: false
       properties:
@@ -6597,6 +6664,69 @@ components:
         - direction
         - amount
         - currency
+      type: object
+    LedgerEntryView:
+      additionalProperties: false
+      properties:
+        account:
+          enum:
+            - fee_income
+            - platform
+            - pending
+            - available
+            - hold
+            - withdrawn
+          type: string
+        actor:
+          type: string
+        amount:
+          format: int64
+          type: integer
+        currency:
+          type: string
+        effective_at:
+          format: date-time
+          type: string
+        journal_id:
+          format: uuid
+          type: string
+        kind:
+          type: string
+        partner_id:
+          format: uuid
+          type: string
+        policy_hash:
+          type: string
+        reason:
+          type: string
+        seller_order_id:
+          format: uuid
+          type: string
+        withdrawal_id:
+          format: uuid
+          type: string
+      required:
+        - journal_id
+        - kind
+        - account
+        - amount
+        - currency
+        - effective_at
+        - actor
+        - reason
+        - policy_hash
+      type: object
+    LedgerOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/LedgerEntryView"
+          type:
+            - array
+            - "null"
+      required:
+        - items
       type: object
     LedgerTransaction:
       additionalProperties: false
@@ -8576,6 +8706,26 @@ components:
       required:
         - action
       type: object
+    MonthlyShare:
+      additionalProperties: false
+      properties:
+        accrued:
+          format: int64
+          type: integer
+        month:
+          type: string
+        net:
+          format: int64
+          type: integer
+        refunded:
+          format: int64
+          type: integer
+      required:
+        - month
+        - accrued
+        - refunded
+        - net
+      type: object
     MyPurchasesOutputBody:
       additionalProperties: false
       properties:
@@ -8658,6 +8808,44 @@ components:
           type: string
       required:
         - items
+      type: object
+    MyShare:
+      additionalProperties: false
+      properties:
+        balances:
+          $ref: "#/components/schemas/Balances"
+        calendar:
+          description: When the pending parts leave the grace, by day.
+          items:
+            $ref: "#/components/schemas/CalendarDay"
+          type:
+            - array
+            - "null"
+        monthly:
+          description: Accrued, refunded and net, by month, last 12 months.
+          items:
+            $ref: "#/components/schemas/MonthlyShare"
+          type:
+            - array
+            - "null"
+        policy:
+          $ref: "#/components/schemas/SharePolicy"
+        revenue_share_bp:
+          format: int64
+          type: integer
+        withdrawals:
+          items:
+            $ref: "#/components/schemas/WithdrawalView"
+          type:
+            - array
+            - "null"
+      required:
+        - revenue_share_bp
+        - balances
+        - calendar
+        - monthly
+        - withdrawals
+        - policy
       type: object
     NetworkFleetInputBody:
       additionalProperties: false
@@ -9225,6 +9413,12 @@ components:
             - pf
             - pj
           type: string
+        revenue_share_bp:
+          description: Part of the platform fee, in basis points of the fee; the partners together never pass 10000 (409 partners.revenue_share_over_100). The rest stays with the platform.
+          format: int64
+          maximum: 10000
+          minimum: 0
+          type: integer
         sections:
           description: "Omitted: the default sections of the kind."
           items:
@@ -10514,6 +10708,10 @@ components:
             - pf
             - pj
           type: string
+        revenue_share_bp:
+          description: Part of the platform fee, in basis points of the fee (10000 = the whole fee). With a 6% fee, 3333 is about 2 points of the order.
+          format: int64
+          type: integer
         sections:
           items:
             type: string
@@ -10538,6 +10736,7 @@ components:
         - person_type
         - kind
         - equity_bp
+        - revenue_share_bp
         - joined_on
         - contribution
         - currency
@@ -12002,6 +12201,35 @@ components:
       required:
         - items
         - total
+      type: object
+    PoliciesOutputBody:
+      additionalProperties: false
+      properties:
+        current:
+          $ref: "#/components/schemas/SharePolicy"
+        history:
+          items:
+            $ref: "#/components/schemas/PolicySnapshot"
+          type:
+            - array
+            - "null"
+      required:
+        - current
+        - history
+      type: object
+    PolicySnapshot:
+      additionalProperties: false
+      properties:
+        body: {}
+        first_seen:
+          format: date-time
+          type: string
+        hash:
+          type: string
+      required:
+        - hash
+        - body
+        - first_seen
       type: object
     PresenceInputBody:
       additionalProperties: false
@@ -14029,6 +14257,96 @@ components:
         - settled_at
         - recorded_at
       type: object
+    ShareBalanceView:
+      additionalProperties: false
+      properties:
+        available:
+          description: Disponível para saque.
+          format: int64
+          type: integer
+        hold:
+          description: Saque pedido, à espera.
+          format: int64
+          type: integer
+        name:
+          type: string
+        partner_id:
+          format: uuid
+          type: string
+        pending:
+          description: Em carência, centavos.
+          format: int64
+          type: integer
+        revenue_share_bp:
+          format: int64
+          type: integer
+        withdrawn:
+          description: Sacado, acumulado.
+          format: int64
+          type: integer
+      required:
+        - partner_id
+        - name
+        - revenue_share_bp
+        - pending
+        - available
+        - hold
+        - withdrawn
+      type: object
+    ShareBalances:
+      additionalProperties: false
+      properties:
+        at:
+          format: date-time
+          type: string
+        items:
+          items:
+            $ref: "#/components/schemas/ShareBalanceView"
+          type:
+            - array
+            - "null"
+        platform:
+          description: The platform's part of the fees taken in.
+          format: int64
+          type: integer
+      required:
+        - at
+        - platform
+        - items
+      type: object
+    SharePolicy:
+      additionalProperties: false
+      properties:
+        closing:
+          type: string
+        dual_control:
+          type: boolean
+        grace_days:
+          format: int64
+          type: integer
+        milestone:
+          type: string
+        refund_after_release:
+          type: string
+        retention_years:
+          format: int64
+          type: integer
+        withdrawal_max:
+          format: int64
+          type: integer
+        withdrawal_min:
+          format: int64
+          type: integer
+      required:
+        - grace_days
+        - milestone
+        - closing
+        - refund_after_release
+        - withdrawal_min
+        - withdrawal_max
+        - dual_control
+        - retention_years
+      type: object
     ShipInputBody:
       additionalProperties: false
       properties:
@@ -15780,6 +16098,21 @@ components:
       required:
         - items
       type: object
+    VerifyOutputBody:
+      additionalProperties: false
+      properties:
+        issues:
+          items:
+            $ref: "#/components/schemas/Issue"
+          type:
+            - array
+            - "null"
+        ok:
+          type: boolean
+      required:
+        - ok
+        - issues
+      type: object
     VolumeCustody:
       additionalProperties: false
       properties:
@@ -15823,6 +16156,32 @@ components:
       required:
         - items
       type: object
+    WithdrawalDecisionBody:
+      additionalProperties: false
+      properties:
+        provider_id:
+          description: The transfer id at the provider (paid).
+          maxLength: 120
+          type: string
+        reason:
+          maxLength: 500
+          type: string
+        receipt:
+          description: Receipt or its link (paid).
+          maxLength: 500
+          type: string
+      type: object
+    WithdrawalRequestBody:
+      additionalProperties: false
+      properties:
+        amount:
+          description: Centavos; between partners.withdrawal_min and partners.withdrawal_max, never above the available balance.
+          format: int64
+          minimum: 1
+          type: integer
+      required:
+        - amount
+      type: object
     WithdrawalTerms:
       additionalProperties: false
       properties:
@@ -15853,6 +16212,73 @@ components:
         - window_days
         - open
         - outbound_shipping_amount
+      type: object
+    WithdrawalView:
+      additionalProperties: false
+      properties:
+        amount:
+          format: int64
+          type: integer
+        created_at:
+          format: date-time
+          type: string
+        currency:
+          type: string
+        decided_by:
+          type: string
+        id:
+          format: uuid
+          type: string
+        member_id:
+          format: uuid
+          type: string
+        partner_id:
+          format: uuid
+          type: string
+        provider_id:
+          type: string
+        reason:
+          type: string
+        receipt:
+          type: string
+        requested_by:
+          type: string
+        status:
+          enum:
+            - requested
+            - approved
+            - rejected
+            - paid
+            - failed
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+        version:
+          format: int64
+          type: integer
+      required:
+        - id
+        - partner_id
+        - amount
+        - currency
+        - status
+        - requested_by
+        - created_at
+        - updated_at
+        - version
+      type: object
+    WithdrawalsOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/WithdrawalView"
+          type:
+            - array
+            - "null"
+      required:
+        - items
       type: object
   securitySchemes:
     bearer:
@@ -45678,6 +46104,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -45716,8 +46144,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -45739,6 +46171,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -45844,6 +46278,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -45882,8 +46318,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -45905,6 +46345,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -46008,6 +46450,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -46046,8 +46490,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -46069,6 +46517,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -46172,6 +46622,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -46210,8 +46662,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -46233,6 +46689,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -46393,6 +46851,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -46431,8 +46891,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -46454,6 +46918,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -46500,6 +46966,180 @@ paths:
       x-dansp-cache-policy: none
       x-dansp-latency-budget-p99-ms: 150
       x-dansp-max-database-queries: 14
+      x-dansp-performance-class: authenticated-read
+      x-dansp-permission: partners.portal.read
+      x-dansp-reads:
+        - financial
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/partner-portal/share:
+    get:
+      description: My balances (in grace, available, withdrawn), the release calendar, my part by month (gross, refunds, net) and my withdrawals. A member of a company partner sees the company's.
+      operationId: partners.portal.share
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MyShare"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: My share of the platform fee
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: private
+      x-dansp-latency-budget-p99-ms: 150
+      x-dansp-max-database-queries: 8
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: partners.portal.read
       x-dansp-reads:
@@ -46559,6 +47199,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -46597,8 +47239,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -46620,6 +47266,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -46668,6 +47316,247 @@ paths:
       x-dansp-max-database-queries: 3
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: partners.portal.read
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/partner-portal/withdrawals:
+    post:
+      description: Requires a recent authentication. The amount goes on hold until the develop or the platform's finance decides.
+      operationId: partners.portal.withdraw
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WithdrawalRequestBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WithdrawalView"
+          description: Created
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Ask for a withdrawal of my available balance
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 12
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: partners.withdrawals.create
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
   /v1/payment-options:
@@ -55142,6 +56031,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -55180,8 +56071,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -55203,6 +56098,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -55338,6 +56235,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -55376,8 +56275,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -55434,6 +56337,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -55567,6 +56472,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -55605,8 +56512,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "422":
@@ -55629,6 +56540,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -55768,6 +56681,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -55806,8 +56721,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -55864,6 +56783,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -55968,6 +56889,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -56006,8 +56929,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -56029,6 +56956,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -56164,6 +57093,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -56202,8 +57133,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -56260,6 +57195,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -56364,6 +57301,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -56402,8 +57341,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -56425,6 +57368,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -56560,6 +57505,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -56598,8 +57545,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -56656,6 +57607,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -56705,6 +57658,931 @@ paths:
       x-dansp-max-database-queries: 14
       x-dansp-performance-class: transactional-write
       x-dansp-permission: partners.finance.write
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-shares/balances:
+    get:
+      description: Pending (in grace), available, on hold and withdrawn of each partner, and the platform's part, rebuilt from the ledger's entries alone at any moment (saldo em).
+      operationId: partners.shares.balances
+      parameters:
+        - description: Rebuild the balances at this moment; default now.
+          explode: false
+          in: query
+          name: at
+          schema:
+            description: Rebuild the balances at this moment; default now.
+            format: date-time
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShareBalances"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Partners' balances at a moment
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 150
+      x-dansp-max-database-queries: 3
+      x-dansp-performance-class: tenant-read
+      x-dansp-permission: partners.shares.read
+      x-dansp-reads:
+        - financial
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-shares/close:
+    post:
+      description: Releases to available what left the grace before the end of the last closed period (partners.share_closing). The job runs it hourly; running it again never posts twice.
+      operationId: partners.shares.close
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CloseResult"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Run the closing now
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 12
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: partners.shares.manage
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-shares/entries:
+    get:
+      description: "Every line, with journal, actor, reason, order or withdrawal and the hash of the policy in force. Append-only: nothing is updated or deleted."
+      operationId: partners.shares.entries
+      parameters:
+        - explode: false
+          in: query
+          name: partner_id
+          schema:
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: from
+          schema:
+            format: date-time
+            type: string
+        - explode: false
+          in: query
+          name: to
+          schema:
+            format: date-time
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LedgerOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: The partners' ledger (statement)
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 150
+      x-dansp-max-database-queries: 3
+      x-dansp-performance-class: tenant-read
+      x-dansp-permission: partners.shares.read
+      x-dansp-reads:
+        - financial
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-shares/policies:
+    get:
+      description: Share policies in force, now and before. Requires the permission partners.shares.read in the platform scope.
+      operationId: partners.shares.policies
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PoliciesOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Share policies in force, now and before
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 150
+      x-dansp-max-database-queries: 3
+      x-dansp-performance-class: tenant-read
+      x-dansp-permission: partners.shares.read
+      x-dansp-reads:
+        - financial
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-shares/verify:
+    get:
+      description: Every journal closes at zero; fees taken in equal what the platform and the partners hold (taken in × split × withdrawn × balance); no negative pending or hold.
+      operationId: partners.shares.verify
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Check the partners' ledger for divergences
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 150
+      x-dansp-max-database-queries: 3
+      x-dansp-performance-class: tenant-read
+      x-dansp-permission: partners.shares.read
+      x-dansp-reads:
+        - financial
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
   /v1/platform/partner-updates:
@@ -56793,6 +58671,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -56831,8 +58711,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -56889,6 +58773,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -57022,6 +58908,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -57060,8 +58948,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "422":
@@ -57084,6 +58976,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -57133,6 +59027,1183 @@ paths:
       x-dansp-max-database-queries: 4
       x-dansp-performance-class: transactional-write
       x-dansp-permission: partners.updates.write
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-withdrawals:
+    get:
+      description: The partners' withdrawals. Requires the permission partners.withdrawals.read in the platform scope.
+      operationId: partners.withdrawals.list
+      parameters:
+        - explode: false
+          in: query
+          name: partner_id
+          schema:
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: status
+          schema:
+            enum:
+              - requested
+              - approved
+              - rejected
+              - paid
+              - failed
+              - ""
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WithdrawalsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: The partners' withdrawals
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 150
+      x-dansp-max-database-queries: 3
+      x-dansp-performance-class: tenant-read
+      x-dansp-permission: partners.withdrawals.read
+      x-dansp-reads:
+        - financial
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-withdrawals/{withdrawal_id}/approve:
+    post:
+      description: Requires a recent authentication. With partners.withdrawal_dual_control, who asked never decides (403 partners.withdrawal_same_approver). Every step is kept in the trail and the ledger.
+      operationId: partners.withdrawals.approve
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: withdrawal_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WithdrawalDecisionBody"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WithdrawalView"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Approve a withdrawal
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 12
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: partners.withdrawals.decide
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-withdrawals/{withdrawal_id}/failed:
+    post:
+      description: Requires a recent authentication. With partners.withdrawal_dual_control, who asked never decides (403 partners.withdrawal_same_approver). Every step is kept in the trail and the ledger.
+      operationId: partners.withdrawals.failed
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: withdrawal_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WithdrawalDecisionBody"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WithdrawalView"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: "Record a withdrawal that failed: the amount returns to available"
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 12
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: partners.withdrawals.decide
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-withdrawals/{withdrawal_id}/paid:
+    post:
+      description: Requires a recent authentication. With partners.withdrawal_dual_control, who asked never decides (403 partners.withdrawal_same_approver). Every step is kept in the trail and the ledger.
+      operationId: partners.withdrawals.paid
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: withdrawal_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WithdrawalDecisionBody"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WithdrawalView"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Record a withdrawal paid, with the transfer id and receipt
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 12
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: partners.withdrawals.decide
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
+  /v1/platform/partner-withdrawals/{withdrawal_id}/reject:
+    post:
+      description: Requires a recent authentication. With partners.withdrawal_dual_control, who asked never decides (403 partners.withdrawal_same_approver). Every step is kept in the trail and the ledger.
+      operationId: partners.withdrawals.reject
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: withdrawal_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WithdrawalDecisionBody"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WithdrawalView"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `partners.no_tenant`
+            - `partners.not_a_partner`
+            - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: partners.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/partners.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `partners.not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: partners.disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/partners.disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `partners.disabled`
+            - `partners.document_taken`
+            - `partners.email_taken`
+            - `partners.equity_over_100`
+            - `partners.has_ledger`
+            - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
+            - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: partners.invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/partners.invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: "Reject a withdrawal: the amount returns to available"
+      tags:
+        - partners
+      x-dansp-actor-types:
+        - platform_operator
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 12
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: partners.withdrawals.decide
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
   /v1/platform/partners:
@@ -57188,6 +60259,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -57226,8 +60299,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -57249,6 +60326,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -57386,6 +60465,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -57424,8 +60505,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -57482,6 +60567,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -57615,6 +60702,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -57653,8 +60742,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "422":
@@ -57677,6 +60770,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -57787,6 +60882,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -57825,8 +60922,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -57848,6 +60949,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -57991,6 +61094,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -58029,8 +61134,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -58087,6 +61196,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -58198,6 +61309,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -58236,8 +61349,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -58259,6 +61376,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -58402,6 +61521,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -58440,8 +61561,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -58498,6 +61623,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -58637,6 +61764,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -58675,8 +61804,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "422":
@@ -58699,6 +61832,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -58815,6 +61950,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -58853,8 +61990,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
         "422":
           content:
@@ -58876,6 +62017,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.validation_failed`
         "500":
           content:
@@ -59025,6 +62168,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -59063,8 +62208,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -59121,6 +62270,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -59263,6 +62414,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -59301,8 +62454,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -59359,6 +62516,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -59501,6 +62660,8 @@ paths:
             - `partners.no_tenant`
             - `partners.not_a_partner`
             - `partners.suspended`
+            - `partners.withdrawal_no_partner`
+            - `partners.withdrawal_same_approver`
         "404":
           content:
             application/problem+json:
@@ -59539,8 +62700,12 @@ paths:
             - `partners.document_taken`
             - `partners.email_taken`
             - `partners.equity_over_100`
+            - `partners.has_ledger`
             - `partners.not_a_company`
+            - `partners.revenue_share_over_100`
             - `partners.version_conflict`
+            - `partners.withdrawal_insufficient_balance`
+            - `partners.withdrawal_state`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -59597,6 +62762,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `partners.invalid`
+            - `partners.withdrawal_above_limit`
+            - `partners.withdrawal_below_minimum`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
