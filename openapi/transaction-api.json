@@ -1997,11 +1997,13 @@
         "additionalProperties": false,
         "properties": {
           "category_id": {
-            "format": "uuid",
+            "description": "UUID of the category; empty for all. A malformed id fails only its line.",
+            "maxLength": 64,
             "type": "string"
           },
           "channel_id": {
-            "format": "uuid",
+            "description": "UUID of the channel; empty for all. A malformed id fails only its line.",
+            "maxLength": 64,
             "type": "string"
           },
           "rate_ppm": {
