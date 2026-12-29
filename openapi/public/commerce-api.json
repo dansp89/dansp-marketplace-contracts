@@ -5037,6 +5037,11 @@
           },
           "title": {
             "type": "string"
+          },
+          "updated_at": {
+            "description": "The last change of the listing, for a sitemap lastmod; only on the marketplace feed.",
+            "format": "date-time",
+            "type": "string"
           }
         },
         "required": [
