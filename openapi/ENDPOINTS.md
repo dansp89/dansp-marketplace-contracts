@@ -346,7 +346,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/whatsapp-inbound/{line_id}` | `notifications.whatsappInbound.verify` | Answer the Cloud API's webhook check | sim |  |  |  |  |
 | POST | `/v1/whatsapp-inbound/{line_id}` | `notifications.whatsappInbound.receive` | Receive a buyer's WhatsApp message | sim |  |  |  |  |
 
-## commerce-api (339 operações)
+## commerce-api (340 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -460,6 +460,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/platform/questions` | `reviews.platformQuestions.list` | List the questions of every store |  | `reviews.questions.read` | platform |  | sim |
 | GET | `/v1/platform/reputation` | `reviews.reputation.rank` | Seller reputation ranking |  | `reviews.reviews.read` | platform |  | sim |
 | GET | `/v1/platform/reviews` | `reviews.platformReviews.list` | List the reviews of every store |  | `reviews.reviews.read` | platform |  | sim |
+| GET | `/v1/platform/stock-positions` | `inventory.platformStock.list` | List the stock of every store |  | `inventory.stock.read` | platform |  | sim |
 | GET | `/v1/public/brand` | `brand.publicBrand.get` | The platform brand | sim |  |  |  |  |
 | GET | `/v1/public/i18n` | `i18n.publicConfig.get` | Languages the storefront offers | sim |  |  |  |  |
 | GET | `/v1/public/i18n/stores/{store_id}/texts` | `i18n.publicTexts.list` | Approved translations of a store's entities | sim |  |  |  |  |
