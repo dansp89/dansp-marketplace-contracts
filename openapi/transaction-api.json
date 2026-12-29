@@ -2005,10 +2005,8 @@
             "type": "string"
           },
           "rate_ppm": {
-            "description": "Parts per million: 125000 is 12.5%.",
+            "description": "Parts per million: 125000 is 12.5%. 0 to 1000000, checked per line so one bad rate does not refuse the file.",
             "format": "int64",
-            "maximum": 1000000,
-            "minimum": 0,
             "type": "integer"
           },
           "reason": {
