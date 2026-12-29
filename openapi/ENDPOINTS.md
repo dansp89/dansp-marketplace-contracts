@@ -701,7 +701,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (458 operações)
+## transaction-api (461 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -929,6 +929,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/storefronts/{store_id}/same-day` | `storefront.sameDay.get` | Whether the shop's products arrive today | sim |  |  |  |  |
 | POST | `/v1/storefronts/{store_id}/shipping-quotes` | `storefront.shippingQuotes.create` | Quote shipping for a cart | sim |  |  |  |  |
 | POST | `/v1/storefronts/{store_id}/subscriptions` | `subscriptions.mine.start` | Subscribe to a plan |  | `subscriptions.mine.write` | store | sim |  |
+| GET | `/v1/stores/{store_id}/anticipations` | `payments.anticipations.list` | Antecipações da loja |  | `payments.anticipations.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/chargebacks` | `risk.chargebacks.list` | List chargebacks |  | `risk.chargebacks.read` | store |  | sim |
 | GET | `/v1/stores/{store_id}/chargebacks/{chargeback_id}` | `risk.chargebacks.get` | Get chargeback |  | `risk.chargebacks.read` | store |  |  |
 | POST | `/v1/stores/{store_id}/chargebacks/{chargeback_id}/accept` | `risk.chargebacks.accept` | Accept chargeback |  | `risk.chargebacks.manage` | store | sim |  |
@@ -1107,6 +1108,8 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/payments/installments` | `payments.installments.quote` | Quote installments |  | `payments.payments.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/payments/on-delivery` | `payments.onDelivery.rules` | Payment on delivery rules |  | `payments.payments.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/payments/{payment_id}` | `payments.payments.get` | Get payment |  | `payments.payments.read` | store |  |  |
+| POST | `/v1/stores/{store_id}/payments/{payment_id}/anticipation-simulation` | `payments.anticipations.simulate` | Simula a antecipação de um pagamento |  | `payments.anticipations.read` | store | sim |  |
+| POST | `/v1/stores/{store_id}/payments/{payment_id}/anticipations` | `payments.anticipations.request` | Pede a antecipação de um pagamento |  | `payments.anticipations.manage` | store | sim |  |
 | POST | `/v1/stores/{store_id}/payments/{payment_id}/capture` | `payments.payments.capture` | Capture payment |  | `payments.payments.capture` | store | sim |  |
 | POST | `/v1/stores/{store_id}/payments/{payment_id}/manual-confirmation` | `payments.manualPayments.confirm` | Confirm a manual payment |  | `payments.manual_payments.confirm` | store | sim |  |
 | POST | `/v1/stores/{store_id}/payments/{payment_id}/manual-rejection` | `payments.manualPayments.reject` | Reject a manual payment |  | `payments.manual_payments.confirm` | store | sim |  |
