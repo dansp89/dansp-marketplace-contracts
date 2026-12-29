@@ -11852,6 +11852,16 @@
           "policy": {
             "$ref": "#/components/schemas/SharePolicy"
           },
+          "projection": {
+            "description": "My net part projected by each scenario (partners.projection_months).",
+            "items": {
+              "$ref": "#/components/schemas/ShareProjection"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "revenue_share_bp": {
             "format": "int64",
             "type": "integer"
@@ -11871,6 +11881,7 @@
           "balances",
           "calendar",
           "monthly",
+          "projection",
           "withdrawals",
           "policy"
         ],
@@ -12616,6 +12627,11 @@
           "name": {
             "maxLength": 120,
             "minLength": 2,
+            "type": "string"
+          },
+          "payout_wallet": {
+            "description": "Asaas walletId where withdrawals are paid.",
+            "maxLength": 80,
             "type": "string"
           },
           "person_type": {
@@ -14357,6 +14373,10 @@
             "type": "string"
           },
           "name": {
+            "type": "string"
+          },
+          "payout_wallet": {
+            "description": "Asaas walletId where withdrawals are paid.",
             "type": "string"
           },
           "person_type": {
@@ -19232,6 +19252,34 @@
           "withdrawal_max",
           "dual_control",
           "retention_years"
+        ],
+        "type": "object"
+      },
+      "ShareProjection": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "months": {
+            "description": "Projected net part for each of the next months.",
+            "items": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "scenario": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario",
+          "kind",
+          "months"
         ],
         "type": "object"
       },
@@ -51500,7 +51548,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -51672,7 +51720,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -51841,7 +51889,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -52010,7 +52058,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -52260,7 +52308,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -52432,7 +52480,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -52604,7 +52652,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -52814,7 +52862,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -61480,7 +61528,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -61688,7 +61736,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -61926,7 +61974,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "422": {
             "content": {
@@ -62138,7 +62186,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -62343,7 +62391,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -62551,7 +62599,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -62756,7 +62804,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -62964,7 +63012,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -63084,6 +63132,239 @@
         "x-dansp-scope": "platform"
       }
     },
+    "/v1/platform/partner-shares/audit-report": {
+      "get": {
+        "description": "Statement, reconciliation (fees taken in × split × released × withdrawn × balance), the policies in force and who decided each withdrawal, for one partner or all, in a period. X-Content-SHA256 carries the hash of the file, also kept in the audit trail.",
+        "operationId": "partners.shares.audit",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "partner_id",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "default": "pdf",
+              "enum": [
+                "csv",
+                "xlsx",
+                "pdf"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "contentEncoding": "base64",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Content-Type": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Content-SHA256": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.dansp.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.dansp.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `partners.no_tenant`\n- `partners.not_a_partner`\n- `partners.suspended`\n- `partners.withdrawal_no_partner`\n- `partners.withdrawal_same_approver`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "partners.not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.dansp.com.br/problems/partners.not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `partners.not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "partners.disabled",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.dansp.com.br/problems/partners.disabled"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "partners.invalid",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.dansp.com.br/problems/partners.invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `partners.invalid`\n- `partners.withdrawal_above_limit`\n- `partners.withdrawal_below_minimum`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.dansp.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.dansp.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Audit report of the partners' share (PDF, XLSX or CSV)",
+        "tags": [
+          "partners"
+        ],
+        "x-dansp-actor-types": [
+          "platform_operator"
+        ],
+        "x-dansp-cache-policy": "none",
+        "x-dansp-latency-budget-p99-ms": 150,
+        "x-dansp-max-database-queries": 6,
+        "x-dansp-performance-class": "tenant-read",
+        "x-dansp-permission": "partners.shares.read",
+        "x-dansp-reads": [
+          "financial"
+        ],
+        "x-dansp-replica-allowed": false,
+        "x-dansp-scope": "platform"
+      }
+    },
     "/v1/platform/partner-shares/balances": {
       "get": {
         "description": "Pending (in grace), available, on hold and withdrawn of each partner, and the platform's part, rebuilt from the ledger's entries alone at any moment (saldo em).",
@@ -63182,7 +63463,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -63385,7 +63666,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "422": {
             "content": {
@@ -63583,7 +63864,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -63755,7 +64036,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -63927,7 +64208,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -64140,7 +64421,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -64378,7 +64659,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "422": {
             "content": {
@@ -64574,7 +64855,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -64795,7 +65076,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -65049,7 +65330,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -65303,7 +65584,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -65408,6 +65689,215 @@
           }
         ],
         "summary": "Record a withdrawal paid, with the transfer id and receipt",
+        "tags": [
+          "partners"
+        ],
+        "x-dansp-actor-types": [
+          "platform_operator"
+        ],
+        "x-dansp-cache-policy": "none",
+        "x-dansp-latency-budget-p99-ms": 300,
+        "x-dansp-max-database-queries": 12,
+        "x-dansp-performance-class": "transactional-write",
+        "x-dansp-permission": "partners.withdrawals.decide",
+        "x-dansp-replica-allowed": false,
+        "x-dansp-scope": "platform"
+      }
+    },
+    "/v1/platform/partner-withdrawals/{withdrawal_id}/pay": {
+      "post": {
+        "description": "Transfers from the platform's Asaas account to the partner's payout_wallet with a key fixed by the withdrawal: repeating never pays twice. A certain refusal records it as failed and returns the amount to available; an uncertain answer (409 partners.transfer_uncertain) keeps it approved to try again. Requires a recent authentication.",
+        "operationId": "partners.withdrawals.pay",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "withdrawal_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithdrawalView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.idempotency_key_required",
+                  "detail": "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 400,
+                  "title": "Requisição malformada",
+                  "type": "https://docs.dansp.com.br/problems/request.idempotency_key_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.idempotency_key_required`\n- `request.malformed`"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.dansp.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.dansp.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `partners.no_tenant`\n- `partners.not_a_partner`\n- `partners.suspended`\n- `partners.withdrawal_no_partner`\n- `partners.withdrawal_same_approver`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "partners.not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.dansp.com.br/problems/partners.not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `partners.not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "partners.disabled",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.dansp.com.br/problems/partners.disabled"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "partners.invalid",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.dansp.com.br/problems/partners.invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `partners.invalid`\n- `partners.withdrawal_above_limit`\n- `partners.withdrawal_below_minimum`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.dansp.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.dansp.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Pay an approved withdrawal through Asaas",
         "tags": [
           "partners"
         ],
@@ -65557,7 +66047,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -65762,7 +66252,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -65973,7 +66463,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -66211,7 +66701,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "422": {
             "content": {
@@ -66389,7 +66879,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -66609,7 +67099,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -66825,7 +67315,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -67045,7 +67535,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -67292,7 +67782,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "422": {
             "content": {
@@ -67479,7 +67969,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -67708,7 +68198,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -67962,7 +68452,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -68216,7 +68706,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `partners.disabled`\n- `partners.document_taken`\n- `partners.email_taken`\n- `partners.equity_over_100`\n- `partners.has_ledger`\n- `partners.no_payout_wallet`\n- `partners.not_a_company`\n- `partners.revenue_share_over_100`\n- `partners.transfer_unavailable`\n- `partners.transfer_uncertain`\n- `partners.version_conflict`\n- `partners.withdrawal_insufficient_balance`\n- `partners.withdrawal_state`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {

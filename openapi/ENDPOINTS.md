@@ -702,7 +702,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (478 operações)
+## transaction-api (480 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -900,6 +900,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | PUT | `/v1/platform/partner-report-schedules` | `partners.schedules.set` | Schedule (or stop) a report e-mailed to the partners |  | `partners.reports.write` | platform | sim |  |
 | GET | `/v1/platform/partner-scenarios` | `partners.scenarios.list` | List the projection scenarios |  | `partners.finance.read` | platform |  |  |
 | PUT | `/v1/platform/partner-scenarios` | `partners.scenarios.replace` | Replace the projection scenarios |  | `partners.finance.write` | platform | sim |  |
+| GET | `/v1/platform/partner-shares/audit-report` | `partners.shares.audit` | Audit report of the partners' share (PDF, XLSX or CSV) |  | `partners.shares.read` | platform |  |  |
 | GET | `/v1/platform/partner-shares/balances` | `partners.shares.balances` | Partners' balances at a moment |  | `partners.shares.read` | platform |  |  |
 | POST | `/v1/platform/partner-shares/close` | `partners.shares.close` | Run the closing now |  | `partners.shares.manage` | platform | sim |  |
 | GET | `/v1/platform/partner-shares/entries` | `partners.shares.entries` | The partners' ledger (statement) |  | `partners.shares.read` | platform |  |  |
@@ -911,6 +912,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/approve` | `partners.withdrawals.approve` | Approve a withdrawal |  | `partners.withdrawals.decide` | platform | sim |  |
 | POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/failed` | `partners.withdrawals.failed` | Record a withdrawal that failed: the amount returns to available |  | `partners.withdrawals.decide` | platform | sim |  |
 | POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/paid` | `partners.withdrawals.paid` | Record a withdrawal paid, with the transfer id and receipt |  | `partners.withdrawals.decide` | platform | sim |  |
+| POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/pay` | `partners.withdrawals.pay` | Pay an approved withdrawal through Asaas |  | `partners.withdrawals.decide` | platform | sim |  |
 | POST | `/v1/platform/partner-withdrawals/{withdrawal_id}/reject` | `partners.withdrawals.reject` | Reject a withdrawal: the amount returns to available |  | `partners.withdrawals.decide` | platform | sim |  |
 | GET | `/v1/platform/partners` | `partners.partners.list` | List the partners, investors and advisors |  | `partners.partners.read` | platform |  |  |
 | POST | `/v1/platform/partners` | `partners.partners.create` | Register and invite a partner |  | `partners.partners.write` | platform | sim |  |
