@@ -8296,6 +8296,24 @@
         ],
         "type": "object"
       },
+      "Fraction": {
+        "additionalProperties": false,
+        "properties": {
+          "den": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "num": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "num",
+          "den"
+        ],
+        "type": "object"
+      },
       "FulfillmentChange": {
         "additionalProperties": false,
         "properties": {
@@ -11862,9 +11880,8 @@
               "null"
             ]
           },
-          "revenue_share_bp": {
-            "format": "int64",
-            "type": "integer"
+          "revenue_share": {
+            "$ref": "#/components/schemas/Fraction"
           },
           "withdrawals": {
             "items": {
@@ -11877,7 +11894,7 @@
           }
         },
         "required": [
-          "revenue_share_bp",
+          "revenue_share",
           "balances",
           "calendar",
           "monthly",
@@ -12642,12 +12659,9 @@
             ],
             "type": "string"
           },
-          "revenue_share_bp": {
-            "description": "Part of the platform fee, in basis points of the fee; the partners together never pass 10000 (409 partners.revenue_share_over_100). The rest stays with the platform.",
-            "format": "int64",
-            "maximum": 10000,
-            "minimum": 0,
-            "type": "integer"
+          "revenue_share": {
+            "$ref": "#/components/schemas/Fraction",
+            "description": "Exact part of the platform fee as num/den (den up to 1000000); the partners together never pass the whole fee (409 partners.revenue_share_over_100). The rest stays with the platform."
           },
           "sections": {
             "description": "Omitted: the default sections of the kind.",
@@ -12770,15 +12784,6 @@
       "PartnerDashboard": {
         "additionalProperties": false,
         "properties": {
-          "cap_table": {
-            "items": {
-              "$ref": "#/components/schemas/PartnerStake"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
-          },
           "cash": {
             "$ref": "#/components/schemas/PartnerCash"
           },
@@ -12810,6 +12815,10 @@
           "distribution_ratio_bp": {
             "format": "int64",
             "type": "integer"
+          },
+          "fee_split": {
+            "$ref": "#/components/schemas/PartnerFeeSplit",
+            "description": "The cap_table section: how the period's sales commission (the fee each order was charged, by store) divides among the partners. Null when hidden."
           },
           "from": {
             "type": "string"
@@ -12926,7 +12935,7 @@
           "trend_revenue",
           "scenarios",
           "cohorts",
-          "cap_table",
+          "fee_split",
           "valuation",
           "distribution_ratio_bp",
           "distribution_pool",
@@ -13083,6 +13092,85 @@
           "currency",
           "note",
           "created_at"
+        ],
+        "type": "object"
+      },
+      "PartnerFeeSplit": {
+        "additionalProperties": false,
+        "properties": {
+          "base": {
+            "description": "Sales commission charged in the period, cents: the base of the split. Ads and other revenue do not enter.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "effective_rate_bp": {
+            "description": "Base ÷ GMV in basis points of the sale (each store may pay a different fee).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "gmv": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PartnerFeeSplitItem"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "platform": {
+            "description": "What stays with the platform.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "base",
+          "gmv",
+          "effective_rate_bp",
+          "platform",
+          "items"
+        ],
+        "type": "object"
+      },
+      "PartnerFeeSplitItem": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "order_bp": {
+            "description": "The same in basis points of the sale, at the effective rate (200 = 2 p.p.).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "revenue_share": {
+            "$ref": "#/components/schemas/Fraction",
+            "description": "Exact part of the fee (1/3)."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "revenue_share",
+          "order_bp",
+          "amount"
         ],
         "type": "object"
       },
@@ -14044,45 +14132,6 @@
         ],
         "type": "object"
       },
-      "PartnerStake": {
-        "additionalProperties": false,
-        "properties": {
-          "contribution": {
-            "description": "Only your own, unless you are the develop.",
-            "format": "int64",
-            "type": "integer"
-          },
-          "equity_bp": {
-            "format": "int64",
-            "type": "integer"
-          },
-          "id": {
-            "type": "string"
-          },
-          "joined_on": {
-            "type": "string"
-          },
-          "kind": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "kind",
-          "equity_bp",
-          "joined_on",
-          "contribution",
-          "status"
-        ],
-        "type": "object"
-      },
       "PartnerStatusBody": {
         "additionalProperties": false,
         "properties": {
@@ -14386,10 +14435,14 @@
             ],
             "type": "string"
           },
-          "revenue_share_bp": {
-            "description": "Part of the platform fee, in basis points of the fee (10000 = the whole fee). With a 6% fee, 3333 is about 2 points of the order.",
-            "format": "int64",
-            "type": "integer"
+          "revenue_share": {
+            "$ref": "#/components/schemas/Fraction",
+            "description": "Exact part of the platform fee as num/den (1/3 is a third of the fee). Each order is split to the cent by largest remainder."
+          },
+          "revenue_share_percent": {
+            "description": "Display only: the fraction as a percentage of the fee.",
+            "format": "double",
+            "type": "number"
           },
           "sections": {
             "items": {
@@ -14423,7 +14476,8 @@
           "person_type",
           "kind",
           "equity_bp",
-          "revenue_share_bp",
+          "revenue_share",
+          "revenue_share_percent",
           "joined_on",
           "contribution",
           "currency",
@@ -19161,9 +19215,8 @@
             "format": "int64",
             "type": "integer"
           },
-          "revenue_share_bp": {
-            "format": "int64",
-            "type": "integer"
+          "revenue_share": {
+            "$ref": "#/components/schemas/Fraction"
           },
           "withdrawn": {
             "description": "Sacado, acumulado.",
@@ -19174,7 +19227,7 @@
         "required": [
           "partner_id",
           "name",
-          "revenue_share_bp",
+          "revenue_share",
           "pending",
           "available",
           "hold",
@@ -19214,6 +19267,9 @@
       "SharePolicy": {
         "additionalProperties": false,
         "properties": {
+          "base": {
+            "type": "string"
+          },
           "closing": {
             "type": "string"
           },
@@ -19251,7 +19307,8 @@
           "withdrawal_min",
           "withdrawal_max",
           "dual_control",
-          "retention_years"
+          "retention_years",
+          "base"
         ],
         "type": "object"
       },
