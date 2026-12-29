@@ -8494,6 +8494,10 @@ components:
         cart_id:
           format: uuid
           type: string
+        payer_document:
+          description: "CPF or CNPJ of who pays, digits with or without mask. Asked once: kept sealed and reused; never returned."
+          maxLength: 20
+          type: string
         payment_method_token:
           description: Opaque token from the payment provider, never card data.
           maxLength: 200
@@ -17158,6 +17162,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -17225,6 +17230,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -19201,6 +19208,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -19251,6 +19259,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -20167,6 +20177,7 @@ paths:
             - `checkout.price_ambiguous`
             - `checkout.shipping_mismatch`
             - `checkout.shipping_unavailable`
+            - `payments.payers_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "413":
@@ -20401,6 +20412,7 @@ paths:
             - `checkout.price_ambiguous`
             - `checkout.shipping_mismatch`
             - `checkout.shipping_unavailable`
+            - `payments.payers_unavailable`
             - `request.conflict`
         "421":
           content:
@@ -20623,6 +20635,7 @@ paths:
             - `checkout.price_ambiguous`
             - `checkout.shipping_mismatch`
             - `checkout.shipping_unavailable`
+            - `payments.payers_unavailable`
             - `request.conflict`
             - `request.idempotency_in_progress`
         "421":
@@ -42450,6 +42463,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -42500,6 +42514,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -47581,6 +47597,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -47631,6 +47648,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -50585,6 +50604,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -50635,6 +50655,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -50825,6 +50847,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -50875,6 +50898,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -51085,6 +51110,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -51136,6 +51162,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -51347,6 +51375,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -51432,6 +51461,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -51644,6 +51675,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -51729,6 +51761,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -51932,6 +51966,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -52016,6 +52051,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -52231,6 +52268,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -52282,6 +52320,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -52494,6 +52534,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -52579,6 +52620,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -52796,6 +52839,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -52846,6 +52890,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -53028,6 +53074,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -53078,6 +53125,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -53250,6 +53299,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -53300,6 +53350,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -53478,6 +53530,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -53528,6 +53581,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
@@ -53732,6 +53787,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -53783,6 +53839,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -53989,6 +54047,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -54040,6 +54099,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -54252,6 +54313,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -54337,6 +54399,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -54549,6 +54613,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -54634,6 +54699,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -54846,6 +54913,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -54931,6 +54999,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -55143,6 +55213,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -55228,6 +55299,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -55434,6 +55507,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -55485,6 +55559,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -55691,6 +55767,7 @@ paths:
             - `payments.on_delivery_needs_buyer`
             - `payments.on_delivery_off`
             - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
             - `payments.provider_unavailable`
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
@@ -55742,6 +55819,8 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
             - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
