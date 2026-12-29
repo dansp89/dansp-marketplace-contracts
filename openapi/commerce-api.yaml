@@ -10243,6 +10243,7 @@ paths:
       x-dansp-scope: platform
   /v1/channels:
     get:
+      description: List marketplace channels. Requires the permission channels.channels.read in the platform scope.
       operationId: channels.channels.list
       parameters:
         - explode: false
@@ -10645,6 +10646,7 @@ paths:
       x-dansp-scope: platform
   /v1/channels/{channel_id}:
     get:
+      description: Get a marketplace channel. Requires the permission channels.channels.read in the platform scope.
       operationId: channels.channels.get
       parameters:
         - in: path
@@ -10811,6 +10813,7 @@ paths:
       x-dansp-scope: platform
   /v1/channels/{channel_id}/activate:
     post:
+      description: Activate a marketplace channel. Requires the permission channels.channels.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: channels.channels.activate
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -11005,6 +11008,7 @@ paths:
       x-dansp-scope: platform
   /v1/channels/{channel_id}/deactivate:
     post:
+      description: Deactivate a marketplace channel. Requires the permission channels.channels.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: channels.channels.deactivate
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -13426,6 +13430,7 @@ paths:
       x-dansp-replica-allowed: false
   /v1/my-alerts:
     get:
+      description: List my stock and price alerts. Requires the permission alerts.mine.read in the platform scope.
       operationId: alerts.mine.list
       parameters:
         - explode: false
@@ -13596,6 +13601,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-alerts/{alert_id}/cancel:
     post:
+      description: Cancel my alert. Requires the permission alerts.mine.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: alerts.mine.cancel
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -13791,6 +13797,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-bookings:
     get:
+      description: Minhas reservas. Requires the permission catalog.bookings.read in the platform scope.
       operationId: catalog.myBookings.list
       responses:
         "200":
@@ -14019,6 +14026,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-bookings/{booking_id}/cancel:
     post:
+      description: Cancelar minha reserva. Requires the permission catalog.bookings.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.myBookings.cancel
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -14906,6 +14914,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-fittings/{fitting_id}:
     delete:
+      description: Delete my photo and the generated image now. Requires the permission catalog.fittings.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.myFittings.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -15164,6 +15173,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     get:
+      description: Read my apparel try-on, while it is kept. Requires the permission catalog.fittings.read in the platform scope.
       operationId: catalog.myFittings.get
       parameters:
         - in: path
@@ -15399,6 +15409,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-group-buys:
     get:
+      description: Minhas adesões a compras em grupo. Requires the permission catalog.group_buys.read in the platform scope.
       operationId: catalog.myGroupBuys.list
       responses:
         "200":
@@ -16284,6 +16295,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-trade-ins:
     get:
+      description: Minhas ofertas de troca. Requires the permission catalog.trade_ins.read in the platform scope.
       operationId: catalog.myTradeIns.list
       responses:
         "200":
@@ -16512,6 +16524,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-trade-ins/{trade_in_id}/cancel:
     post:
+      description: Retirar uma oferta de troca pendente. Requires the permission catalog.trade_ins.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.myTradeIns.cancel
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -16775,6 +16788,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-wishlists:
     get:
+      description: List my wishlists. Requires the permission reviews.favorites.write in the platform scope.
       operationId: reviews.myWishlists.list
       responses:
         "200":
@@ -16946,6 +16960,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     post:
+      description: Create a wishlist. Requires the permission reviews.favorites.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: reviews.myWishlists.create
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -17187,6 +17202,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-wishlists/{wishlist_id}:
     delete:
+      description: Delete a wishlist. Requires the permission reviews.favorites.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: reviews.myWishlists.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -17389,6 +17405,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     get:
+      description: Get a wishlist. Requires the permission reviews.favorites.write in the platform scope.
       operationId: reviews.myWishlists.get
       parameters:
         - in: path
@@ -17815,6 +17832,7 @@ paths:
       x-dansp-scope: platform
   /v1/my-wishlists/{wishlist_id}/products/{product_id}:
     delete:
+      description: Remove a product from a wishlist. Requires the permission reviews.favorites.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: reviews.myWishlists.removeItem
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -18023,6 +18041,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     put:
+      description: Add a product to a wishlist. Requires the permission reviews.favorites.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: reviews.myWishlists.addItem
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -18272,6 +18291,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/ads/campaigns:
     get:
+      description: List every store's campaigns. Requires the permission ads.campaigns.read in the platform scope.
       operationId: ads.platformCampaigns.list
       parameters:
         - description: Campaigns whose name contains this text.
@@ -18491,6 +18511,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/ads/campaigns/{campaign_id}:
     get:
+      description: Read any store's campaign. Requires the permission ads.campaigns.read in the platform scope.
       operationId: ads.platformCampaigns.get
       parameters:
         - in: path
@@ -18662,6 +18683,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/ads/campaigns/{campaign_id}/approve:
     post:
+      description: Approve a campaign under review. Requires the permission ads.campaigns.suspend in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: ads.platformCampaigns.approve
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -18861,6 +18883,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/ads/campaigns/{campaign_id}/reinstate:
     post:
+      description: Lift the platform's suspension of a campaign. Requires the permission ads.campaigns.suspend in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: ads.platformCampaigns.reinstate
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -19300,6 +19323,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/ads/campaigns/{campaign_id}/suspend:
     post:
+      description: Suspend a store's campaign (platform). Requires the permission ads.campaigns.suspend in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: ads.platformCampaigns.suspend
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -19707,6 +19731,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/ads/charges/{charge_id}:
     get:
+      description: Read an ad charge. Requires the permission ads.campaigns.read in the platform scope.
       operationId: ads.platformCharges.get
       parameters:
         - in: path
@@ -20118,6 +20143,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/ads/settings:
     get:
+      description: Read the sponsored products configuration. Requires the permission ads.settings.read in the platform scope.
       operationId: ads.settings.get
       responses:
         "200":
@@ -25032,6 +25058,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/brands/{brand_id}:
     get:
+      description: Lê uma marca. Requires the permission catalog.brands.read in the platform scope.
       operationId: catalog.brands.get
       parameters:
         - in: path
@@ -26639,6 +26666,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/glossary:
     get:
+      description: Platform glossary. Requires the permission i18n.settings.read in the platform scope.
       operationId: i18n.platformGlossary.list
       responses:
         "200":
@@ -26803,6 +26831,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     post:
+      description: Add a platform glossary term. Requires the permission i18n.settings.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.platformGlossary.add
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -27037,6 +27066,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/glossary/{term_id}:
     delete:
+      description: Remove a platform glossary term. Requires the permission i18n.settings.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.platformGlossary.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -27233,6 +27263,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/review-queue:
     get:
+      description: Global review queue of translations. Requires the permission i18n.settings.read in the platform scope.
       operationId: i18n.platformQueue.list
       parameters:
         - explode: false
@@ -27427,6 +27458,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/settings:
     get:
+      description: Languages and translation settings of the platform. Requires the permission i18n.settings.read in the platform scope.
       operationId: i18n.platformSettings.get
       responses:
         "200":
@@ -27591,6 +27623,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     put:
+      description: Set the languages and translation settings of the platform. Requires the permission i18n.settings.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.platformSettings.update
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -27825,6 +27858,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/sources:
     get:
+      description: The saved pt-BR texts of a global entity. Requires the permission i18n.translations.read in the platform scope.
       operationId: i18n.platformSources.list
       parameters:
         - explode: false
@@ -28244,6 +28278,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/translate:
     post:
+      description: Queue machine translation of a global entity now. Requires the permission i18n.translations.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.platformTranslations.request
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -28713,6 +28748,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/translations:
     get:
+      description: Translations of global content, with their pt-BR source. Requires the permission i18n.translations.read in the platform scope.
       operationId: i18n.platformTranslations.list
       parameters:
         - explode: false
@@ -28932,6 +28968,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     put:
+      description: Write a translation of global content by hand. Requires the permission i18n.translations.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.platformTranslations.edit
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -29166,6 +29203,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/translations/review:
     post:
+      description: Submit, approve or reject translations of global content. Requires the permission i18n.translations.review in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.platformTranslations.review
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -29400,6 +29438,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/i18n/usage:
     get:
+      description: Machine translation characters and cost per store, provider and month. Requires the permission i18n.settings.read in the platform scope.
       operationId: i18n.platformUsage.list
       parameters:
         - explode: false
@@ -34330,6 +34369,7 @@ paths:
       x-dansp-replica-max-lag-ms: 5000
   /v1/storefronts/stores/{store_id}/products/{product_id}/group-buys:
     get:
+      description: "Compras em grupo abertas de um produto. Public: no credential needed."
       operationId: storefront.groupBuys.list
       parameters:
         - in: path
@@ -34674,6 +34714,7 @@ paths:
       x-dansp-replica-max-lag-ms: 5000
   /v1/storefronts/stores/{store_id}/products/{product_id}/service-slots:
     get:
+      description: "Horários livres de um serviço. Public: no credential needed."
       operationId: storefront.serviceSlots.list
       parameters:
         - in: path
@@ -35584,6 +35625,7 @@ paths:
       x-dansp-scope: store
   /v1/storefronts/{store_id}/apparel-fitting-settings:
     get:
+      description: Whether the store offers apparel try-on by photo, and for how long it keeps the photo. Requires the permission catalog.fittings.read in the store scope.
       operationId: catalog.myFittings.settings
       parameters:
         - in: path
@@ -37454,6 +37496,7 @@ paths:
       x-dansp-scope: store
   /v1/storefronts/{store_id}/group-buys/{group_buy_id}/withdraw:
     post:
+      description: Sair de uma compra em grupo aberta. Requires the permission catalog.group_buys.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.myGroupBuys.withdraw
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -40299,6 +40342,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/ads/campaigns/{campaign_id}:
     get:
+      description: Read a campaign. Requires the permission ads.campaigns.read in the store scope.
       operationId: ads.campaigns.get
       parameters:
         - in: path
@@ -40762,6 +40806,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/ads/campaigns/{campaign_id}/pause:
     post:
+      description: Pause a campaign. Requires the permission ads.campaigns.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: ads.campaigns.pause
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -40988,6 +41033,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/ads/campaigns/{campaign_id}/resume:
     post:
+      description: Resume a paused campaign. Requires the permission ads.campaigns.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: ads.campaigns.resume
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -44561,6 +44607,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/alert-settings:
     get:
+      description: Which stock and price alerts the store offers. Requires the permission alerts.alerts.read in the store scope.
       operationId: alerts.settings.get
       parameters:
         - in: path
@@ -44748,6 +44795,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/alerts:
     get:
+      description: List the buyers' stock and price alerts. Requires the permission alerts.alerts.read in the store scope.
       operationId: alerts.alerts.list
       parameters:
         - in: path
@@ -47834,6 +47882,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/cart-recovery/metrics:
     get:
+      description: Count the store's abandoned-cart notices. Requires the permission carts.recovery.read in the store scope.
       operationId: carts.recoveryMetrics.get
       parameters:
         - in: path
@@ -48264,6 +48313,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/cart-recovery/settings:
     get:
+      description: Read the abandoned-cart recovery settings. Requires the permission carts.recovery.read in the store scope.
       operationId: carts.recoverySettings.get
       parameters:
         - in: path
@@ -48729,6 +48779,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/carts:
     get:
+      description: List carts. Requires the permission carts.carts.read in the store scope.
       operationId: carts.carts.list
       parameters:
         - in: path
@@ -48940,6 +48991,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     post:
+      description: Create cart. Requires the permission carts.carts.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: carts.carts.create
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -49412,6 +49464,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/carts/{cart_id}/coupon:
     delete:
+      description: Withdraw the coupon. Requires the permission carts.carts.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: carts.coupons.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -49644,6 +49697,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     put:
+      description: Present a coupon. Requires the permission carts.carts.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: carts.coupons.set
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -49917,6 +49971,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/carts/{cart_id}/items/{variant_id}:
     delete:
+      description: Remove item. Requires the permission carts.carts.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: carts.items.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -53079,6 +53134,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/channels:
     get:
+      description: List the store's channels. Requires the permission channels.channels.read in the store scope.
       operationId: channels.storeChannels.list
       parameters:
         - in: path
@@ -53718,6 +53774,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/channels/{channel_id}:
     get:
+      description: Get a store channel. Requires the permission channels.channels.read in the store scope.
       operationId: channels.storeChannels.get
       parameters:
         - in: path
@@ -53909,6 +53966,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/channels/{channel_id}/activate:
     post:
+      description: Activate a store channel. Requires the permission channels.channels.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: channels.storeChannels.activate
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -54129,6 +54187,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/channels/{channel_id}/deactivate:
     post:
+      description: Deactivate a store channel. Requires the permission channels.channels.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: channels.storeChannels.deactivate
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -54349,6 +54408,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/counter-sales:
     get:
+      description: List counter sales. Requires the permission inventory.counter_sales.read in the store scope.
       operationId: inventory.counterSales.list
       parameters:
         - in: path
@@ -54824,6 +54884,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/group-buys:
     get:
+      description: Compras em grupo da loja. Requires the permission catalog.products.read in the store scope.
       operationId: catalog.groupBuys.list
       parameters:
         - in: path
@@ -55079,6 +55140,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/group-buys/{group_buy_id}/cancel:
     post:
+      description: Cancelar uma compra em grupo aberta e estornar as adesões. Requires the permission catalog.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.groupBuys.cancel
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -55369,6 +55431,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/i18n/export:
     get:
+      description: Export the store's translations as CSV or XLIFF 2.0. Requires the permission i18n.translations.read in the store scope.
       operationId: i18n.translations.export
       parameters:
         - in: path
@@ -55575,6 +55638,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/i18n/glossary:
     get:
+      description: The store's glossary, with the platform's terms. Requires the permission i18n.translations.read in the store scope.
       operationId: i18n.storeGlossary.list
       parameters:
         - in: path
@@ -55765,6 +55829,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     post:
+      description: Add a store glossary term. Requires the permission i18n.settings.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.storeGlossary.add
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -56025,6 +56090,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/i18n/glossary/{term_id}:
     delete:
+      description: Remove a store glossary term. Requires the permission i18n.settings.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.storeGlossary.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -56508,6 +56574,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/i18n/settings:
     get:
+      description: Languages and translation settings of the store. Requires the permission i18n.translations.read in the store scope.
       operationId: i18n.storeSettings.get
       parameters:
         - in: path
@@ -56698,6 +56765,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     put:
+      description: Set the store's languages and translation settings. Requires the permission i18n.settings.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.storeSettings.update
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -57431,6 +57499,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/i18n/translate:
     post:
+      description: Queue machine translation of an entity now. Requires the permission i18n.translations.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.translations.request
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -57952,6 +58021,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/i18n/translations:
     get:
+      description: The store's translations, with their pt-BR source. Requires the permission i18n.translations.read in the store scope.
       operationId: i18n.translations.list
       parameters:
         - in: path
@@ -58459,6 +58529,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/i18n/translations/review:
     post:
+      description: Submit, approve or reject translations in bulk. Requires the permission i18n.translations.review in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: i18n.translations.review
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -58719,6 +58790,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/i18n/translations/{translation_id}/versions:
     get:
+      description: History of a translation. Requires the permission i18n.translations.read in the store scope.
       operationId: i18n.translations.versions
       parameters:
         - in: path
@@ -59517,6 +59589,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/lives/{live_id}:
     delete:
+      description: Delete a live that is not on air. Requires the permission catalog.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.lives.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -59802,6 +59875,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     get:
+      description: Read a live. Requires the permission catalog.products.read in the store scope.
       operationId: catalog.lives.get
       parameters:
         - in: path
@@ -60724,6 +60798,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/media:
     get:
+      description: List media. Requires the permission media.objects.read in the store scope.
       operationId: media.objects.list
       parameters:
         - in: path
@@ -61749,6 +61824,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/media/usage:
     get:
+      description: Get media storage usage. Requires the permission media.objects.read in the store scope.
       operationId: media.usage.get
       parameters:
         - in: path
@@ -61951,6 +62027,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/media/{media_id}:
     get:
+      description: Get media. Requires the permission media.objects.read in the store scope.
       operationId: media.objects.get
       parameters:
         - in: path
@@ -62159,6 +62236,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/media/{media_id}/archive:
     post:
+      description: Archive media. Requires the permission media.objects.publish in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: media.objects.archive
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -62396,6 +62474,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/media/{media_id}/delete:
     post:
+      description: Delete media. Requires the permission media.objects.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: media.objects.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -62871,6 +62950,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/media/{media_id}/publish:
     post:
+      description: Publish media. Requires the permission media.objects.publish in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: media.objects.publish
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -65486,6 +65566,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/price-lists:
     get:
+      description: List price lists. Requires the permission pricing.price_lists.read in the store scope.
       operationId: pricing.priceLists.list
       parameters:
         - in: path
@@ -65949,6 +66030,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/price-lists/{price_list_id}:
     get:
+      description: Get price list. Requires the permission pricing.price_lists.read in the store scope.
       operationId: pricing.priceLists.get
       parameters:
         - in: path
@@ -66420,6 +66502,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/price-lists/{price_list_id}/activate:
     post:
+      description: Activate price list. Requires the permission pricing.price_lists.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: pricing.priceLists.activate
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -66647,6 +66730,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/price-lists/{price_list_id}/archive:
     post:
+      description: Archive price list. Requires the permission pricing.price_lists.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: pricing.priceLists.archive
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -66874,6 +66958,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/price-lists/{price_list_id}/entries:
     get:
+      description: List prices. Requires the permission pricing.price_lists.read in the store scope.
       operationId: pricing.priceEntries.list
       parameters:
         - in: path
@@ -67082,6 +67167,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/price-lists/{price_list_id}/entries/{variant_id}:
     delete:
+      description: Remove price. Requires the permission pricing.price_lists.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: pricing.priceEntries.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -71119,6 +71205,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/products/{product_id}/brand:
     get:
+      description: Marca do cadastro ligada ao produto. Requires the permission catalog.products.read in the store scope.
       operationId: catalog.productBrand.get
       parameters:
         - in: path
@@ -74065,6 +74152,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/products/{product_id}/service-slots:
     get:
+      description: Horários da agenda de um serviço. Requires the permission catalog.products.read in the store scope.
       operationId: catalog.serviceSlots.list
       parameters:
         - in: path
@@ -75829,6 +75917,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/products/{product_id}/variants:
     post:
+      description: Create variant. Requires the permission catalog.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.variants.create
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -77037,6 +77126,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/products/{product_id}/wholesale-tiers:
     get:
+      description: Faixas de preço de atacado de um produto. Requires the permission catalog.products.read in the store scope.
       operationId: catalog.wholesaleTiers.list
       parameters:
         - in: path
@@ -77884,6 +77974,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/promotions:
     get:
+      description: List promotions. Requires the permission promotions.promotions.read in the store scope.
       operationId: promotions.promotions.list
       parameters:
         - in: path
@@ -78777,6 +78868,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/promotions/{promotion_id}/activate:
     post:
+      description: Activate a promotion. Requires the permission promotions.promotions.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: promotions.promotions.activate
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -78998,6 +79090,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/promotions/{promotion_id}/archive:
     post:
+      description: Archive a promotion. Requires the permission promotions.promotions.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: promotions.promotions.archive
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -79219,6 +79312,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/promotions/{promotion_id}/pause:
     post:
+      description: Pause a promotion. Requires the permission promotions.promotions.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: promotions.promotions.pause
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -81058,6 +81152,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/reservations/{reservation_id}:
     get:
+      description: Get reservation. Requires the permission inventory.reservations.read in the store scope.
       operationId: inventory.reservations.get
       parameters:
         - in: path
@@ -82937,6 +83032,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/service-bookings:
     get:
+      description: Reservas da agenda da loja. Requires the permission catalog.products.read in the store scope.
       operationId: catalog.bookings.list
       parameters:
         - in: path
@@ -83205,6 +83301,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/service-bookings/{booking_id}/decision:
     post:
+      description: Confirmar ou recusar uma reserva. Requires the permission catalog.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.bookings.decide
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -83535,6 +83632,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/service-slots/{slot_id}:
     delete:
+      description: Apagar um horário sem reservas. Requires the permission catalog.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: catalog.serviceSlots.delete
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -84342,6 +84440,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/stock-links:
     get:
+      description: List the channel connectors sharing the store's stock. Requires the permission channels.channels.read in the store scope.
       operationId: channels.stockLinks.list
       parameters:
         - in: path
@@ -84545,6 +84644,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/stock-links/{connector}:
     delete:
+      description: Stop sharing the store's stock with a channel connector. Requires the permission channels.channels.write in the store scope.
       operationId: channels.stockLinks.delete
       parameters:
         - in: path
@@ -84927,6 +85027,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/trade-ins:
     get:
+      description: Ofertas de troca recebidas pela loja. Requires the permission catalog.products.read in the store scope.
       operationId: catalog.tradeIns.list
       parameters:
         - in: path
@@ -85792,6 +85893,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/warehouses:
     get:
+      description: List warehouses. Requires the permission inventory.warehouses.read in the store scope.
       operationId: inventory.warehouses.list
       parameters:
         - in: path
@@ -86001,6 +86103,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     post:
+      description: Create warehouse. Requires the permission inventory.warehouses.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: inventory.warehouses.create
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -86741,6 +86844,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions:
     get:
+      description: List stock positions. Requires the permission inventory.stock.read in the store scope.
       operationId: inventory.stockPositions.list
       parameters:
         - in: path

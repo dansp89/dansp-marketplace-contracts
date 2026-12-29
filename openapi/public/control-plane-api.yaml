@@ -3606,6 +3606,7 @@ paths:
       x-dansp-replica-allowed: false
   /v1/customers/me:
     get:
+      description: Read my buyer account. Requires the permission identity.profile.read in the platform scope.
       operationId: identity.customers.me
       responses:
         "200":
@@ -3863,6 +3864,7 @@ paths:
       x-dansp-scope: platform
       x-dansp-self: true
     patch:
+      description: Change my name, phone or CPF/CNPJ. Requires the permission identity.profile.write in the platform scope.
       operationId: identity.customers.update
       requestBody:
         content:
@@ -4178,6 +4180,7 @@ paths:
       x-dansp-self: true
   /v1/customers/me/addresses:
     get:
+      description: List my addresses. Requires the permission identity.profile.read in the platform scope.
       operationId: identity.customerAddresses.list
       responses:
         "200":
@@ -4751,6 +4754,7 @@ paths:
       x-dansp-self: true
   /v1/customers/me/addresses/{address_id}:
     delete:
+      description: Remove an address. Requires the permission identity.profile.write in the platform scope.
       operationId: identity.customerAddresses.delete
       parameters:
         - in: path
@@ -5011,6 +5015,7 @@ paths:
       x-dansp-scope: platform
       x-dansp-self: true
     put:
+      description: Replace an address. Requires the permission identity.profile.write in the platform scope.
       operationId: identity.customerAddresses.update
       parameters:
         - in: path
@@ -6856,6 +6861,7 @@ paths:
       x-dansp-self: true
   /v1/me/avatar:
     get:
+      description: My photo. Requires the permission identity.profile.read in the platform scope.
       operationId: identity.me.avatar
       responses:
         "200":
@@ -10963,6 +10969,7 @@ paths:
       x-dansp-scope: platform
       x-dansp-self: true
     get:
+      description: My second factor. Requires the permission identity.profile.read in the platform scope.
       operationId: identity.me.mfa
       responses:
         "200":
@@ -11549,6 +11556,7 @@ paths:
       x-dansp-self: true
   /v1/me/mfa/enroll:
     post:
+      description: Start setting up an authenticator app. Requires the permission identity.profile.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: identity.me.mfaEnroll
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -12193,6 +12201,7 @@ paths:
       x-dansp-self: true
   /v1/me/push-devices:
     get:
+      description: List my phones registered for pushes. Requires the permission notifications.devices.read in the platform scope.
       operationId: notifications.pushDevices.list
       responses:
         "200":
@@ -13019,6 +13028,7 @@ paths:
       x-dansp-self: true
   /v1/me/sessions/{session_id}:
     delete:
+      description: End one of my sessions. Requires the permission identity.profile.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: identity.me.endSession
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -15761,6 +15771,7 @@ paths:
       x-dansp-replica-max-lag-ms: 5000
   /v1/stores/{store_id}:
     get:
+      description: Get store. Requires the permission stores.stores.read in the store scope.
       operationId: stores.stores.get
       parameters:
         - in: path
@@ -18580,6 +18591,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/contact-messages:
     get:
+      description: List the messages visitors wrote to the store. Requires the permission stores.messages.read in the store scope.
       operationId: stores.contactMessages.list
       parameters:
         - in: path
@@ -23825,6 +23837,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/notification-templates:
     get:
+      description: List template versions. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.templates.list
       parameters:
         - in: path
@@ -24294,6 +24307,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/notification-templates/{template_id}:
     get:
+      description: Get a template version. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.templates.get
       parameters:
         - in: path
@@ -24493,6 +24507,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/notifications:
     get:
+      description: List deliveries. Requires the permission notifications.deliveries.read in the store scope.
       operationId: notifications.deliveries.list
       parameters:
         - in: path
@@ -24962,6 +24977,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/notifications/{delivery_id}:
     get:
+      description: Get a delivery with its attempts. Requires the permission notifications.deliveries.read in the store scope.
       operationId: notifications.deliveries.get
       parameters:
         - in: path
@@ -25403,6 +25419,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/pickup-address:
     get:
+      description: Read where couriers collect the store's orders. Requires the permission stores.stores.read in the store scope.
       operationId: stores.pickupAddress.get
       parameters:
         - in: path
@@ -26138,6 +26155,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/whatsapp-conversations:
     get:
+      description: List the WhatsApp conversations, newest first. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.whatsappConversations.list
       parameters:
         - in: path
@@ -26339,6 +26357,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/whatsapp-conversations/{conversation_id}/messages:
     get:
+      description: List every message of a WhatsApp conversation. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.whatsappMessages.list
       parameters:
         - in: path
@@ -26538,6 +26557,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/whatsapp-lines:
     get:
+      description: List the WhatsApp lines that sell in conversations. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.whatsappLines.list
       parameters:
         - in: path
@@ -26993,6 +27013,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/whatsapp-lines/{line_id}:
     delete:
+      description: Remove a WhatsApp line with its conversations. Requires the permission notifications.templates.write in the store scope.
       operationId: notifications.whatsappLines.delete
       parameters:
         - in: path

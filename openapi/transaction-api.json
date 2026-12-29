@@ -20947,6 +20947,7 @@
     },
     "/v1/commissions/refund-rules": {
       "get": {
+        "description": "Listar regras globais de devolução da taxa. Requires the permission commissions.refund_rules.read in the platform scope.",
         "operationId": "commissions.refundRules.list",
         "parameters": [
           {
@@ -21395,6 +21396,7 @@
     },
     "/v1/commissions/refund-rules/{rule_id}": {
       "get": {
+        "description": "Obter regra global de devolução da taxa. Requires the permission commissions.refund_rules.read in the platform scope.",
         "operationId": "commissions.refundRules.get",
         "parameters": [
           {
@@ -21574,6 +21576,7 @@
     },
     "/v1/commissions/refund-rules/{rule_id}/retire": {
       "post": {
+        "description": "Aposentar regra global de devolução da taxa. Requires the permission commissions.refund_rules.manage in the platform scope. Requires an authentication in the last 15 minutes. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "commissions.refundRules.retire",
         "parameters": [
           {
@@ -22037,6 +22040,7 @@
     },
     "/v1/commissions/refund-rules/{rule_id}/versions": {
       "get": {
+        "description": "Histórico de revisões de uma regra global. Requires the permission commissions.refund_rules.read in the platform scope.",
         "operationId": "commissions.refundRules.versions",
         "parameters": [
           {
@@ -22462,6 +22466,7 @@
     },
     "/v1/commissions/rules": {
       "get": {
+        "description": "List platform commission rules. Requires the permission commissions.rules.read in the platform scope.",
         "operationId": "commissions.rules.list",
         "parameters": [
           {
@@ -22896,6 +22901,7 @@
     },
     "/v1/commissions/rules/{rule_id}": {
       "get": {
+        "description": "Get a platform commission rule. Requires the permission commissions.rules.read in the platform scope.",
         "operationId": "commissions.rules.get",
         "parameters": [
           {
@@ -28550,6 +28556,7 @@
     },
     "/v1/courier/tasks/{task_id}": {
       "get": {
+        "description": "Get one of my deliveries. Requires the permission dispatch.rides.read in the platform scope.",
         "operationId": "dispatch.courierTasks.get",
         "parameters": [
           {
@@ -30431,6 +30438,7 @@
     },
     "/v1/courier/uploads/{upload_id}": {
       "get": {
+        "description": "Read one of my files. Requires the permission couriers.profile.read in the platform scope.",
         "operationId": "couriers.uploads.get",
         "parameters": [
           {
@@ -32751,6 +32759,7 @@
     },
     "/v1/fiscal/settings": {
       "get": {
+        "description": "Ler a configuração fiscal global. Requires the permission tax.fiscal_settings.read in the platform scope.",
         "operationId": "tax.fiscalSettings.get",
         "responses": {
           "200": {
@@ -34557,6 +34566,7 @@
     },
     "/v1/loyalty/metrics": {
       "get": {
+        "description": "Números do programa da plataforma. Requires the permission loyalty.settings.read in the platform scope.",
         "operationId": "loyalty.metrics.get",
         "responses": {
           "200": {
@@ -36156,6 +36166,7 @@
         "x-dansp-scope": "platform"
       },
       "get": {
+        "description": "Regras próprias de uma loja. Requires the permission loyalty.overrides.read in the platform scope.",
         "operationId": "loyalty.storeOverrides.get",
         "parameters": [
           {
@@ -36980,6 +36991,7 @@
     },
     "/v1/my-balance/stores/{store_id}/carts/{cart_id}": {
       "get": {
+        "description": "Usar o saldo neste carrinho?. Requires the permission loyalty.mine.read in the platform scope.",
         "operationId": "loyalty.mine.getBalanceChoice",
         "parameters": [
           {
@@ -37739,6 +37751,7 @@
     },
     "/v1/my-downloads": {
       "get": {
+        "description": "My downloads and licenses. Requires the permission digital.mine.read in the platform scope.",
         "operationId": "digital.mine.list",
         "responses": {
           "200": {
@@ -37907,6 +37920,7 @@
     },
     "/v1/my-downloads/{grant_id}/releases/{release_id}/link": {
       "post": {
+        "description": "Open a short-lived link to a build I bought. Requires the permission digital.mine.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.mine.link",
         "parameters": [
           {
@@ -38124,6 +38138,7 @@
     },
     "/v1/my-licenses/{license_id}/activations/{activation_id}/deactivate": {
       "post": {
+        "description": "Release one of my devices. Requires the permission digital.mine.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.mine.deactivate",
         "parameters": [
           {
@@ -38706,6 +38721,7 @@
     },
     "/v1/my-loyalty/stores/{store_id}/carts/{cart_id}": {
       "delete": {
+        "description": "Não usar pontos num carrinho. Requires the permission loyalty.mine.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "loyalty.mine.clearRedemption",
         "parameters": [
           {
@@ -38932,6 +38948,7 @@
         "x-dansp-scope": "platform"
       },
       "get": {
+        "description": "Pontos escolhidos para um carrinho. Requires the permission loyalty.mine.read in the platform scope.",
         "operationId": "loyalty.mine.getRedemption",
         "parameters": [
           {
@@ -41584,6 +41601,7 @@
     },
     "/v1/my-subscriptions": {
       "get": {
+        "description": "List my subscriptions. Requires the permission subscriptions.mine.read in the platform scope.",
         "operationId": "subscriptions.mine.list",
         "parameters": [
           {
@@ -41766,6 +41784,7 @@
     },
     "/v1/my-subscriptions/{subscription_id}/cancel": {
       "post": {
+        "description": "Cancel my subscription. Requires the permission subscriptions.mine.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "subscriptions.mine.cancel",
         "parameters": [
           {
@@ -41974,6 +41993,7 @@
     },
     "/v1/my-subscriptions/{subscription_id}/pix": {
       "get": {
+        "description": "Read the consent QR code of my pending subscription. Requires the permission subscriptions.mine.read in the platform scope.",
         "operationId": "subscriptions.mine.pix",
         "parameters": [
           {
@@ -43566,6 +43586,7 @@
     },
     "/v1/organizations/{organization_id}/courier-payouts": {
       "get": {
+        "description": "List the network's payments to couriers. Requires the permission payouts.couriers.read in the organization scope.",
         "operationId": "payouts.courierPayouts.list",
         "parameters": [
           {
@@ -47682,6 +47703,7 @@
     },
     "/v1/organizations/{organization_id}/ledger/accounts/{account_id}": {
       "get": {
+        "description": "Get a ledger account. Requires the permission ledger.accounts.read in the organization scope.",
         "operationId": "ledger.accounts.get",
         "parameters": [
           {
@@ -50607,6 +50629,7 @@
     },
     "/v1/partner-portal/reports": {
       "get": {
+        "description": "The history of generated investor reports. Requires the permission partners.portal.read in the platform scope.",
         "operationId": "partners.portal.reports",
         "responses": {
           "200": {
@@ -51028,6 +51051,7 @@
     },
     "/v1/partner-portal/updates": {
       "get": {
+        "description": "The investors' wall: milestones and updates from the develop. Requires the permission partners.portal.read in the platform scope.",
         "operationId": "partners.portal.updates",
         "responses": {
           "200": {
@@ -55634,6 +55658,7 @@
     },
     "/v1/platform/digital/metrics": {
       "get": {
+        "description": "Digital goods totals of every store. Requires the permission digital.platform.read in the platform scope.",
         "operationId": "digital.platform.metrics",
         "responses": {
           "200": {
@@ -59632,6 +59657,7 @@
     },
     "/v1/platform/partner-entries": {
       "get": {
+        "description": "List the figures the develop informed (costs, revenue, cash, valuation, targets). Requires the permission partners.finance.read in the platform scope.",
         "operationId": "partners.entries.list",
         "parameters": [
           {
@@ -59822,6 +59848,7 @@
         "x-dansp-scope": "platform"
       },
       "put": {
+        "description": "Inform a figure of a month; the same kind, category and month replaces it. Requires the permission partners.finance.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "partners.entries.save",
         "parameters": [
           {
@@ -60067,6 +60094,7 @@
     },
     "/v1/platform/partner-entries/{entry_id}": {
       "delete": {
+        "description": "Remove an informed figure. Requires the permission partners.finance.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "partners.entries.delete",
         "parameters": [
           {
@@ -60268,6 +60296,7 @@
     },
     "/v1/platform/partner-report-schedules": {
       "get": {
+        "description": "List the scheduled investor reports. Requires the permission partners.partners.read in the platform scope.",
         "operationId": "partners.schedules.list",
         "responses": {
           "200": {
@@ -60680,6 +60709,7 @@
     },
     "/v1/platform/partner-scenarios": {
       "get": {
+        "description": "List the projection scenarios. Requires the permission partners.finance.read in the platform scope.",
         "operationId": "partners.scenarios.list",
         "responses": {
           "200": {
@@ -61092,6 +61122,7 @@
     },
     "/v1/platform/partner-updates": {
       "post": {
+        "description": "Post on the investors' wall. Requires the permission partners.updates.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "partners.updates.post",
         "parameters": [
           {
@@ -61337,6 +61368,7 @@
     },
     "/v1/platform/partner-updates/{update_id}": {
       "delete": {
+        "description": "Remove a post from the wall. Requires the permission partners.updates.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "partners.updates.delete",
         "parameters": [
           {
@@ -61954,6 +61986,7 @@
     },
     "/v1/platform/partners/{partner_id}": {
       "delete": {
+        "description": "Remove a partner and revoke the partner role. Requires the permission partners.partners.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "partners.partners.delete",
         "parameters": [
           {
@@ -62153,6 +62186,7 @@
         "x-dansp-scope": "platform"
       },
       "get": {
+        "description": "Read a partner. Requires the permission partners.partners.read in the platform scope.",
         "operationId": "partners.partners.get",
         "parameters": [
           {
@@ -62333,6 +62367,7 @@
         "x-dansp-scope": "platform"
       },
       "put": {
+        "description": "Change a partner's terms and sections. Requires the permission partners.partners.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "partners.partners.update",
         "parameters": [
           {
@@ -62587,6 +62622,7 @@
     },
     "/v1/platform/partners/{partner_id}/reactivate": {
       "post": {
+        "description": "Reactivate a suspended partner. Requires the permission partners.partners.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "partners.partners.reactivate",
         "parameters": [
           {
@@ -62840,6 +62876,7 @@
     },
     "/v1/platform/partners/{partner_id}/suspend": {
       "post": {
+        "description": "Suspend a partner: the login is blocked. Requires the permission partners.partners.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "partners.partners.suspend",
         "parameters": [
           {
@@ -70491,6 +70528,7 @@
     },
     "/v1/stores/{store_id}/commissions/refund-decisions/{decision_id}": {
       "get": {
+        "description": "Obter decisão de devolução congelada. Requires the permission commissions.refund_decisions.read in the store scope.",
         "operationId": "commissions.refundDecisions.get",
         "parameters": [
           {
@@ -71399,6 +71437,7 @@
     },
     "/v1/stores/{store_id}/commissions/refund-rules": {
       "get": {
+        "description": "Listar regras de devolução da taxa da loja. Requires the permission commissions.refund_rules.read in the store scope.",
         "operationId": "commissions.storeRefundRules.list",
         "parameters": [
           {
@@ -72176,6 +72215,7 @@
     },
     "/v1/stores/{store_id}/commissions/refund-rules/{rule_id}": {
       "get": {
+        "description": "Obter regra de devolução da taxa da loja. Requires the permission commissions.refund_rules.read in the store scope.",
         "operationId": "commissions.storeRefundRules.get",
         "parameters": [
           {
@@ -72384,6 +72424,7 @@
     },
     "/v1/stores/{store_id}/commissions/refund-rules/{rule_id}/retire": {
       "post": {
+        "description": "Aposentar regra de devolução da taxa da loja. Requires the permission commissions.refund_rules.manage in the store scope. Requires an authentication in the last 15 minutes. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "commissions.storeRefundRules.retire",
         "parameters": [
           {
@@ -72901,6 +72942,7 @@
     },
     "/v1/stores/{store_id}/commissions/refund-rules/{rule_id}/versions": {
       "get": {
+        "description": "Histórico de revisões de uma regra da loja. Requires the permission commissions.refund_rules.read in the store scope.",
         "operationId": "commissions.storeRefundRules.versions",
         "parameters": [
           {
@@ -73873,6 +73915,7 @@
     },
     "/v1/stores/{store_id}/commissions/rules/{rule_id}/retire": {
       "post": {
+        "description": "Retire a store commission rule. Requires the permission commissions.rules.manage in the store scope. Requires an authentication in the last 15 minutes. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "commissions.storeRules.retire",
         "parameters": [
           {
@@ -75388,6 +75431,7 @@
     },
     "/v1/stores/{store_id}/courier-fleets": {
       "get": {
+        "description": "List the fleets of the store. Requires the permission couriers.fleets.read in the store scope.",
         "operationId": "couriers.storeFleets.list",
         "parameters": [
           {
@@ -75862,6 +75906,7 @@
     },
     "/v1/stores/{store_id}/courier-fleets/{fleet_id}/members": {
       "get": {
+        "description": "List the couriers of a fleet of the store. Requires the permission couriers.fleets.read in the store scope.",
         "operationId": "couriers.storeMembers.list",
         "parameters": [
           {
@@ -76088,6 +76133,7 @@
     },
     "/v1/stores/{store_id}/courier-fleets/{fleet_id}/members/{courier_id}": {
       "delete": {
+        "description": "Remove a courier from a fleet of the store. Requires the permission couriers.fleets.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "couriers.storeMembers.remove",
         "parameters": [
           {
@@ -80471,6 +80517,7 @@
     },
     "/v1/stores/{store_id}/digital/activations": {
       "get": {
+        "description": "The store's latest license activations. Requires the permission digital.licenses.read in the store scope.",
         "operationId": "digital.activations.list",
         "parameters": [
           {
@@ -80671,6 +80718,7 @@
     },
     "/v1/stores/{store_id}/digital/api-keys": {
       "get": {
+        "description": "The store's licensing API keys. Requires the permission digital.licenses.read in the store scope.",
         "operationId": "digital.apiKeys.list",
         "parameters": [
           {
@@ -80869,6 +80917,7 @@
         "x-dansp-scope": "store"
       },
       "post": {
+        "description": "Create a licensing API key (secret shown once). Requires the permission digital.licenses.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.apiKeys.create",
         "parameters": [
           {
@@ -81144,6 +81193,7 @@
     },
     "/v1/stores/{store_id}/digital/api-keys/{key_id}/revoke": {
       "post": {
+        "description": "Revoke a licensing API key. Requires the permission digital.licenses.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.apiKeys.revoke",
         "parameters": [
           {
@@ -81375,6 +81425,7 @@
     },
     "/v1/stores/{store_id}/digital/downloads": {
       "get": {
+        "description": "The store's download log. Requires the permission digital.grants.read in the store scope.",
         "operationId": "digital.downloads.list",
         "parameters": [
           {
@@ -81590,6 +81641,7 @@
     },
     "/v1/stores/{store_id}/digital/grants": {
       "get": {
+        "description": "List who has access to the store's digital products. Requires the permission digital.grants.read in the store scope.",
         "operationId": "digital.grants.list",
         "parameters": [
           {
@@ -81812,6 +81864,7 @@
         "x-dansp-scope": "store"
       },
       "post": {
+        "description": "Give a buyer access without an order. Requires the permission digital.grants.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.grants.create",
         "parameters": [
           {
@@ -82087,6 +82140,7 @@
     },
     "/v1/stores/{store_id}/digital/grants/{grant_id}/extend": {
       "post": {
+        "description": "Extend a buyer's access or reset its download count. Requires the permission digital.grants.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.grants.extend",
         "parameters": [
           {
@@ -82371,6 +82425,7 @@
     },
     "/v1/stores/{store_id}/digital/grants/{grant_id}/license": {
       "post": {
+        "description": "Give a license to a grant that has none. Requires the permission digital.licenses.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.licenses.issue",
         "parameters": [
           {
@@ -82609,6 +82664,7 @@
     },
     "/v1/stores/{store_id}/digital/grants/{grant_id}/restore": {
       "post": {
+        "description": "Give a buyer's access back. Requires the permission digital.grants.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.grants.restore",
         "parameters": [
           {
@@ -82847,6 +82903,7 @@
     },
     "/v1/stores/{store_id}/digital/grants/{grant_id}/revoke": {
       "post": {
+        "description": "Take a buyer's access away. Requires the permission digital.grants.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.grants.revoke",
         "parameters": [
           {
@@ -83131,6 +83188,7 @@
     },
     "/v1/stores/{store_id}/digital/licenses": {
       "get": {
+        "description": "List the store's licenses (keys sealed). Requires the permission digital.licenses.read in the store scope.",
         "operationId": "digital.licenses.list",
         "parameters": [
           {
@@ -83366,6 +83424,7 @@
     },
     "/v1/stores/{store_id}/digital/licenses/{license_id}/activations/{activation_id}/deactivate": {
       "post": {
+        "description": "Release one device of a license. Requires the permission digital.licenses.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.activations.deactivate",
         "parameters": [
           {
@@ -83606,6 +83665,7 @@
     },
     "/v1/stores/{store_id}/digital/licenses/{license_id}/change": {
       "post": {
+        "description": "Suspend, revoke, reactivate, extend, transfer or free a license. Requires the permission digital.licenses.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.licenses.change",
         "parameters": [
           {
@@ -83890,6 +83950,7 @@
     },
     "/v1/stores/{store_id}/digital/licenses/{license_id}/reveal": {
       "post": {
+        "description": "Open a license's key and devices (audited). Requires the permission digital.licenses.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.licenses.reveal",
         "parameters": [
           {
@@ -84128,6 +84189,7 @@
     },
     "/v1/stores/{store_id}/digital/metrics": {
       "get": {
+        "description": "Totals of the store's digital goods. Requires the permission digital.products.read in the store scope.",
         "operationId": "digital.metrics.get",
         "parameters": [
           {
@@ -84328,6 +84390,7 @@
     },
     "/v1/stores/{store_id}/digital/products": {
       "get": {
+        "description": "List the store's digital products. Requires the permission digital.products.read in the store scope.",
         "operationId": "digital.products.list",
         "parameters": [
           {
@@ -84538,6 +84601,7 @@
         "x-dansp-scope": "store"
       },
       "post": {
+        "description": "Make a catalogue product a digital one. Requires the permission digital.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.products.create",
         "parameters": [
           {
@@ -84813,6 +84877,7 @@
     },
     "/v1/stores/{store_id}/digital/products/{digital_product_id}": {
       "get": {
+        "description": "A digital product with its builds. Requires the permission digital.products.read in the store scope.",
         "operationId": "digital.products.get",
         "parameters": [
           {
@@ -85020,6 +85085,7 @@
         "x-dansp-scope": "store"
       },
       "put": {
+        "description": "Change a digital product. Requires the permission digital.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.products.update",
         "parameters": [
           {
@@ -85304,6 +85370,7 @@
     },
     "/v1/stores/{store_id}/digital/products/{digital_product_id}/licenses/generate": {
       "post": {
+        "description": "Fill a product's key pool with generated keys. Requires the permission digital.licenses.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.licenses.generate",
         "parameters": [
           {
@@ -85588,6 +85655,7 @@
     },
     "/v1/stores/{store_id}/digital/products/{digital_product_id}/licenses/import": {
       "post": {
+        "description": "Import keys into a product's pool (CSV or one per line). Requires the permission digital.licenses.import in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.licenses.import",
         "parameters": [
           {
@@ -85872,6 +85940,7 @@
     },
     "/v1/stores/{store_id}/digital/products/{digital_product_id}/releases": {
       "post": {
+        "description": "Add a build: sign its upload, or point to an external file. Requires the permission digital.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.releases.create",
         "parameters": [
           {
@@ -86156,6 +86225,7 @@
     },
     "/v1/stores/{store_id}/digital/releases/{release_id}/complete": {
       "post": {
+        "description": "Confirm a build's bytes arrived and publish it. Requires the permission digital.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.releases.complete",
         "parameters": [
           {
@@ -86394,6 +86464,7 @@
     },
     "/v1/stores/{store_id}/digital/releases/{release_id}/withdraw": {
       "post": {
+        "description": "Stop offering a build. Requires the permission digital.products.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "digital.releases.withdraw",
         "parameters": [
           {
@@ -86632,6 +86703,7 @@
     },
     "/v1/stores/{store_id}/digital/settings": {
       "get": {
+        "description": "What the store has switched on for digital goods. Requires the permission digital.products.read in the store scope.",
         "operationId": "digital.settings.get",
         "parameters": [
           {
@@ -90305,6 +90377,7 @@
     },
     "/v1/stores/{store_id}/fiscal-documents/{document_id}": {
       "get": {
+        "description": "Get a fiscal document. Requires the permission tax.documents.read in the store scope.",
         "operationId": "tax.documents.get",
         "parameters": [
           {
@@ -92297,6 +92370,7 @@
     },
     "/v1/stores/{store_id}/fiscal/credentials/{provider}/token": {
       "post": {
+        "description": "Guardar o token BYOK da loja. Requires the permission tax.credentials.manage in the store scope. Requires an authentication in the last 5 minutes. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "tax.credentials.setToken",
         "parameters": [
           {
@@ -92581,6 +92655,7 @@
     },
     "/v1/stores/{store_id}/fiscal/credentials/{provider}/{kind}": {
       "delete": {
+        "description": "Apagar uma credencial fiscal da loja. Requires the permission tax.credentials.manage in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "tax.credentials.retire",
         "parameters": [
           {
@@ -93667,6 +93742,7 @@
     },
     "/v1/stores/{store_id}/fiscal/invoices/{document_id}": {
       "get": {
+        "description": "Ler uma nota da loja. Requires the permission tax.invoices.read in the store scope.",
         "operationId": "tax.invoices.get",
         "parameters": [
           {
@@ -99183,6 +99259,7 @@
     },
     "/v1/stores/{store_id}/metrics/breakdown": {
       "get": {
+        "description": "My store's traffic by one dimension. Requires the permission reporting.reports.read in the store scope.",
         "operationId": "reporting.storeMetrics.breakdown",
         "parameters": [
           {
@@ -99484,6 +99561,7 @@
     },
     "/v1/stores/{store_id}/metrics/events": {
       "get": {
+        "description": "My store's raw events. Requires the permission reporting.reports.read in the store scope.",
         "operationId": "reporting.storeMetrics.events",
         "parameters": [
           {
@@ -99838,6 +99916,7 @@
     },
     "/v1/stores/{store_id}/metrics/live": {
       "get": {
+        "description": "Who is in my store now. Requires the permission reporting.reports.read in the store scope.",
         "operationId": "reporting.storeMetrics.live",
         "parameters": [
           {
@@ -100324,6 +100403,7 @@
     },
     "/v1/stores/{store_id}/metrics/places": {
       "get": {
+        "description": "Where my store's visitors are. Requires the permission reporting.reports.read in the store scope.",
         "operationId": "reporting.storeMetrics.places",
         "parameters": [
           {
@@ -107406,6 +107486,7 @@
     },
     "/v1/stores/{store_id}/orders/{seller_order_id}/commission": {
       "get": {
+        "description": "Get the commission frozen on a seller order. Requires the permission commissions.calculations.read in the store scope.",
         "operationId": "commissions.calculations.get",
         "parameters": [
           {
@@ -114789,6 +114870,7 @@
     },
     "/v1/stores/{store_id}/reports/commissions": {
       "get": {
+        "description": "Daily commissions. Requires the permission reporting.reports.read in the store scope.",
         "operationId": "reporting.commissions.list",
         "parameters": [
           {
@@ -115796,6 +115878,7 @@
     },
     "/v1/stores/{store_id}/reports/shipments": {
       "get": {
+        "description": "Daily shipments. Requires the permission reporting.reports.read in the store scope.",
         "operationId": "reporting.shipments.list",
         "parameters": [
           {
@@ -116239,6 +116322,7 @@
     },
     "/v1/stores/{store_id}/returns": {
       "get": {
+        "description": "List return requests. Requires the permission returns.requests.read in the store scope.",
         "operationId": "returns.requests.list",
         "parameters": [
           {
@@ -116944,6 +117028,7 @@
     },
     "/v1/stores/{store_id}/returns/{request_id}": {
       "get": {
+        "description": "Get a return request with its history. Requires the permission returns.requests.read in the store scope.",
         "operationId": "returns.requests.get",
         "parameters": [
           {
@@ -117153,6 +117238,7 @@
     },
     "/v1/stores/{store_id}/returns/{request_id}/cancel": {
       "post": {
+        "description": "Cancel a return nobody decided. Requires the permission returns.requests.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "returns.requests.cancel",
         "parameters": [
           {
@@ -120234,6 +120320,7 @@
     },
     "/v1/stores/{store_id}/shipments/{shipment_id}": {
       "get": {
+        "description": "Get a shipment. Requires the permission shipping.shipments.read in the store scope.",
         "operationId": "shipping.shipments.get",
         "parameters": [
           {
@@ -121981,6 +122068,7 @@
     },
     "/v1/stores/{store_id}/shipping/pickup-points/{point_id}": {
       "delete": {
+        "description": "Remove a pickup point. Requires the permission shipping.quotes.write in the store scope. Send an Idempotency-Key header; a repeated key replays the first answer.",
         "operationId": "shipping.pickupPoints.delete",
         "parameters": [
           {
@@ -122210,6 +122298,7 @@
         "x-dansp-scope": "store"
       },
       "get": {
+        "description": "Read a pickup point. Requires the permission shipping.quotes.read in the store scope.",
         "operationId": "shipping.pickupPoints.get",
         "parameters": [
           {
@@ -122978,6 +123067,7 @@
     },
     "/v1/stores/{store_id}/shipping/quotes/{quote_id}": {
       "get": {
+        "description": "Get a shipping quote. Requires the permission shipping.quotes.read in the store scope.",
         "operationId": "shipping.quotes.get",
         "parameters": [
           {
@@ -123187,6 +123277,7 @@
     },
     "/v1/stores/{store_id}/subscription-plans": {
       "get": {
+        "description": "List the store's subscription plans. Requires the permission subscriptions.plans.read in the store scope.",
         "operationId": "subscriptions.plans.list",
         "parameters": [
           {
@@ -123684,6 +123775,7 @@
     },
     "/v1/stores/{store_id}/subscription-plans/{plan_id}": {
       "get": {
+        "description": "Read a subscription plan. Requires the permission subscriptions.plans.read in the store scope.",
         "operationId": "subscriptions.plans.get",
         "parameters": [
           {
@@ -124176,6 +124268,7 @@
     },
     "/v1/stores/{store_id}/subscription-settings": {
       "get": {
+        "description": "Whether the store can sell subscriptions. Requires the permission subscriptions.plans.read in the store scope.",
         "operationId": "subscriptions.settings.get",
         "parameters": [
           {
@@ -124376,6 +124469,7 @@
     },
     "/v1/stores/{store_id}/subscriptions": {
       "get": {
+        "description": "List the store's subscribers. Requires the permission subscriptions.subscriptions.read in the store scope.",
         "operationId": "subscriptions.subscriptions.list",
         "parameters": [
           {
@@ -124612,6 +124706,7 @@
     },
     "/v1/stores/{store_id}/subscriptions/{subscription_id}": {
       "get": {
+        "description": "Read a subscription with its cycles. Requires the permission subscriptions.subscriptions.read in the store scope.",
         "operationId": "subscriptions.subscriptions.get",
         "parameters": [
           {

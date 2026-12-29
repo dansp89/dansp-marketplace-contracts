@@ -9058,6 +9058,7 @@ paths:
       x-dansp-scope: platform
   /v1/cdls/{cdl_id}:
     get:
+      description: Get a CDL. Requires the permission cdl.cdls.read in the platform scope.
       operationId: cdl.cdls.get
       parameters:
         - in: path
@@ -9223,6 +9224,7 @@ paths:
       x-dansp-scope: platform
   /v1/cells:
     get:
+      description: List cells. Requires the permission controlplane.cells.read in the platform scope.
       operationId: controlplane.cells.list
       parameters:
         - explode: false
@@ -9695,6 +9697,7 @@ paths:
       x-dansp-scope: platform
   /v1/cells/{cell_id}:
     get:
+      description: Get cell. Requires the permission controlplane.cells.read in the platform scope.
       operationId: controlplane.cells.get
       parameters:
         - in: path
@@ -15681,6 +15684,7 @@ paths:
       x-dansp-replica-allowed: false
   /v1/customers/me:
     get:
+      description: Read my buyer account. Requires the permission identity.profile.read in the platform scope.
       operationId: identity.customers.me
       responses:
         "200":
@@ -15938,6 +15942,7 @@ paths:
       x-dansp-scope: platform
       x-dansp-self: true
     patch:
+      description: Change my name, phone or CPF/CNPJ. Requires the permission identity.profile.write in the platform scope.
       operationId: identity.customers.update
       requestBody:
         content:
@@ -16253,6 +16258,7 @@ paths:
       x-dansp-self: true
   /v1/customers/me/addresses:
     get:
+      description: List my addresses. Requires the permission identity.profile.read in the platform scope.
       operationId: identity.customerAddresses.list
       responses:
         "200":
@@ -16826,6 +16832,7 @@ paths:
       x-dansp-self: true
   /v1/customers/me/addresses/{address_id}:
     delete:
+      description: Remove an address. Requires the permission identity.profile.write in the platform scope.
       operationId: identity.customerAddresses.delete
       parameters:
         - in: path
@@ -17086,6 +17093,7 @@ paths:
       x-dansp-scope: platform
       x-dansp-self: true
     put:
+      description: Replace an address. Requires the permission identity.profile.write in the platform scope.
       operationId: identity.customerAddresses.update
       parameters:
         - in: path
@@ -18661,6 +18669,7 @@ paths:
       x-dansp-scope: platform
   /v1/extensions/{extension_id}:
     get:
+      description: Get a registration. Requires the permission extensions.extensions.read in the platform scope.
       operationId: extensions.extensions.get
       parameters:
         - in: path
@@ -20204,6 +20213,7 @@ paths:
       x-dansp-self: true
   /v1/me/avatar:
     get:
+      description: My photo. Requires the permission identity.profile.read in the platform scope.
       operationId: identity.me.avatar
       responses:
         "200":
@@ -24311,6 +24321,7 @@ paths:
       x-dansp-scope: platform
       x-dansp-self: true
     get:
+      description: My second factor. Requires the permission identity.profile.read in the platform scope.
       operationId: identity.me.mfa
       responses:
         "200":
@@ -24897,6 +24908,7 @@ paths:
       x-dansp-self: true
   /v1/me/mfa/enroll:
     post:
+      description: Start setting up an authenticator app. Requires the permission identity.profile.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: identity.me.mfaEnroll
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -25799,6 +25811,7 @@ paths:
       x-dansp-self: true
   /v1/me/push-devices:
     get:
+      description: List my phones registered for pushes. Requires the permission notifications.devices.read in the platform scope.
       operationId: notifications.pushDevices.list
       responses:
         "200":
@@ -26625,6 +26638,7 @@ paths:
       x-dansp-self: true
   /v1/me/sessions/{session_id}:
     delete:
+      description: End one of my sessions. Requires the permission identity.profile.write in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: identity.me.endSession
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -28782,6 +28796,7 @@ paths:
       x-dansp-scope: platform
   /v1/organizations/{organization_id}:
     get:
+      description: Get organization. Requires the permission organizations.organizations.read in the organization scope.
       operationId: organizations.organizations.get
       parameters:
         - in: path
@@ -29155,6 +29170,7 @@ paths:
       x-dansp-scope: organization
   /v1/organizations/{organization_id}/accounts:
     get:
+      description: List accounts. Requires the permission organizations.accounts.read in the organization scope.
       operationId: organizations.accounts.list
       parameters:
         - in: path
@@ -29299,6 +29315,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: organization
     post:
+      description: Create account. Requires the permission organizations.accounts.create in the organization scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: organizations.accounts.create
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -31862,6 +31879,7 @@ paths:
       x-dansp-scope: organization
   /v1/organizations/{organization_id}/memberships:
     get:
+      description: List organization memberships. Requires the permission identity.memberships.read in the organization scope.
       operationId: identity.organizationMemberships.list
       parameters:
         - in: path
@@ -32472,6 +32490,7 @@ paths:
       x-dansp-scope: organization
   /v1/organizations/{organization_id}/memberships/{membership_id}:
     delete:
+      description: Revoke organization membership. Requires the permission identity.memberships.write in the organization scope. Requires an authentication in the last 15 minutes.
       operationId: identity.organizationMemberships.delete
       parameters:
         - in: path
@@ -35725,6 +35744,7 @@ paths:
       x-dansp-scope: organization
   /v1/organizations/{organization_id}/stores:
     get:
+      description: List stores. Requires the permission stores.stores.list in the organization scope.
       operationId: stores.stores.list
       parameters:
         - in: path
@@ -41212,6 +41232,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/customers/{subject}/block:
     delete:
+      description: Lift a buyer's block. Requires the permission identity.customers.suspend in the platform scope. Requires an authentication in the last 15 minutes. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: identity.platformCustomers.unblock
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -43360,6 +43381,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/customers/{subject}/sessions:
     get:
+      description: List a buyer's sessions. Requires the permission identity.customers.read in the platform scope.
       operationId: identity.platformCustomers.sessions
       parameters:
         - in: path
@@ -43626,6 +43648,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/customers/{subject}/sessions/{session_id}:
     delete:
+      description: End a buyer's session. Requires the permission identity.customers.sessions_revoke in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: identity.platformCustomers.endSession
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -46011,6 +46034,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/mfa-requirements:
     get:
+      description: Who must use a second factor. Requires the permission identity.memberships.read in the platform scope.
       operationId: identity.mfaRequirements.list
       responses:
         "200":
@@ -48020,6 +48044,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/policies/{policy_key}:
     delete:
+      description: Return a setting to the module default. Requires the permission controlplane.policies.manage in the platform scope. Requires an authentication in the last 15 minutes. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: controlplane.platformPolicies.clear
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -48251,6 +48276,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     get:
+      description: Get one platform-wide setting. Requires the permission controlplane.policies.read in the platform scope.
       operationId: controlplane.platformPolicies.get
       parameters:
         - in: path
@@ -49882,6 +49908,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/signup-settings:
     get:
+      description: The signup rules. Requires the permission identity.memberships.read in the platform scope.
       operationId: identity.signupSettings.get
       responses:
         "200":
@@ -50719,6 +50746,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/store-applications:
     get:
+      description: List store applications. Requires the permission stores.applications.list in the platform scope.
       operationId: stores.storeApplications.list
       parameters:
         - explode: false
@@ -50947,6 +50975,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/store-applications/{store_id}:
     get:
+      description: Get store application. Requires the permission stores.applications.read in the platform scope.
       operationId: stores.storeApplications.get
       parameters:
         - in: path
@@ -51949,6 +51978,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/store-verifications:
     get:
+      description: List requests for the verified seal. Requires the permission stores.verifications.review in the platform scope.
       operationId: stores.storeVerifications.list
       parameters:
         - explode: false
@@ -52163,6 +52193,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/store-verifications/{store_id}:
     get:
+      description: Get a store's verified seal. Requires the permission stores.verifications.review in the platform scope.
       operationId: stores.storeVerifications.get
       parameters:
         - in: path
@@ -53503,6 +53534,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/stores-summary:
     get:
+      description: Count the stores of the platform. Requires the permission stores.stores.list in the platform scope.
       operationId: stores.summary.get
       responses:
         "200":
@@ -53688,6 +53720,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/stores/{store_id}/warnings:
     get:
+      description: List a store's warnings. Requires the permission stores.warnings.write in the platform scope.
       operationId: stores.storeWarnings.list
       parameters:
         - in: path
@@ -55642,6 +55675,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/users/{subject}/block:
     delete:
+      description: Lift a block. Requires the permission identity.users.suspend in the platform scope. Requires an authentication in the last 15 minutes. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: identity.platformUsers.unblock
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -56546,6 +56580,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
     get:
+      description: Someone's second factor. Requires the permission identity.memberships.read in the platform scope.
       operationId: identity.platformUsers.mfa
       parameters:
         - in: path
@@ -58372,6 +58407,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/users/{subject}/sessions:
     get:
+      description: List someone's sessions. Requires the permission identity.memberships.read in the platform scope.
       operationId: identity.platformUsers.sessions
       parameters:
         - in: path
@@ -58636,6 +58672,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/users/{subject}/sessions/{session_id}:
     delete:
+      description: End someone's session. Requires the permission identity.sessions.revoke in the platform scope. Send an Idempotency-Key header; a repeated key replays the first answer.
       operationId: identity.platformUsers.endSession
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -59331,6 +59368,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/whatsapp-conversations:
     get:
+      description: List the WhatsApp conversations, newest first. Requires the permission notifications.templates.read in the platform scope.
       operationId: notifications.platformWhatsappConversations.list
       parameters:
         - explode: false
@@ -59506,6 +59544,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/whatsapp-conversations/{conversation_id}/messages:
     get:
+      description: List every message of a WhatsApp conversation. Requires the permission notifications.templates.read in the platform scope.
       operationId: notifications.platformWhatsappMessages.list
       parameters:
         - in: path
@@ -59679,6 +59718,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/whatsapp-lines:
     get:
+      description: List the WhatsApp lines that sell in conversations. Requires the permission notifications.templates.read in the platform scope.
       operationId: notifications.platformWhatsappLines.list
       responses:
         "200":
@@ -60080,6 +60120,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/whatsapp-lines/{line_id}:
     delete:
+      description: Remove a WhatsApp line with its conversations. Requires the permission notifications.templates.write in the platform scope.
       operationId: notifications.platformWhatsappLines.delete
       parameters:
         - in: path
@@ -60249,6 +60290,7 @@ paths:
       x-dansp-scope: platform
   /v1/platform/whatsapp-settings:
     get:
+      description: The platform's WhatsApp for codes. Requires the permission identity.credentials.read in the platform scope.
       operationId: identity.whatsappSettings.get
       responses:
         "200":
@@ -65378,6 +65420,7 @@ paths:
       x-dansp-replica-max-lag-ms: 5000
   /v1/stores:
     get:
+      description: List the stores of the platform. Requires the permission stores.stores.list in the platform scope.
       operationId: stores.platform.list
       parameters:
         - explode: false
@@ -65621,6 +65664,7 @@ paths:
       x-dansp-scope: platform
   /v1/stores/{store_id}:
     get:
+      description: Get store. Requires the permission stores.stores.read in the store scope.
       operationId: stores.stores.get
       parameters:
         - in: path
@@ -69717,6 +69761,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/contact-messages:
     get:
+      description: List the messages visitors wrote to the store. Requires the permission stores.messages.read in the store scope.
       operationId: stores.contactMessages.list
       parameters:
         - in: path
@@ -77801,6 +77846,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/memberships:
     get:
+      description: List store memberships. Requires the permission identity.memberships.read in the store scope.
       operationId: identity.storeMemberships.list
       parameters:
         - in: path
@@ -78446,6 +78492,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/memberships/{membership_id}:
     delete:
+      description: Revoke store membership. Requires the permission identity.memberships.write in the store scope. Requires an authentication in the last 15 minutes.
       operationId: identity.storeMemberships.delete
       parameters:
         - in: path
@@ -81479,6 +81526,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/notification-templates:
     get:
+      description: List template versions. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.templates.list
       parameters:
         - in: path
@@ -81948,6 +81996,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/notification-templates/{template_id}:
     get:
+      description: Get a template version. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.templates.get
       parameters:
         - in: path
@@ -82147,6 +82196,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/notifications:
     get:
+      description: List deliveries. Requires the permission notifications.deliveries.read in the store scope.
       operationId: notifications.deliveries.list
       parameters:
         - in: path
@@ -82616,6 +82666,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/notifications/{delivery_id}:
     get:
+      description: Get a delivery with its attempts. Requires the permission notifications.deliveries.read in the store scope.
       operationId: notifications.deliveries.get
       parameters:
         - in: path
@@ -83057,6 +83108,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/pickup-address:
     get:
+      description: Read where couriers collect the store's orders. Requires the permission stores.stores.read in the store scope.
       operationId: stores.pickupAddress.get
       parameters:
         - in: path
@@ -83550,6 +83602,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/placement:
     get:
+      description: Get store placement. Requires the permission controlplane.placements.read in the store scope.
       operationId: controlplane.placements.get
       parameters:
         - in: path
@@ -84536,6 +84589,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     get:
+      description: Get one effective setting. Requires the permission controlplane.policies.read in the store scope.
       operationId: controlplane.policies.get
       parameters:
         - in: path
@@ -90539,6 +90593,7 @@ paths:
       x-dansp-replica-allowed: false
       x-dansp-scope: store
     get:
+      description: Get a subscription. Requires the permission webhooks.subscriptions.read in the store scope.
       operationId: webhooks.subscriptions.get
       parameters:
         - in: path
@@ -90729,6 +90784,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/whatsapp-conversations:
     get:
+      description: List the WhatsApp conversations, newest first. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.whatsappConversations.list
       parameters:
         - in: path
@@ -90930,6 +90986,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/whatsapp-conversations/{conversation_id}/messages:
     get:
+      description: List every message of a WhatsApp conversation. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.whatsappMessages.list
       parameters:
         - in: path
@@ -91129,6 +91186,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/whatsapp-lines:
     get:
+      description: List the WhatsApp lines that sell in conversations. Requires the permission notifications.templates.read in the store scope.
       operationId: notifications.whatsappLines.list
       parameters:
         - in: path
@@ -91584,6 +91642,7 @@ paths:
       x-dansp-scope: store
   /v1/stores/{store_id}/whatsapp-lines/{line_id}:
     delete:
+      description: Remove a WhatsApp line with its conversations. Requires the permission notifications.templates.write in the store scope.
       operationId: notifications.whatsappLines.delete
       parameters:
         - in: path
