@@ -9647,6 +9647,10 @@ components:
           type: boolean
         manager:
           type: boolean
+        max_range_months:
+          description: Longest range, in months, the view accepts (policy partners.max_range_months).
+          format: int64
+          type: integer
         months:
           items:
             $ref: "#/components/schemas/PartnerMonth"
@@ -9731,6 +9735,7 @@ components:
         - distribution
         - updates
         - projection_months
+        - max_range_months
         - has_risk
         - has_ratings
         - orders
