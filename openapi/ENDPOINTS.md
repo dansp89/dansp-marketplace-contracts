@@ -702,7 +702,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (483 operações)
+## transaction-api (485 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -948,6 +948,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/storefronts/{store_id}/checkouts/{checkout_id}` | `storefront.checkouts.get` | Read a checkout | sim |  |  |  |  |
 | GET | `/v1/storefronts/{store_id}/digital-products` | `storefront.digital.list` | Which of these products are digital, with their builds | sim |  |  |  |  |
 | GET | `/v1/storefronts/{store_id}/dispute-rules` | `storefront.disputeRules.get` | Dispute rules of a shop | sim |  |  |  |  |
+| POST | `/v1/storefronts/{store_id}/payments/card-tokens` | `payments.cards.use` | Tokenize my card at the store's provider |  | `carts.mine.use` | store |  |  |
 | GET | `/v1/storefronts/{store_id}/products/{product_id}/subscription-plans` | `storefront.subscriptionPlans.list` | Subscription plans of a product | sim |  |  |  |  |
 | GET | `/v1/storefronts/{store_id}/same-day` | `storefront.sameDay.get` | Whether the shop's products arrive today | sim |  |  |  |  |
 | POST | `/v1/storefronts/{store_id}/shipping-quotes` | `storefront.shippingQuotes.create` | Quote shipping for a cart | sim |  |  |  |  |
@@ -1128,6 +1129,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/stores/{store_id}/payment-providers/{provider}/credential/test` | `payments.storeCredentials.test` | Test the store credential |  | `payments.credentials.manage` | store | sim |  |
 | POST | `/v1/stores/{store_id}/payment-providers/{provider}/credential/test-draft` | `payments.storeCredentials.testDraft` | Test a store credential before saving it |  | `payments.credentials.manage` | store | sim |  |
 | GET | `/v1/stores/{store_id}/payments` | `payments.payments.list` | List the store's payments |  | `payments.payments.read` | store |  | sim |
+| POST | `/v1/stores/{store_id}/payments/card-tokens` | `payments.cards.create` | Tokenize a card at the store's provider |  | `checkout.checkouts.create` | store |  |  |
 | GET | `/v1/stores/{store_id}/payments/installments` | `payments.installments.quote` | Quote installments |  | `payments.payments.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/payments/on-delivery` | `payments.onDelivery.rules` | Payment on delivery rules |  | `payments.payments.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/payments/{payment_id}` | `payments.payments.get` | Get payment |  | `payments.payments.read` | store |  |  |

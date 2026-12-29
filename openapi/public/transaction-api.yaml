@@ -650,6 +650,67 @@ components:
       required:
         - amount
       type: object
+    CardTokenInputBody:
+      additionalProperties: false
+      properties:
+        address_number:
+          type: string
+        buyer_reference:
+          description: "The buyer the card belongs to: the cart's buyer_reference. Ignored for a signed-in customer, who is the buyer."
+          type: string
+        cvv:
+          description: Security code. Sent to the provider only.
+          type: string
+        email:
+          type: string
+        expiry_month:
+          description: MM.
+          type: string
+        expiry_year:
+          description: YYYY or YY.
+          type: string
+        holder_name:
+          description: Name printed on the card.
+          type: string
+        number:
+          description: Card number. Sent to the provider only; never stored, logged nor returned.
+          type: string
+        payer_document:
+          description: CPF or CNPJ of the holder, when not yet kept for the buyer.
+          type: string
+        phone:
+          type: string
+        postal_code:
+          type: string
+      required:
+        - buyer_reference
+        - holder_name
+        - number
+        - expiry_month
+        - expiry_year
+        - cvv
+      type: object
+    CardTokenResult:
+      additionalProperties: false
+      properties:
+        brand:
+          type: string
+        card_token:
+          type: string
+        last4:
+          type: string
+        payment_method_token:
+          description: Pass as the checkout's payment_method_token (one installment; change the count in gateway:card:<n>:<token>).
+          type: string
+        provider:
+          type: string
+      required:
+        - payment_method_token
+        - card_token
+        - brand
+        - last4
+        - provider
+      type: object
     CfopRuleListBody:
       additionalProperties: false
       properties:
@@ -8915,6 +8976,10 @@ components:
           type: string
         delivery:
           $ref: "#/components/schemas/RecipientDelivery"
+        payer_document:
+          description: "CPF or CNPJ of who pays, with or without mask. Asked once: kept sealed and reused; never returned."
+          maxLength: 20
+          type: string
         payment_method_token:
           maxLength: 200
           minLength: 1
@@ -17089,18 +17154,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payments.not_sandbox
+                code: payments.https_required
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.dansp.com.br/problems/payments.not_sandbox
+                type: https://docs.dansp.com.br/problems/payments.https_required
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -17146,6 +17212,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -17168,6 +17235,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "413":
@@ -17224,6 +17292,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -18472,6 +18545,294 @@ paths:
       x-dansp-performance-class: public-read
       x-dansp-replica-allowed: true
       x-dansp-replica-max-lag-ms: 5000
+  /v1/storefronts/{store_id}/payments/card-tokens:
+    post:
+      description: "Sends the card to the store's payment provider and answers its token, brand and last four digits. The card is only in transit: never stored, logged, audited nor returned; what is kept is the sealed token bound to the credential and environment that issued it, and a token is refused (409 payments.card_token_environment) by any other. Only over HTTPS (403 payments.https_required); rate limited per address and, when the shield asks for it, needs the proof-of-work header like the other forms. Refusals name the field, never its value: 422 payments.card_number_invalid, card_expiry_invalid, card_cvv_invalid, card_holder_invalid, payer_document_required. The buyer is the signed-in customer of the token."
+      operationId: payments.cards.use
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardTokenInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardTokenResult"
+          description: Created
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.malformed
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.malformed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `payments.https_required`
+            - `payments.not_sandbox`
+            - `payments.own_credentials_not_granted`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: payments.credential_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/payments.credential_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `payments.credential_not_found`
+            - `payments.payment_not_found`
+            - `payments.webhook_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: payments.anticipation_disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/payments.anticipation_disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `payments.anticipation_disabled`
+            - `payments.anticipation_needs_documents`
+            - `payments.anticipation_needs_own_credential`
+            - `payments.anticipation_not_possible`
+            - `payments.anticipation_unavailable`
+            - `payments.boleto_installments_disabled`
+            - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
+            - `payments.credential_sealing_unavailable`
+            - `payments.idempotency_key_reused`
+            - `payments.manual_amount_mismatch`
+            - `payments.manual_deadline_passed`
+            - `payments.manual_method_not_accepted`
+            - `payments.manual_needs_deadline`
+            - `payments.no_credential`
+            - `payments.not_authorized`
+            - `payments.not_manual_pending`
+            - `payments.not_on_delivery_pending`
+            - `payments.not_voidable`
+            - `payments.on_delivery_amount_above_limit`
+            - `payments.on_delivery_fulfilment`
+            - `payments.on_delivery_needs_buyer`
+            - `payments.on_delivery_off`
+            - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
+            - `payments.provider_unavailable`
+            - `payments.provider_undefined`
+            - `payments.refund_exceeds_captured`
+            - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
+            - `payments.unresolved`
+            - `request.conflict`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.dansp.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: payments.boleto_installments_invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/payments.boleto_installments_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
+            - `payments.credential_bad_format`
+            - `payments.installment_amount_invalid`
+            - `payments.invalid_credential`
+            - `payments.invalid_filter`
+            - `payments.invalid_payment`
+            - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
+            - `payments.sandbox_action`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Tokenize my card at the store's provider
+      tags:
+        - payments
+      x-dansp-actor-types:
+        - customer
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 12
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: carts.mine.use
+      x-dansp-replica-allowed: false
+      x-dansp-scope: store
   /v1/storefronts/{store_id}/products/{product_id}/subscription-plans:
     get:
       description: The enabled plans a buyer may subscribe to on the product page, paid by Pix Automático. Empty while the store has subscriptions or Pix Automático off.
@@ -19147,6 +19508,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -19192,6 +19554,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -19214,6 +19577,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -19253,6 +19617,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -20301,7 +20670,7 @@ paths:
         - extension
       x-dansp-cache-policy: none
       x-dansp-latency-budget-p99-ms: 500
-      x-dansp-max-database-queries: 14
+      x-dansp-max-database-queries: 96
       x-dansp-no-remote-control: true
       x-dansp-performance-class: checkout
       x-dansp-permission: checkout.checkouts.create
@@ -42402,6 +42771,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -42447,6 +42817,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -42469,6 +42840,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -42508,6 +42880,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -47536,6 +47913,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -47581,6 +47959,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -47603,6 +47982,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -47642,6 +48022,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -50543,6 +50928,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -50588,6 +50974,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -50610,6 +50997,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -50649,6 +51037,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -50786,6 +51179,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -50831,6 +51225,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -50853,6 +51248,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -50892,6 +51288,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -51049,6 +51450,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -51094,6 +51496,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -51116,6 +51519,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -51156,6 +51560,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -51314,6 +51723,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -51359,6 +51769,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -51381,6 +51792,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -51455,6 +51867,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -51614,6 +52031,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -51659,6 +52077,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -51681,6 +52100,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -51755,6 +52175,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -51905,6 +52330,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -51950,6 +52376,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -51972,6 +52399,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "413":
@@ -52045,6 +52473,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -52207,6 +52640,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -52252,6 +52686,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -52274,6 +52709,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -52314,6 +52750,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -52473,6 +52914,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -52518,6 +52960,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -52540,6 +52983,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -52614,6 +53058,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -52778,6 +53227,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -52823,6 +53273,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -52845,6 +53296,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -52884,6 +53336,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -52944,6 +53401,297 @@ paths:
       x-dansp-max-database-queries: 3
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: payments.payments.read
+      x-dansp-replica-allowed: false
+      x-dansp-scope: store
+  /v1/stores/{store_id}/payments/card-tokens:
+    post:
+      description: "Sends the card to the store's payment provider and answers its token, brand and last four digits. The card is only in transit: never stored, logged, audited nor returned; what is kept is the sealed token bound to the credential and environment that issued it, and a token is refused (409 payments.card_token_environment) by any other. Only over HTTPS (403 payments.https_required); rate limited per address and, when the shield asks for it, needs the proof-of-work header like the other forms. Refusals name the field, never its value: 422 payments.card_number_invalid, card_expiry_invalid, card_cvv_invalid, card_holder_invalid, payer_document_required. The buyer is buyer_reference (the cart's)."
+      operationId: payments.cards.create
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardTokenInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardTokenResult"
+          description: Created
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.malformed
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.malformed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `payments.https_required`
+            - `payments.not_sandbox`
+            - `payments.own_credentials_not_granted`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: payments.credential_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/payments.credential_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `payments.credential_not_found`
+            - `payments.payment_not_found`
+            - `payments.webhook_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: payments.anticipation_disabled
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/payments.anticipation_disabled
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `payments.anticipation_disabled`
+            - `payments.anticipation_needs_documents`
+            - `payments.anticipation_needs_own_credential`
+            - `payments.anticipation_not_possible`
+            - `payments.anticipation_unavailable`
+            - `payments.boleto_installments_disabled`
+            - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
+            - `payments.credential_sealing_unavailable`
+            - `payments.idempotency_key_reused`
+            - `payments.manual_amount_mismatch`
+            - `payments.manual_deadline_passed`
+            - `payments.manual_method_not_accepted`
+            - `payments.manual_needs_deadline`
+            - `payments.no_credential`
+            - `payments.not_authorized`
+            - `payments.not_manual_pending`
+            - `payments.not_on_delivery_pending`
+            - `payments.not_voidable`
+            - `payments.on_delivery_amount_above_limit`
+            - `payments.on_delivery_fulfilment`
+            - `payments.on_delivery_needs_buyer`
+            - `payments.on_delivery_off`
+            - `payments.on_delivery_open_limit`
+            - `payments.payers_unavailable`
+            - `payments.provider_unavailable`
+            - `payments.provider_undefined`
+            - `payments.refund_exceeds_captured`
+            - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
+            - `payments.unresolved`
+            - `request.conflict`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.dansp.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: payments.boleto_installments_invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/payments.boleto_installments_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
+            - `payments.credential_bad_format`
+            - `payments.installment_amount_invalid`
+            - `payments.invalid_credential`
+            - `payments.invalid_filter`
+            - `payments.invalid_payment`
+            - `payments.invalid_webhook`
+            - `payments.payer_document_invalid`
+            - `payments.payer_document_required`
+            - `payments.sandbox_action`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Tokenize a card at the store's provider
+      tags:
+        - payments
+      x-dansp-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 12
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: checkout.checkouts.create
       x-dansp-replica-allowed: false
       x-dansp-scope: store
   /v1/stores/{store_id}/payments/installments:
@@ -53013,6 +53761,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -53058,6 +53807,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -53080,6 +53830,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -53119,6 +53870,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -53238,6 +53994,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -53283,6 +54040,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -53305,6 +54063,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -53344,6 +54103,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -53469,6 +54233,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -53514,6 +54279,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -53536,6 +54302,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -53575,6 +54342,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -53726,6 +54498,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -53771,6 +54544,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -53793,6 +54567,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -53833,6 +54608,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -53986,6 +54766,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -54031,6 +54812,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -54053,6 +54835,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -54093,6 +54876,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -54252,6 +55040,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -54297,6 +55086,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -54319,6 +55109,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -54393,6 +55184,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -54552,6 +55348,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -54597,6 +55394,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -54619,6 +55417,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -54693,6 +55492,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -54852,6 +55656,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -54897,6 +55702,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -54919,6 +55725,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -54993,6 +55800,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -55152,6 +55964,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -55197,6 +56010,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -55219,6 +56033,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -55293,6 +56108,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -55446,6 +56266,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -55491,6 +56312,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -55513,6 +56335,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -55553,6 +56376,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
@@ -55706,6 +56534,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.https_required`
             - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
@@ -55751,6 +56580,7 @@ paths:
             - `payments.anticipation_unavailable`
             - `payments.boleto_installments_disabled`
             - `payments.capture_exceeds_authorized`
+            - `payments.card_token_environment`
             - `payments.credential_sealing_unavailable`
             - `payments.idempotency_key_reused`
             - `payments.manual_amount_mismatch`
@@ -55773,6 +56603,7 @@ paths:
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
             - `payments.sandbox_unsupported`
+            - `payments.tokenization_unavailable`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -55813,6 +56644,11 @@ paths:
 
             Códigos possíveis (`code`):
             - `payments.boleto_installments_invalid`
+            - `payments.buyer_required`
+            - `payments.card_cvv_invalid`
+            - `payments.card_expiry_invalid`
+            - `payments.card_holder_invalid`
+            - `payments.card_number_invalid`
             - `payments.credential_bad_format`
             - `payments.installment_amount_invalid`
             - `payments.invalid_credential`
