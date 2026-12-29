@@ -5778,6 +5778,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
       required:
         - items
       type: object
@@ -6773,6 +6776,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
       required:
         - items
       type: object
@@ -8504,6 +8510,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
       required:
         - items
       type: object
@@ -21545,6 +21554,25 @@ paths:
     get:
       description: The platform's own programmes, newest first.
       operationId: affiliates.platformProgrammes.list
+      parameters:
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
+            type: string
       responses:
         "200":
           content:
@@ -42306,6 +42334,24 @@ paths:
           schema:
             format: uuid
             type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
+            type: string
       responses:
         "200":
           content:
@@ -43333,6 +43379,24 @@ paths:
           required: true
           schema:
             format: uuid
+            type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
             type: string
       responses:
         "200":
@@ -83597,6 +83661,24 @@ paths:
           required: true
           schema:
             format: uuid
+            type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
             type: string
       responses:
         "200":

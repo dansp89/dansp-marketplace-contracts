@@ -532,6 +532,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
       required:
         - items
       type: object
@@ -1455,6 +1458,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
         own_credentials_allowed:
           description: Whether the platform lets this store pay through a credential of its own. Off, setting one is refused with payments.own_credentials_not_granted.
           type: boolean
@@ -3466,6 +3472,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
       required:
         - items
       type: object
@@ -6123,6 +6132,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
       required:
         - items
       type: object
@@ -6929,6 +6941,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
       required:
         - enabled
         - items
@@ -9375,6 +9390,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when limit was sent and more items follow.
+          type: string
       required:
         - items
       type: object
@@ -23571,6 +23589,24 @@ paths:
           schema:
             format: uuid
             type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
+            type: string
       responses:
         "200":
           content:
@@ -35780,6 +35816,24 @@ paths:
           schema:
             format: uuid
             type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
+            type: string
       responses:
         "200":
           content:
@@ -35993,6 +36047,24 @@ paths:
           required: true
           schema:
             format: uuid
+            type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
             type: string
       responses:
         "200":
@@ -39384,6 +39456,24 @@ paths:
           required: true
           schema:
             format: uuid
+            type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
             type: string
       responses:
         "200":
@@ -49193,6 +49283,24 @@ paths:
           schema:
             format: uuid
             type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
+            type: string
       responses:
         "200":
           content:
@@ -57628,6 +57736,43 @@ paths:
             maximum: 200
             minimum: 1
             type: integer
+        - description: Only settlements in this state.
+          explode: false
+          in: query
+          name: status
+          schema:
+            description: Only settlements in this state.
+            enum:
+              - ""
+              - scheduled
+              - paid
+              - failed
+              - reversed
+            type: string
+        - description: Only settlements of this payment provider.
+          explode: false
+          in: query
+          name: provider
+          schema:
+            description: Only settlements of this payment provider.
+            maxLength: 64
+            type: string
+        - description: Settled at or after, inclusive.
+          explode: false
+          in: query
+          name: from
+          schema:
+            description: Settled at or after, inclusive.
+            format: date-time
+            type: string
+        - description: Settled before, exclusive.
+          explode: false
+          in: query
+          name: to
+          schema:
+            description: Settled before, exclusive.
+            format: date-time
+            type: string
       responses:
         "200":
           content:
@@ -60209,6 +60354,24 @@ paths:
           required: true
           schema:
             format: uuid
+            type: string
+        - description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: "Page size, up to 200. Omitted with cursor also omitted: the whole list."
+            format: int64
+            maximum: 200
+            minimum: 0
+            type: integer
+        - description: next_cursor of the previous page.
+          explode: false
+          in: query
+          name: cursor
+          schema:
+            description: next_cursor of the previous page.
+            maxLength: 512
             type: string
       responses:
         "200":

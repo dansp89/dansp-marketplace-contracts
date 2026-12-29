@@ -4933,6 +4933,10 @@
               "array",
               "null"
             ]
+          },
+          "next_cursor": {
+            "description": "Present when limit was sent and more items follow.",
+            "type": "string"
           }
         },
         "required": [
@@ -7339,6 +7343,10 @@
               "array",
               "null"
             ]
+          },
+          "next_cursor": {
+            "description": "Present when limit was sent and more items follow.",
+            "type": "string"
           }
         },
         "required": [
@@ -7543,6 +7551,10 @@
               "array",
               "null"
             ]
+          },
+          "next_cursor": {
+            "description": "Present when limit was sent and more items follow.",
+            "type": "string"
           }
         },
         "required": [
@@ -8912,6 +8924,10 @@
               "array",
               "null"
             ]
+          },
+          "next_cursor": {
+            "description": "Present when limit was sent and more items follow.",
+            "type": "string"
           }
         },
         "required": [
@@ -9290,6 +9306,10 @@
               "array",
               "null"
             ]
+          },
+          "next_cursor": {
+            "description": "Present when limit was sent and more items follow.",
+            "type": "string"
           }
         },
         "required": [
@@ -25934,6 +25954,32 @@
       "get": {
         "description": "Lists the modules a store can install. Core modules are always enabled and not listed.",
         "operationId": "controlplane.modules.list",
+        "parameters": [
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -32810,6 +32856,30 @@
             "required": true,
             "schema": {
               "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
               "type": "string"
             }
           }
@@ -44324,6 +44394,32 @@
       "get": {
         "description": "The posts somebody who operates the platform may hold, with what each one grants. They are derived from the permission catalogue rather than stored, so a module registering new operations is covered without any list being edited.",
         "operationId": "identity.platformRoles.list",
+        "parameters": [
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -47469,6 +47565,30 @@
             "required": true,
             "schema": {
               "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
               "type": "string"
             }
           }
@@ -53567,6 +53687,30 @@
             "schema": {
               "maxLength": 200,
               "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
               "type": "string"
             }
           }
@@ -69414,6 +69558,30 @@
               "format": "uuid",
               "type": "string"
             }
+          },
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -69622,6 +69790,30 @@
             "required": true,
             "schema": {
               "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
               "type": "string"
             }
           }
@@ -76443,6 +76635,30 @@
               "format": "uuid",
               "type": "string"
             }
+          },
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -79425,6 +79641,30 @@
             "required": true,
             "schema": {
               "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, up to 200. Omitted with cursor also omitted: the whole list.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "maxLength": 512,
               "type": "string"
             }
           }
