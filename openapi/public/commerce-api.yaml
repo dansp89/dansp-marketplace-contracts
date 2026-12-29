@@ -8369,6 +8369,23 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: listings.store_required
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.dansp.com.br/problems/listings.store_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `listings.store_required`
         "404":
           content:
             application/problem+json:
@@ -8387,6 +8404,7 @@ paths:
             Códigos possíveis (`code`):
             - `listings.candidate_not_found`
             - `listings.master_product_not_found`
+            - `listings.not_listed`
             - `listings.offer_not_found`
             - `request.not_found`
         "409":
@@ -8514,6 +8532,23 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: listings.store_required
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.dansp.com.br/problems/listings.store_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `listings.store_required`
         "404":
           content:
             application/problem+json:
@@ -8532,6 +8567,7 @@ paths:
             Códigos possíveis (`code`):
             - `listings.candidate_not_found`
             - `listings.master_product_not_found`
+            - `listings.not_listed`
             - `listings.offer_not_found`
             - `request.not_found`
         "409":
@@ -8750,6 +8786,23 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: listings.store_required
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.dansp.com.br/problems/listings.store_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `listings.store_required`
         "404":
           content:
             application/problem+json:
@@ -8768,6 +8821,7 @@ paths:
             Códigos possíveis (`code`):
             - `listings.candidate_not_found`
             - `listings.master_product_not_found`
+            - `listings.not_listed`
             - `listings.offer_not_found`
             - `request.not_found`
         "409":
@@ -9027,6 +9081,23 @@ paths:
 
             Códigos possíveis (`code`):
             - `request.malformed`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: listings.store_required
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.dansp.com.br/problems/listings.store_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `listings.store_required`
         "404":
           content:
             application/problem+json:
@@ -9045,6 +9116,7 @@ paths:
             Códigos possíveis (`code`):
             - `listings.candidate_not_found`
             - `listings.master_product_not_found`
+            - `listings.not_listed`
             - `listings.offer_not_found`
             - `request.not_found`
         "409":
@@ -9418,6 +9490,23 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: listings.store_required
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.dansp.com.br/problems/listings.store_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `listings.store_required`
         "404":
           content:
             application/problem+json:
@@ -9436,6 +9525,7 @@ paths:
             Códigos possíveis (`code`):
             - `listings.candidate_not_found`
             - `listings.master_product_not_found`
+            - `listings.not_listed`
             - `listings.offer_not_found`
             - `request.not_found`
         "409":
@@ -9552,6 +9642,23 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: listings.store_required
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.dansp.com.br/problems/listings.store_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `listings.store_required`
         "404":
           content:
             application/problem+json:
@@ -9570,6 +9677,7 @@ paths:
             Códigos possíveis (`code`):
             - `listings.candidate_not_found`
             - `listings.master_product_not_found`
+            - `listings.not_listed`
             - `listings.offer_not_found`
             - `request.not_found`
         "409":
@@ -9702,6 +9810,23 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: listings.store_required
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.dansp.com.br/problems/listings.store_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `listings.store_required`
         "404":
           content:
             application/problem+json:
@@ -9720,6 +9845,7 @@ paths:
             Códigos possíveis (`code`):
             - `listings.candidate_not_found`
             - `listings.master_product_not_found`
+            - `listings.not_listed`
             - `listings.offer_not_found`
             - `request.not_found`
         "409":
@@ -9876,6 +10002,23 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: listings.store_required
+                detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Recusado pelo módulo
+                type: https://docs.dansp.com.br/problems/listings.store_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
+
+            Códigos possíveis (`code`):
+            - `listings.store_required`
         "404":
           content:
             application/problem+json:
@@ -9894,6 +10037,7 @@ paths:
             Códigos possíveis (`code`):
             - `listings.candidate_not_found`
             - `listings.master_product_not_found`
+            - `listings.not_listed`
             - `listings.offer_not_found`
             - `request.not_found`
         "409":

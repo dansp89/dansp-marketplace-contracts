@@ -4,7 +4,7 @@ Gerado por `tools/openapigen` a partir das operações registradas. Não edite �
 
 Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite de taxa, assinatura ou prova de trabalho), **Permissão** (`x-dansp-permission`), **Escopo** (`store`, `platform`, `organization`…), **Idem.** (exige `Idempotency-Key`), **Pág.** (aceita `limit`/`page`/`cursor`).
 
-## control-plane-api (331 operações)
+## control-plane-api (333 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -36,6 +36,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/connectors/{adapter}/enable` | `integrations.connectors.enable` | Enable a platform connector |  | `integrations.connections.manage` | platform | sim |  |
 | PUT | `/v1/connectors/{adapter}/environment` | `integrations.connectors.switchEnvironment` | Switch a platform connector environment |  | `integrations.connections.manage` | platform | sim |  |
 | POST | `/v1/connectors/{adapter}/test` | `integrations.connectors.test` | Test a platform connector |  | `integrations.connections.manage` | platform | sim |  |
+| POST | `/v1/connectors/{adapter}/test-draft` | `integrations.connectors.testDraft` | Test platform connector settings before saving them |  | `integrations.connections.manage` | platform | sim |  |
 | GET | `/v1/consents` | `privacy.consents.list` | List an account's consents |  | `privacy.consents.read` | platform |  |  |
 | POST | `/v1/couriers/signup` | `identity.couriers.signup` | Create my courier account | sim |  |  |  |  |
 | GET | `/v1/customers/me` | `identity.customers.me` | Read my buyer account |  | `identity.profile.read` | platform |  |  |
@@ -245,6 +246,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/stores/{store_id}/connectors/{adapter}/enable` | `integrations.storeConnectors.enable` | Enable a store connector |  | `integrations.connections.manage` | store | sim |  |
 | PUT | `/v1/stores/{store_id}/connectors/{adapter}/environment` | `integrations.storeConnectors.switchEnvironment` | Switch a store connector environment |  | `integrations.connections.manage` | store | sim |  |
 | POST | `/v1/stores/{store_id}/connectors/{adapter}/test` | `integrations.storeConnectors.test` | Test a store connector |  | `integrations.connections.manage` | store | sim |  |
+| POST | `/v1/stores/{store_id}/connectors/{adapter}/test-draft` | `integrations.storeConnectors.testDraft` | Test store connector settings before saving them |  | `integrations.connections.manage` | store | sim |  |
 | POST | `/v1/stores/{store_id}/consents` | `privacy.consents.grant` | Record a consent |  | `privacy.consents.write` | store | sim |  |
 | POST | `/v1/stores/{store_id}/consents/withdraw` | `privacy.consents.withdraw` | Withdraw a consent |  | `privacy.consents.write` | store | sim |  |
 | GET | `/v1/stores/{store_id}/contact-messages` | `stores.contactMessages.list` | List the messages visitors wrote to the store |  | `stores.messages.read` | store |  | sim |
@@ -340,7 +342,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/whatsapp-inbound/{line_id}` | `notifications.whatsappInbound.verify` | Answer the Cloud API's webhook check | sim |  |  |  |  |
 | POST | `/v1/whatsapp-inbound/{line_id}` | `notifications.whatsappInbound.receive` | Receive a buyer's WhatsApp message | sim |  |  |  |  |
 
-## commerce-api (338 operações)
+## commerce-api (339 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -629,6 +631,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/stores/{store_id}/products/{product_id}/group-buys` | `catalog.groupBuys.create` | Abrir uma compra em grupo |  | `catalog.products.write` | store | sim |  |
 | PUT | `/v1/stores/{store_id}/products/{product_id}/images` | `catalog.images.set` | Set the gallery of a product |  | `catalog.products.write` | store | sim |  |
 | PUT | `/v1/stores/{store_id}/products/{product_id}/offer` | `catalog.offer.set` | Set price and stock |  | `catalog.products.write` | store | sim |  |
+| GET | `/v1/stores/{store_id}/products/{product_id}/price-suggestion` | `listings.priceSuggestion.get` | Preço sugerido de um produto |  | `listings.prices.read` | store |  |  |
 | POST | `/v1/stores/{store_id}/products/{product_id}/publish` | `catalog.products.publish` | Publish product |  | `catalog.products.publish` | store | sim |  |
 | GET | `/v1/stores/{store_id}/products/{product_id}/reviews` | `reviews.productReviews.list` | List a product's published reviews |  | `reviews.reviews.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/products/{product_id}/service-slots` | `catalog.serviceSlots.list` | Horários da agenda de um serviço |  | `catalog.products.read` | store |  |  |
@@ -683,7 +686,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (451 operações)
+## transaction-api (453 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -839,6 +842,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | PUT | `/v1/payment-providers/{provider}/credential` | `payments.platformCredentials.set` | Set the platform credential |  | `payments.credentials.manage` | platform | sim |  |
 | PUT | `/v1/payment-providers/{provider}/credential/environment` | `payments.platformCredentials.switchEnvironment` | Switch the platform credential environment |  | `payments.credentials.manage` | platform | sim |  |
 | POST | `/v1/payment-providers/{provider}/credential/test` | `payments.platformCredentials.test` | Test the platform credential |  | `payments.credentials.manage` | platform | sim |  |
+| POST | `/v1/payment-providers/{provider}/credential/test-draft` | `payments.platformCredentials.testDraft` | Test a platform credential before saving it |  | `payments.credentials.manage` | platform | sim |  |
 | PUT | `/v1/payment-providers/{provider}/settings` | `payments.platformProviders.configure` | Switch a payment provider on or off |  | `payments.credentials.manage` | platform | sim |  |
 | POST | `/v1/payment-webhooks/{provider}` | `payments.webhooks.receive` | Receive provider webhook | sim |  |  |  |  |
 | GET | `/v1/platform/chat-channels` | `orders.platformChat.get` | The platform's chat channels |  | `orders.chat.read` | platform |  |  |
@@ -1078,6 +1082,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | PUT | `/v1/stores/{store_id}/payment-providers/{provider}/credential` | `payments.storeCredentials.set` | Set the store credential |  | `payments.credentials.manage` | store | sim |  |
 | PUT | `/v1/stores/{store_id}/payment-providers/{provider}/credential/environment` | `payments.storeCredentials.switchEnvironment` | Switch the store credential environment |  | `payments.credentials.manage` | store | sim |  |
 | POST | `/v1/stores/{store_id}/payment-providers/{provider}/credential/test` | `payments.storeCredentials.test` | Test the store credential |  | `payments.credentials.manage` | store | sim |  |
+| POST | `/v1/stores/{store_id}/payment-providers/{provider}/credential/test-draft` | `payments.storeCredentials.testDraft` | Test a store credential before saving it |  | `payments.credentials.manage` | store | sim |  |
 | GET | `/v1/stores/{store_id}/payments` | `payments.payments.list` | List the store's payments |  | `payments.payments.read` | store |  | sim |
 | GET | `/v1/stores/{store_id}/payments/installments` | `payments.installments.quote` | Quote installments |  | `payments.payments.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/payments/on-delivery` | `payments.onDelivery.rules` | Payment on delivery rules |  | `payments.payments.read` | store |  |  |

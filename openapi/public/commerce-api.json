@@ -11216,6 +11216,24 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "listings.store_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.dansp.com.br/problems/listings.store_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `listings.store_required`"
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -11232,7 +11250,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.offer_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.not_listed`\n- `listings.offer_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -11372,6 +11390,24 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "listings.store_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.dansp.com.br/problems/listings.store_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `listings.store_required`"
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -11388,7 +11424,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.offer_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.not_listed`\n- `listings.offer_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -11638,6 +11674,24 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "listings.store_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.dansp.com.br/problems/listings.store_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `listings.store_required`"
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -11654,7 +11708,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.offer_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.not_listed`\n- `listings.offer_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -11928,6 +11982,24 @@
             },
             "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.malformed`"
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "listings.store_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.dansp.com.br/problems/listings.store_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `listings.store_required`"
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -11944,7 +12016,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.offer_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.not_listed`\n- `listings.offer_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12352,6 +12424,24 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "listings.store_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.dansp.com.br/problems/listings.store_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `listings.store_required`"
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -12368,7 +12458,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.offer_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.not_listed`\n- `listings.offer_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12494,6 +12584,24 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "listings.store_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.dansp.com.br/problems/listings.store_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `listings.store_required`"
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -12510,7 +12618,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.offer_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.not_listed`\n- `listings.offer_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12658,6 +12766,24 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "listings.store_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.dansp.com.br/problems/listings.store_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `listings.store_required`"
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -12674,7 +12800,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.offer_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.not_listed`\n- `listings.offer_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12855,6 +12981,24 @@
               }
             }
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "listings.store_required",
+                  "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Recusado pelo módulo",
+                  "type": "https://docs.dansp.com.br/problems/listings.store_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `listings.store_required`"
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -12871,7 +13015,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.offer_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `listings.candidate_not_found`\n- `listings.master_product_not_found`\n- `listings.not_listed`\n- `listings.offer_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
