@@ -4,7 +4,7 @@ Gerado por `tools/openapigen` a partir das operações registradas. Não edite �
 
 Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite de taxa, assinatura ou prova de trabalho), **Permissão** (`x-dansp-permission`), **Escopo** (`store`, `platform`, `organization`…), **Idem.** (exige `Idempotency-Key`), **Pág.** (aceita `limit`/`page`/`cursor`).
 
-## control-plane-api (341 operações)
+## control-plane-api (342 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -173,6 +173,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/platform/shield/config` | `controlplane.shield.config` | Read the shield's settings |  | `controlplane.shield.read` | platform |  |  |
 | PUT | `/v1/platform/shield/config` | `controlplane.shield.configure` | Change the shield's settings |  | `controlplane.shield.manage` | platform | sim |  |
 | GET | `/v1/platform/shield/events` | `controlplane.shield.events` | Read the shield's live traffic |  | `controlplane.shield.read` | platform |  | sim |
+| GET | `/v1/platform/shield/totals` | `controlplane.shield.totals` | Count what the shield did |  | `controlplane.shield.read` | platform |  |  |
 | GET | `/v1/platform/signup-settings` | `identity.signupSettings.get` | The signup rules |  | `identity.memberships.read` | platform |  |  |
 | PUT | `/v1/platform/signup-settings` | `identity.signupSettings.set` | Change the signup rules |  | `identity.credentials.write` | platform | sim |  |
 | POST | `/v1/platform/store-application-decisions` | `stores.storeApplications.decideMany` | Decide store applications in batch |  | `stores.applications.review` | platform | sim |  |
