@@ -12203,6 +12203,39 @@
         ],
         "type": "object"
       },
+      "PartnerCitation": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "months": {
+            "description": "YYYY-MM.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "unit": {
+            "description": "bp for a rate (100 = 1%), cents for money.",
+            "type": "string"
+          },
+          "value": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "unit",
+          "months"
+        ],
+        "type": "object"
+      },
       "PartnerCohort": {
         "additionalProperties": false,
         "properties": {
@@ -13101,17 +13134,37 @@
       "PartnerScenarioRun": {
         "additionalProperties": false,
         "properties": {
+          "citations": {
+            "description": "The measured figures it rests on.",
+            "items": {
+              "$ref": "#/components/schemas/PartnerCitation"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "cost_growth_bp": {
             "format": "int64",
             "type": "integer"
           },
           "default": {
-            "description": "Offered because the develop wrote no scenario.",
+            "description": "Computed by the platform (kind real or ai), not written by the develop.",
             "type": "boolean"
           },
           "gmv_growth_bp": {
             "format": "int64",
             "type": "integer"
+          },
+          "kind": {
+            "description": "real: the measured trend; human: the develop's; ai: suggested from the measured data; market: a published reference with its source.",
+            "enum": [
+              "real",
+              "human",
+              "ai",
+              "market"
+            ],
+            "type": "string"
           },
           "months": {
             "items": {
@@ -13122,7 +13175,29 @@
               "null"
             ]
           },
+          "months_used": {
+            "description": "The measured months it used, YYYY-MM.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "name": {
+            "type": "string"
+          },
+          "rationale": {
+            "description": "Why, in one sentence.",
+            "type": "string"
+          },
+          "source": {
+            "description": "Where a market scenario comes from.",
+            "type": "string"
+          },
+          "source_date": {
+            "description": "When the market source was published, YYYY-MM-DD.",
             "type": "string"
           },
           "take_rate_bp": {
@@ -13131,6 +13206,21 @@
               "integer",
               "null"
             ]
+          },
+          "warnings": {
+            "description": "Few months measured, or far above the measured trend.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "window_months": {
+            "description": "The window a computed scenario measures (3, 6 or 12).",
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
@@ -13139,7 +13229,8 @@
           "cost_growth_bp",
           "take_rate_bp",
           "default",
-          "months"
+          "months",
+          "kind"
         ],
         "type": "object"
       },
@@ -13159,9 +13250,27 @@
             "minimum": -5000,
             "type": "integer"
           },
+          "kind": {
+            "description": "human (default) or market; a market scenario needs source and source_date.",
+            "enum": [
+              "human",
+              "market"
+            ],
+            "type": "string"
+          },
           "name": {
             "maxLength": 60,
             "minLength": 2,
+            "type": "string"
+          },
+          "source": {
+            "description": "Where a market reference was published: name and link.",
+            "maxLength": 300,
+            "type": "string"
+          },
+          "source_date": {
+            "description": "When it was published.",
+            "format": "date",
             "type": "string"
           },
           "take_rate_bp": {
@@ -60938,7 +61047,7 @@
         "x-dansp-scope": "platform"
       },
       "put": {
-        "description": "Up to ten. With none, the panel offers a pessimistic, a base and an optimistic scenario around the measured trend.",
+        "description": "Up to ten, human or market. A market scenario needs its source and date, or it is refused. The real (measured 3, 6 and 12 months) and suggested scenarios are computed on every read of the dashboard and never stored.",
         "operationId": "partners.scenarios.replace",
         "parameters": [
           {
