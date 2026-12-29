@@ -4,7 +4,7 @@ Gerado por `tools/openapigen` a partir das operações registradas. Não edite �
 
 Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite de taxa, assinatura ou prova de trabalho), **Permissão** (`x-dansp-permission`), **Escopo** (`store`, `platform`, `organization`…), **Idem.** (exige `Idempotency-Key`), **Pág.** (aceita `limit`/`page`/`cursor`).
 
-## control-plane-api (337 operações)
+## control-plane-api (338 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -148,6 +148,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | DELETE | `/v1/platform/customers/{subject}/sessions/{session_id}` | `identity.platformCustomers.endSession` | End a buyer's session |  | `identity.customers.sessions_revoke` | platform | sim |  |
 | DELETE | `/v1/platform/customers/{subject}/stores/{store}/block` | `identity.platformCustomers.unblockInStore` | Lift a buyer's suspension in one store |  | `identity.customers.store_block` | platform | sim |  |
 | POST | `/v1/platform/customers/{subject}/stores/{store}/block` | `identity.platformCustomers.blockInStore` | Suspend a buyer in one store |  | `identity.customers.store_block` | platform | sim |  |
+| GET | `/v1/platform/jobs` | `jobs.platformJobs.list` | List the jobs of every store |  | `jobs.jobs.read` | platform |  | sim |
 | GET | `/v1/platform/memberships` | `identity.platformMemberships.list` | List platform memberships |  | `identity.memberships.read` | platform |  | sim |
 | POST | `/v1/platform/memberships` | `identity.platformMemberships.create` | Grant platform membership |  | `identity.memberships.write` | platform | sim |  |
 | DELETE | `/v1/platform/memberships/{membership_id}` | `identity.platformMemberships.revoke` | Revoke platform membership |  | `identity.memberships.write` | platform | sim |  |
