@@ -631,7 +631,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/stores/{store_id}/products/{product_id}/group-buys` | `catalog.groupBuys.create` | Abrir uma compra em grupo |  | `catalog.products.write` | store | sim |  |
 | PUT | `/v1/stores/{store_id}/products/{product_id}/images` | `catalog.images.set` | Set the gallery of a product |  | `catalog.products.write` | store | sim |  |
 | PUT | `/v1/stores/{store_id}/products/{product_id}/offer` | `catalog.offer.set` | Set price and stock |  | `catalog.products.write` | store | sim |  |
-| GET | `/v1/stores/{store_id}/products/{product_id}/price-suggestion` | `listings.priceSuggestion.get` | Preço sugerido de um produto |  | `listings.prices.read` | store |  |  |
+| GET | `/v1/stores/{store_id}/products/{product_id}/price-suggestion` | `listings.priceSuggestion.get` | Preço sugerido de um produto da loja |  | `listings.prices.read` | store |  |  |
 | POST | `/v1/stores/{store_id}/products/{product_id}/publish` | `catalog.products.publish` | Publish product |  | `catalog.products.publish` | store | sim |  |
 | GET | `/v1/stores/{store_id}/products/{product_id}/reviews` | `reviews.productReviews.list` | List a product's published reviews |  | `reviews.reviews.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/products/{product_id}/service-slots` | `catalog.serviceSlots.list` | Horários da agenda de um serviço |  | `catalog.products.read` | store |  |  |

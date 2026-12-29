@@ -76427,7 +76427,7 @@
             "bearer": []
           }
         ],
-        "summary": "Preço sugerido de um produto",
+        "summary": "Preço sugerido de um produto da loja",
         "tags": [
           "listings"
         ],

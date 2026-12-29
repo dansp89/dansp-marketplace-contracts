@@ -73544,7 +73544,7 @@ paths:
             - `service.unavailable`
       security:
         - bearer: []
-      summary: Preço sugerido de um produto
+      summary: Preço sugerido de um produto da loja
       tags:
         - listings
       x-dansp-actor-types:
