@@ -6333,13 +6333,13 @@
         "additionalProperties": false,
         "properties": {
           "accent_color": {
-            "description": "#RRGGBB.",
-            "maxLength": 7,
+            "description": "#RRGGBB ou #RRGGBBAA (com transparência).",
+            "maxLength": 9,
             "type": "string"
           },
           "accent_color_dark": {
-            "description": "#RRGGBB.",
-            "maxLength": 7,
+            "description": "#RRGGBB ou #RRGGBBAA (com transparência).",
+            "maxLength": 9,
             "type": "string"
           },
           "address": {
@@ -6424,13 +6424,13 @@
             "type": "string"
           },
           "primary_color": {
-            "description": "#RRGGBB.",
-            "maxLength": 7,
+            "description": "#RRGGBB ou #RRGGBBAA (com transparência).",
+            "maxLength": 9,
             "type": "string"
           },
           "primary_color_dark": {
-            "description": "#RRGGBB.",
-            "maxLength": 7,
+            "description": "#RRGGBB ou #RRGGBBAA (com transparência).",
+            "maxLength": 9,
             "type": "string"
           },
           "sender_email": {
