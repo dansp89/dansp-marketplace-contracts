@@ -10537,6 +10537,43 @@
         ],
         "type": "object"
       },
+      "RevealBody": {
+        "additionalProperties": false,
+        "properties": {
+          "environment": {
+            "description": "The environment of the credential.",
+            "enum": [
+              "sandbox",
+              "production"
+            ],
+            "type": "string"
+          },
+          "password": {
+            "description": "The password of the account asking. Never stored, logged or audited.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "password"
+        ],
+        "type": "object"
+      },
+      "RevealedSecret": {
+        "additionalProperties": false,
+        "properties": {
+          "webhook_secret": {
+            "description": "The secret the provider sends back on each notification for this credential.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webhook_secret"
+        ],
+        "type": "object"
+      },
       "SalesDay": {
         "additionalProperties": false,
         "properties": {
@@ -20185,9 +20222,9 @@
         "x-dansp-scope": "platform"
       }
     },
-    "/v1/payment-webhooks/{provider}": {
+    "/v1/payment-webhooks/{provider}/{credential_id}": {
       "post": {
-        "description": "Authenticated by the provider signature, not by a token. The payload is stored once and the payment is reconciled with the provider; the notification alone never moves money.",
+        "description": "Authenticated by the provider signature, not by a token. The URL names the credential it was generated for, and that credential's own webhook secret verifies the signature; a URL naming no credential answers 404 and nothing else. The payload is stored once and the payment is reconciled with the provider; the notification alone never moves money.",
         "operationId": "payments.webhooks.receive",
         "parameters": [
           {
@@ -20201,9 +20238,9 @@
           },
           {
             "description": "The credential this notification URL was generated for; its own webhook secret verifies the signature.",
-            "explode": false,
-            "in": "query",
-            "name": "credential",
+            "in": "path",
+            "name": "credential_id",
+            "required": true,
             "schema": {
               "description": "The credential this notification URL was generated for; its own webhook secret verifies the signature.",
               "type": "string"
@@ -20278,7 +20315,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -20296,7 +20333,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "413": {
             "content": {
@@ -20338,7 +20375,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -20349,14 +20386,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -44854,7 +44891,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -44872,7 +44909,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -44896,7 +44933,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -44907,14 +44944,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -50025,7 +50062,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -50043,7 +50080,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -50067,7 +50104,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -50078,14 +50115,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -52961,7 +52998,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -52979,7 +53016,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -53003,7 +53040,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -53014,14 +53051,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -53186,7 +53223,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -53204,7 +53241,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -53228,7 +53265,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -53239,14 +53276,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -53432,7 +53469,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -53450,7 +53487,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -53474,7 +53511,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -53485,14 +53522,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -53679,7 +53716,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -53697,7 +53734,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -53757,7 +53794,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -53768,14 +53805,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -53964,7 +54001,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -53982,7 +54019,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -54042,7 +54079,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -54053,14 +54090,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -54119,6 +54156,280 @@
         "x-dansp-max-database-queries": 6,
         "x-dansp-performance-class": "transactional-write",
         "x-dansp-permission": "payments.credentials.manage",
+        "x-dansp-replica-allowed": false,
+        "x-dansp-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/payment-providers/{provider}/credential/reveal": {
+      "post": {
+        "description": "Confirms the password of the person asking and answers the webhook secret of this store's credential of one environment. Who revealed it is audited; the secret is not.",
+        "operationId": "payments.storeCredentials.reveal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z][a-z0-9]{1,30}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevealBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevealedSecret"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.malformed",
+                  "detail": "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 400,
+                  "title": "Requisição malformada",
+                  "type": "https://docs.dansp.com.br/problems/request.malformed"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.malformed`"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.dansp.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.dansp.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `modules.not_enabled`\n- `payments.own_credentials_not_granted`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "payments.credential_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "payments.capture_exceeds_authorized",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.dansp.com.br/problems/payments.capture_exceeds_authorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.body_too_large",
+                  "detail": "O corpo passa do limite da operação.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 413,
+                  "title": "Corpo grande demais",
+                  "type": "https://docs.dansp.com.br/problems/request.body_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Corpo grande demais.** O corpo passa do limite da operação.\n\nCódigos possíveis (`code`):\n- `request.body_too_large`"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.unsupported_media_type",
+                  "detail": "Envie o corpo como application/json.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 415,
+                  "title": "Tipo de conteúdo não suportado",
+                  "type": "https://docs.dansp.com.br/problems/request.unsupported_media_type"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Tipo de conteúdo não suportado.** Envie o corpo como application/json.\n\nCódigos possíveis (`code`):\n- `request.unsupported_media_type`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.dansp.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "payments.credential_bad_format",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.dansp.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.store_relocating",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.dansp.com.br/problems/routing.store_relocating"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `routing.store_relocating`\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Show the store webhook secret again",
+        "tags": [
+          "payments"
+        ],
+        "x-dansp-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-dansp-cache-policy": "none",
+        "x-dansp-latency-budget-p99-ms": 1000,
+        "x-dansp-max-database-queries": 4,
+        "x-dansp-performance-class": "control-plane",
+        "x-dansp-permission": "payments.credentials.reveal",
         "x-dansp-replica-allowed": false,
         "x-dansp-scope": "store"
       }
@@ -54253,7 +54564,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -54271,7 +54582,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -54295,7 +54606,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -54306,14 +54617,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -54502,7 +54813,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -54520,7 +54831,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -54580,7 +54891,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -54591,14 +54902,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -54798,7 +55109,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -54816,7 +55127,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -54840,7 +55151,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -54851,14 +55162,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -55012,7 +55323,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -55030,7 +55341,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -55054,7 +55365,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -55065,14 +55376,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -55213,7 +55524,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -55231,7 +55542,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -55255,7 +55566,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -55266,14 +55577,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -55423,7 +55734,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -55441,7 +55752,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -55465,7 +55776,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -55476,14 +55787,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -55672,7 +55983,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -55690,7 +56001,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -55750,7 +56061,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -55761,14 +56072,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -55957,7 +56268,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -55975,7 +56286,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -56035,7 +56346,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -56046,14 +56357,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -56242,7 +56553,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -56260,7 +56571,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -56320,7 +56631,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -56331,14 +56642,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -56527,7 +56838,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -56545,7 +56856,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -56605,7 +56916,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -56616,14 +56927,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -56802,7 +57113,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -56820,7 +57131,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -56844,7 +57155,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -56855,14 +57166,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -57041,7 +57352,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `payments.credential_not_found`\n- `payments.payment_not_found`\n- `payments.webhook_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -57059,7 +57370,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `payments.capture_exceeds_authorized`\n- `payments.credential_sealing_unavailable`\n- `payments.idempotency_key_reused`\n- `payments.manual_amount_mismatch`\n- `payments.manual_deadline_passed`\n- `payments.manual_method_not_accepted`\n- `payments.manual_needs_deadline`\n- `payments.no_credential`\n- `payments.not_authorized`\n- `payments.not_manual_pending`\n- `payments.not_on_delivery_pending`\n- `payments.not_voidable`\n- `payments.on_delivery_amount_above_limit`\n- `payments.on_delivery_fulfilment`\n- `payments.on_delivery_needs_buyer`\n- `payments.on_delivery_off`\n- `payments.on_delivery_open_limit`\n- `payments.provider_unavailable`\n- `payments.provider_undefined`\n- `payments.refund_exceeds_captured`\n- `payments.reveal_unavailable`\n- `payments.unresolved`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -57083,7 +57394,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "payments.installment_amount_invalid",
+                  "code": "payments.credential_bad_format",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -57094,14 +57405,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.dansp.com.br/problems/payments.installment_amount_invalid"
+                  "type": "https://docs.dansp.com.br/problems/payments.credential_bad_format"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `payments.credential_bad_format`\n- `payments.installment_amount_invalid`\n- `payments.invalid_credential`\n- `payments.invalid_filter`\n- `payments.invalid_payment`\n- `payments.invalid_webhook`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {

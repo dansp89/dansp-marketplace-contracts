@@ -686,7 +686,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (453 operações)
+## transaction-api (455 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -841,10 +841,11 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | DELETE | `/v1/payment-providers/{provider}/credential` | `payments.platformCredentials.retire` | Retire the platform credential |  | `payments.credentials.manage` | platform | sim |  |
 | PUT | `/v1/payment-providers/{provider}/credential` | `payments.platformCredentials.set` | Set the platform credential |  | `payments.credentials.manage` | platform | sim |  |
 | PUT | `/v1/payment-providers/{provider}/credential/environment` | `payments.platformCredentials.switchEnvironment` | Switch the platform credential environment |  | `payments.credentials.manage` | platform | sim |  |
+| POST | `/v1/payment-providers/{provider}/credential/reveal` | `payments.platformCredentials.reveal` | Show the platform webhook secret again |  | `payments.credentials.reveal` | platform |  |  |
 | POST | `/v1/payment-providers/{provider}/credential/test` | `payments.platformCredentials.test` | Test the platform credential |  | `payments.credentials.manage` | platform | sim |  |
 | POST | `/v1/payment-providers/{provider}/credential/test-draft` | `payments.platformCredentials.testDraft` | Test a platform credential before saving it |  | `payments.credentials.manage` | platform | sim |  |
 | PUT | `/v1/payment-providers/{provider}/settings` | `payments.platformProviders.configure` | Switch a payment provider on or off |  | `payments.credentials.manage` | platform | sim |  |
-| POST | `/v1/payment-webhooks/{provider}` | `payments.webhooks.receive` | Receive provider webhook | sim |  |  |  |  |
+| POST | `/v1/payment-webhooks/{provider}/{credential_id}` | `payments.webhooks.receive` | Receive provider webhook | sim |  |  |  |  |
 | GET | `/v1/platform/chat-channels` | `orders.platformChat.get` | The platform's chat channels |  | `orders.chat.read` | platform |  |  |
 | PUT | `/v1/platform/chat-channels/{provider}` | `orders.platformChat.set` | Change one of the platform's chat channels |  | `orders.chat.write` | platform | sim |  |
 | GET | `/v1/platform/courier-disputes` | `dispatch.platformCourierDisputes.list` | The mediation queue of courier disputes |  | `dispatch.disputes.read` | platform |  |  |
@@ -1081,6 +1082,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | DELETE | `/v1/stores/{store_id}/payment-providers/{provider}/credential` | `payments.storeCredentials.retire` | Retire the store credential |  | `payments.credentials.manage` | store | sim |  |
 | PUT | `/v1/stores/{store_id}/payment-providers/{provider}/credential` | `payments.storeCredentials.set` | Set the store credential |  | `payments.credentials.manage` | store | sim |  |
 | PUT | `/v1/stores/{store_id}/payment-providers/{provider}/credential/environment` | `payments.storeCredentials.switchEnvironment` | Switch the store credential environment |  | `payments.credentials.manage` | store | sim |  |
+| POST | `/v1/stores/{store_id}/payment-providers/{provider}/credential/reveal` | `payments.storeCredentials.reveal` | Show the store webhook secret again |  | `payments.credentials.reveal` | store |  |  |
 | POST | `/v1/stores/{store_id}/payment-providers/{provider}/credential/test` | `payments.storeCredentials.test` | Test the store credential |  | `payments.credentials.manage` | store | sim |  |
 | POST | `/v1/stores/{store_id}/payment-providers/{provider}/credential/test-draft` | `payments.storeCredentials.testDraft` | Test a store credential before saving it |  | `payments.credentials.manage` | store | sim |  |
 | GET | `/v1/stores/{store_id}/payments` | `payments.payments.list` | List the store's payments |  | `payments.payments.read` | store |  | sim |
