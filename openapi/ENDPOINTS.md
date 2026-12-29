@@ -4,7 +4,7 @@ Gerado por `tools/openapigen` a partir das operações registradas. Não edite �
 
 Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite de taxa, assinatura ou prova de trabalho), **Permissão** (`x-dansp-permission`), **Escopo** (`store`, `platform`, `organization`…), **Idem.** (exige `Idempotency-Key`), **Pág.** (aceita `limit`/`page`/`cursor`).
 
-## control-plane-api (339 operações)
+## control-plane-api (341 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -170,6 +170,8 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/platform/shield/bans` | `controlplane.shield.bans` | List the banned addresses |  | `controlplane.shield.read` | platform |  |  |
 | POST | `/v1/platform/shield/bans` | `controlplane.shield.ban` | Ban an address |  | `controlplane.shield.manage` | platform | sim |  |
 | DELETE | `/v1/platform/shield/bans/{ip}` | `controlplane.shield.unban` | Lift a ban |  | `controlplane.shield.manage` | platform | sim |  |
+| GET | `/v1/platform/shield/config` | `controlplane.shield.config` | Read the shield's settings |  | `controlplane.shield.read` | platform |  |  |
+| PUT | `/v1/platform/shield/config` | `controlplane.shield.configure` | Change the shield's settings |  | `controlplane.shield.manage` | platform | sim |  |
 | GET | `/v1/platform/shield/events` | `controlplane.shield.events` | Read the shield's live traffic |  | `controlplane.shield.read` | platform |  | sim |
 | GET | `/v1/platform/signup-settings` | `identity.signupSettings.get` | The signup rules |  | `identity.memberships.read` | platform |  |  |
 | PUT | `/v1/platform/signup-settings` | `identity.signupSettings.set` | Change the signup rules |  | `identity.credentials.write` | platform | sim |  |
