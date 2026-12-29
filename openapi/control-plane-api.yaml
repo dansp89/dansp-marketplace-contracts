@@ -1281,6 +1281,12 @@ components:
     ConnectorBody:
       additionalProperties: false
       properties:
+        environment:
+          description: Which environment's settings these are; absent is the one in use. The first settings of a connector decide the environment in use.
+          enum:
+            - sandbox
+            - production
+          type: string
         label:
           description: What to recognise these settings by.
           maxLength: 100
@@ -1293,9 +1299,26 @@ components:
       required:
         - settings
       type: object
+    ConnectorEnvironmentBody:
+      additionalProperties: false
+      properties:
+        environment:
+          description: The environment used from now on. Settings must already be saved for it; the other ones are kept.
+          enum:
+            - sandbox
+            - production
+          type: string
+      required:
+        - environment
+      type: object
     ConnectorField:
       additionalProperties: false
       properties:
+        defaults:
+          additionalProperties:
+            type: string
+          description: "The value used per environment (sandbox, production) when the field is left empty: the provider's public endpoints."
+          type: object
         doc:
           type: string
         format:
@@ -1360,6 +1383,9 @@ components:
           type: string
         doc:
           type: string
+        environments:
+          description: "The provider has a sandbox and a production environment: the connector keeps settings for each, and one is in use."
+          type: boolean
         fields:
           items:
             $ref: "#/components/schemas/ConnectorField"
@@ -1396,6 +1422,9 @@ components:
     ConnectorSettings:
       additionalProperties: false
       properties:
+        active:
+          description: "These are the settings in use: their environment is the one switched on. The one in use is listed first for each adapter."
+          type: boolean
         adapter:
           type: string
         created_at:
@@ -1405,6 +1434,12 @@ components:
           type: string
         enabled:
           type: boolean
+        environment:
+          description: The provider environment these settings are for.
+          enum:
+            - sandbox
+            - production
+          type: string
         health:
           enum:
             - unknown
@@ -1464,14 +1499,6 @@ components:
         - created_by
         - updated_at
         - updated_by
-      type: object
-    ConnectorTestInputBody:
-      additionalProperties: false
-      properties:
-        recipient:
-          description: Where a test message goes, for connectors that send one.
-          maxLength: 320
-          type: string
       type: object
     ConnectorTestOutputBody:
       additionalProperties: false
@@ -7286,6 +7313,14 @@ components:
           type: string
       required:
         - items
+      type: object
+    TestRequest:
+      additionalProperties: false
+      properties:
+        recipient:
+          description: Where a test message goes, for connectors that send one.
+          maxLength: 320
+          type: string
       type: object
     TransferBlockersOutputBody:
       additionalProperties: false
@@ -13196,7 +13231,7 @@ paths:
         - api_client
       x-dansp-cache-policy: private
       x-dansp-latency-budget-p99-ms: 150
-      x-dansp-max-database-queries: 3
+      x-dansp-max-database-queries: 4
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: integrations.connections.read
       x-dansp-replica-allowed: false
@@ -13396,6 +13431,16 @@ paths:
           required: true
           schema:
             pattern: ^[a-z][a-z0-9_]{1,63}$
+            type: string
+        - description: The environment of the settings; absent is the one in use.
+          explode: false
+          in: query
+          name: environment
+          schema:
+            description: The environment of the settings; absent is the one in use.
+            enum:
+              - sandbox
+              - production
             type: string
       responses:
         "204":
@@ -13832,7 +13877,7 @@ paths:
         - api_client
       x-dansp-cache-policy: none
       x-dansp-latency-budget-p99-ms: 300
-      x-dansp-max-database-queries: 6
+      x-dansp-max-database-queries: 7
       x-dansp-performance-class: transactional-write
       x-dansp-permission: integrations.connections.manage
       x-dansp-replica-allowed: false
@@ -14261,6 +14306,258 @@ paths:
       x-dansp-permission: integrations.connections.manage
       x-dansp-replica-allowed: false
       x-dansp-scope: platform
+  /v1/connectors/{adapter}/environment:
+    put:
+      description: Chooses which of the platform's settings of a connector, sandbox or production, is in use. The other is kept. Settings must already be saved for the environment chosen. Audited.
+      operationId: integrations.connectors.switchEnvironment
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: adapter
+          required: true
+          schema:
+            pattern: ^[a-z][a-z0-9_]{1,63}$
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectorEnvironmentBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorSettings"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `integrations.erp_disabled`
+            - `integrations.no_tenant`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.connection_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/integrations.connection_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `integrations.connection_not_found`
+            - `integrations.connector_not_found`
+            - `integrations.erp_run_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.already_connected
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/integrations.already_connected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `integrations.already_connected`
+            - `integrations.credential_sealing_unavailable`
+            - `integrations.erp_connection_not_usable`
+            - `integrations.erp_nothing_to_sync`
+            - `integrations.erp_provider_failed`
+            - `integrations.erp_pull_unsupported`
+            - `integrations.erp_stale_settings`
+            - `integrations.invalid_transition`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.erp_batch_too_large
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/integrations.erp_batch_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `integrations.erp_batch_too_large`
+            - `integrations.erp_invalid_item`
+            - `integrations.erp_invalid_settings`
+            - `integrations.erp_not_an_erp`
+            - `integrations.invalid_connection`
+            - `integrations.invalid_connector`
+            - `integrations.missing_field`
+            - `integrations.no_tester`
+            - `integrations.unknown_adapter`
+            - `integrations.unknown_field`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Switch a platform connector environment
+      tags:
+        - integrations
+      x-dansp-actor-types:
+        - platform_operator
+        - api_client
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 5
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: integrations.connections.manage
+      x-dansp-replica-allowed: false
+      x-dansp-scope: platform
   /v1/connectors/{adapter}/test:
     post:
       description: "Runs the connector with the settings it holds, switched on or not: a test mail, a short completion. A failure is an answer, not an error: ok is false and result says why."
@@ -14280,11 +14577,21 @@ paths:
           schema:
             maxLength: 64
             type: string
+        - description: The environment of the settings; absent is the one in use.
+          explode: false
+          in: query
+          name: environment
+          schema:
+            description: The environment of the settings; absent is the one in use.
+            enum:
+              - sandbox
+              - production
+            type: string
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConnectorTestInputBody"
+              $ref: "#/components/schemas/TestRequest"
         required: true
       responses:
         "200":
@@ -65744,7 +66051,7 @@ paths:
         - extension
       x-dansp-cache-policy: private
       x-dansp-latency-budget-p99-ms: 150
-      x-dansp-max-database-queries: 3
+      x-dansp-max-database-queries: 4
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: integrations.connections.read
       x-dansp-replica-allowed: false
@@ -65773,6 +66080,16 @@ paths:
           required: true
           schema:
             pattern: ^[a-z][a-z0-9_]{1,63}$
+            type: string
+        - description: The environment of the settings; absent is the one in use.
+          explode: false
+          in: query
+          name: environment
+          schema:
+            description: The environment of the settings; absent is the one in use.
+            enum:
+              - sandbox
+              - production
             type: string
       responses:
         "204":
@@ -66255,7 +66572,7 @@ paths:
         - extension
       x-dansp-cache-policy: none
       x-dansp-latency-budget-p99-ms: 300
-      x-dansp-max-database-queries: 6
+      x-dansp-max-database-queries: 7
       x-dansp-performance-class: transactional-write
       x-dansp-permission: integrations.connections.manage
       x-dansp-replica-allowed: false
@@ -66733,6 +67050,572 @@ paths:
       x-dansp-latency-budget-p99-ms: 300
       x-dansp-max-database-queries: 5
       x-dansp-performance-class: transactional-write
+      x-dansp-permission: integrations.connections.manage
+      x-dansp-replica-allowed: false
+      x-dansp-scope: store
+  /v1/stores/{store_id}/connectors/{adapter}/environment:
+    put:
+      description: Chooses which of this store's settings of a connector, sandbox or production, is in use. The other is kept. Settings must already be saved for the environment chosen. Audited.
+      operationId: integrations.storeConnectors.switchEnvironment
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: adapter
+          required: true
+          schema:
+            pattern: ^[a-z][a-z0-9_]{1,63}$
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectorEnvironmentBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorSettings"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `integrations.erp_disabled`
+            - `integrations.no_tenant`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.connection_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/integrations.connection_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `integrations.connection_not_found`
+            - `integrations.connector_not_found`
+            - `integrations.erp_run_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.already_connected
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/integrations.already_connected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `integrations.already_connected`
+            - `integrations.credential_sealing_unavailable`
+            - `integrations.erp_connection_not_usable`
+            - `integrations.erp_nothing_to_sync`
+            - `integrations.erp_provider_failed`
+            - `integrations.erp_pull_unsupported`
+            - `integrations.erp_stale_settings`
+            - `integrations.invalid_transition`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.dansp.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.erp_batch_too_large
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/integrations.erp_batch_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `integrations.erp_batch_too_large`
+            - `integrations.erp_invalid_item`
+            - `integrations.erp_invalid_settings`
+            - `integrations.erp_not_an_erp`
+            - `integrations.invalid_connection`
+            - `integrations.invalid_connector`
+            - `integrations.missing_field`
+            - `integrations.no_tester`
+            - `integrations.unknown_adapter`
+            - `integrations.unknown_field`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Switch a store connector environment
+      tags:
+        - integrations
+      x-dansp-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 300
+      x-dansp-max-database-queries: 5
+      x-dansp-performance-class: transactional-write
+      x-dansp-permission: integrations.connections.manage
+      x-dansp-replica-allowed: false
+      x-dansp-scope: store
+  /v1/stores/{store_id}/connectors/{adapter}/test:
+    post:
+      description: "Runs the connector with this store's own settings of one environment (absent: the one in use), switched on or not. A failure is an answer: ok is false and result says why."
+      operationId: integrations.storeConnectors.test
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: adapter
+          required: true
+          schema:
+            pattern: ^[a-z][a-z0-9_]{1,63}$
+            type: string
+        - description: The environment of the settings; absent is the one in use.
+          explode: false
+          in: query
+          name: environment
+          schema:
+            description: The environment of the settings; absent is the one in use.
+            enum:
+              - sandbox
+              - production
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorTestOutputBody"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.dansp.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.dansp.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.dansp.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `integrations.erp_disabled`
+            - `integrations.no_tenant`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.connection_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.dansp.com.br/problems/integrations.connection_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `integrations.connection_not_found`
+            - `integrations.connector_not_found`
+            - `integrations.erp_run_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.already_connected
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.dansp.com.br/problems/integrations.already_connected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `integrations.already_connected`
+            - `integrations.credential_sealing_unavailable`
+            - `integrations.erp_connection_not_usable`
+            - `integrations.erp_nothing_to_sync`
+            - `integrations.erp_provider_failed`
+            - `integrations.erp_pull_unsupported`
+            - `integrations.erp_stale_settings`
+            - `integrations.invalid_transition`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.dansp.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.dansp.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.dansp.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-DanSP-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: integrations.erp_batch_too_large
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.dansp.com.br/problems/integrations.erp_batch_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `integrations.erp_batch_too_large`
+            - `integrations.erp_invalid_item`
+            - `integrations.erp_invalid_settings`
+            - `integrations.erp_not_an_erp`
+            - `integrations.invalid_connection`
+            - `integrations.invalid_connector`
+            - `integrations.missing_field`
+            - `integrations.no_tester`
+            - `integrations.unknown_adapter`
+            - `integrations.unknown_field`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.dansp.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.dansp.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Test a store connector
+      tags:
+        - integrations
+      x-dansp-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-dansp-cache-policy: none
+      x-dansp-latency-budget-p99-ms: 1000
+      x-dansp-max-database-queries: 3
+      x-dansp-performance-class: control-plane
       x-dansp-permission: integrations.connections.manage
       x-dansp-replica-allowed: false
       x-dansp-scope: store

@@ -1562,6 +1562,14 @@ components:
     ConnectionTestOutputBody:
       additionalProperties: false
       properties:
+        code:
+          description: The outcome as a stable code for the screen to translate; message is the same in English.
+          enum:
+            - payments.connection.answered
+            - payments.connection.refused
+            - payments.connection.no_answer
+            - payments.connection.failed
+          type: string
         environment:
           description: The provider environment the test reached.
           type: string
@@ -2733,6 +2741,9 @@ components:
           type: string
         warning:
           description: A notice for the person, such as a production token in a deployment that is not production. Nothing was refused.
+          type: string
+        warning_code:
+          description: "warning as a stable code for the screen to translate: payments.production_credential_outside_production."
           type: string
         webhook_configured:
           description: The credential has a webhook secret of its own.
@@ -5124,6 +5135,12 @@ components:
           type: string
         created_by:
           type: string
+        environment:
+          description: O ambiente do token; o certificado A1 serve aos dois e aparece como production.
+          enum:
+            - homologation
+            - production
+          type: string
         holder_cnpj:
           type: string
         id:
@@ -5849,6 +5866,12 @@ components:
     FiscalTokenBody:
       additionalProperties: false
       properties:
+        environment:
+          description: O ambiente deste token; ausente é o ambiente em que a loja emite hoje. A loja guarda um token por ambiente, e o ambiente das configurações fiscais escolhe qual emite.
+          enum:
+            - homologation
+            - production
+          type: string
         label:
           maxLength: 100
           type: string
@@ -86436,6 +86459,16 @@ paths:
             enum:
               - token
               - certificate
+            type: string
+        - description: O ambiente do token a apagar; ausente é production.
+          explode: false
+          in: query
+          name: environment
+          schema:
+            description: O ambiente do token a apagar; ausente é production.
+            enum:
+              - homologation
+              - production
             type: string
       responses:
         "204":
