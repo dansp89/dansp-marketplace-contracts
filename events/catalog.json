@@ -3002,6 +3002,11 @@
           "name": "method",
           "type": "string",
           "optional": true
+        },
+        {
+          "name": "chargeback",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -3058,6 +3063,74 @@
         },
         {
           "name": "method",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "chargeback",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "payments",
+      "type": "payment.chargeback_changed",
+      "version": 1,
+      "subject_pattern": "dansp.\u003ccell_id\u003e.evt.payments.payment.chargeback_changed.v1",
+      "payload": [
+        {
+          "name": "payment_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "marketplace_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        },
+        {
+          "name": "authorized_amount",
+          "type": "integer"
+        },
+        {
+          "name": "captured_amount",
+          "type": "integer"
+        },
+        {
+          "name": "refunded_amount",
+          "type": "integer"
+        },
+        {
+          "name": "operation_amount",
+          "type": "integer"
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "chargeback",
           "type": "string",
           "optional": true
         }
@@ -3118,6 +3191,11 @@
           "name": "method",
           "type": "string",
           "optional": true
+        },
+        {
+          "name": "chargeback",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -3176,6 +3254,11 @@
           "name": "method",
           "type": "string",
           "optional": true
+        },
+        {
+          "name": "chargeback",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -3232,6 +3315,11 @@
         },
         {
           "name": "method",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "chargeback",
           "type": "string",
           "optional": true
         }
