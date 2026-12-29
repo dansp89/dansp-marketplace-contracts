@@ -350,7 +350,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/whatsapp-inbound/{line_id}` | `notifications.whatsappInbound.verify` | Answer the Cloud API's webhook check | sim |  |  |  |  |
 | POST | `/v1/whatsapp-inbound/{line_id}` | `notifications.whatsappInbound.receive` | Receive a buyer's WhatsApp message | sim |  |  |  |  |
 
-## commerce-api (341 operações)
+## commerce-api (345 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -506,6 +506,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/storefronts/{store_id}/products/{product_id}/trade-ins` | `catalog.myTradeIns.create` | Oferecer um item usado na troca |  | `catalog.trade_ins.write` | store | sim |  |
 | GET | `/v1/storefronts/{store_id}/reputation` | `storefront.reputation.get` | Reputation of a shop | sim |  |  |  |  |
 | GET | `/v1/storefronts/{store_id}/seo-settings` | `storefront.seoSettings.get` | Whether an old product address of the shop redirects | sim |  |  |  |  |
+| GET | `/v1/storefronts/{store_id}/seo/{target_type}/{target_id}` | `storefront.seo.get` | Texto de SEO de uma página da vitrine | sim |  |  |  |  |
 | POST | `/v1/storefronts/{store_id}/service-slots/{slot_id}/bookings` | `catalog.myBookings.create` | Reservar um horário |  | `catalog.bookings.write` | store | sim |  |
 | GET | `/v1/storefronts/{store_id}/verified` | `storefront.verified.get` | Whether the shop shows the verified seal | sim |  |  |  |  |
 | GET | `/v1/stores/{store_id}/ads/campaigns` | `ads.campaigns.list` | List the store's campaigns |  | `ads.campaigns.read` | store |  | sim |
@@ -679,6 +680,9 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/stores/{store_id}/reviews/{review_id}/reject` | `reviews.reviews.reject` | Reject a review |  | `reviews.reviews.moderate` | store | sim |  |
 | POST | `/v1/stores/{store_id}/reviews/{review_id}/withdraw` | `reviews.reviews.withdraw` | Withdraw a review |  | `reviews.reviews.write` | store | sim |  |
 | GET | `/v1/stores/{store_id}/search` | `search.documents.list` | Search the store's catalogue |  | `search.documents.read` | store |  | sim |
+| GET | `/v1/stores/{store_id}/seo/{target_type}/{target_id}` | `catalog.seo.get` | SEO de uma página da loja |  | `catalog.products.read` | store |  |  |
+| POST | `/v1/stores/{store_id}/seo/{target_type}/{target_id}/suggestions` | `catalog.seo.suggest` | Sugere o SEO de uma página |  | `catalog.products.read` | store | sim |  |
+| PUT | `/v1/stores/{store_id}/seo/{target_type}/{target_id}/{locale}` | `catalog.seo.set` | Escreve o SEO de uma página num idioma |  | `catalog.products.write` | store | sim |  |
 | GET | `/v1/stores/{store_id}/service-bookings` | `catalog.bookings.list` | Reservas da agenda da loja |  | `catalog.products.read` | store |  |  |
 | POST | `/v1/stores/{store_id}/service-bookings/{booking_id}/decision` | `catalog.bookings.decide` | Confirmar ou recusar uma reserva |  | `catalog.products.write` | store | sim |  |
 | DELETE | `/v1/stores/{store_id}/service-slots/{slot_id}` | `catalog.serviceSlots.delete` | Apagar um horário sem reservas |  | `catalog.products.write` | store | sim |  |
