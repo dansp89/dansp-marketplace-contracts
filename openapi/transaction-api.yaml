@@ -14414,7 +14414,10 @@ components:
           format: int64
           type: integer
         key:
-          description: The store, product or category id, the day, the status, the payment method or the region.
+          description: The store, product or category id, the day, the status, the payment method, the region or the city's IBGE code.
+          type: string
+        label:
+          description: The city's name and state, when grouped by city.
           type: string
         orders:
           format: int64
@@ -47253,6 +47256,14 @@ paths:
             description: Delivery state or province.
             maxLength: 200
             type: string
+        - description: IBGE code of the store's city, such as 3550308.
+          explode: false
+          in: query
+          name: city
+          schema:
+            description: IBGE code of the store's city, such as 3550308.
+            pattern: ^([0-9]{7})?$
+            type: string
       responses:
         "200":
           content:
@@ -47946,12 +47957,20 @@ paths:
             description: Delivery state or province.
             maxLength: 200
             type: string
-        - description: The dimension of the rows; store by default.
+        - description: IBGE code of the store's city (its pickup address), such as 3550308.
+          explode: false
+          in: query
+          name: city
+          schema:
+            description: IBGE code of the store's city (its pickup address), such as 3550308.
+            pattern: ^([0-9]{7})?$
+            type: string
+        - description: The dimension of the rows; store by default. city groups by the IBGE code of the store's city.
           explode: false
           in: query
           name: group_by
           schema:
-            description: The dimension of the rows; store by default.
+            description: The dimension of the rows; store by default. city groups by the IBGE code of the store's city.
             enum:
               - store
               - product
@@ -47960,6 +47979,7 @@ paths:
               - status
               - payment_method
               - region
+              - city
               - ""
             type: string
         - description: gmv by default.
@@ -48283,12 +48303,20 @@ paths:
             description: Delivery state or province.
             maxLength: 200
             type: string
-        - description: The dimension of the rows; store by default.
+        - description: IBGE code of the store's city (its pickup address), such as 3550308.
+          explode: false
+          in: query
+          name: city
+          schema:
+            description: IBGE code of the store's city (its pickup address), such as 3550308.
+            pattern: ^([0-9]{7})?$
+            type: string
+        - description: The dimension of the rows; store by default. city groups by the IBGE code of the store's city.
           explode: false
           in: query
           name: group_by
           schema:
-            description: The dimension of the rows; store by default.
+            description: The dimension of the rows; store by default. city groups by the IBGE code of the store's city.
             enum:
               - store
               - product
@@ -48297,6 +48325,7 @@ paths:
               - status
               - payment_method
               - region
+              - city
               - ""
             type: string
         - description: gmv by default.
