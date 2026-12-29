@@ -693,7 +693,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (455 operações)
+## transaction-api (457 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -839,6 +839,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/organizations/{organization_id}/reconciliation/cases/{case_id}/dismiss` | `reconciliation.cases.dismiss` | Dismiss a reconciliation case |  | `reconciliation.cases.write` | organization | sim |  |
 | GET | `/v1/organizations/{organization_id}/traffic-signals` | `dispatch.networkTrafficSignals.list` | Traffic signals as the network's rides saw them |  | `dispatch.reports.read` | organization |  |  |
 | GET | `/v1/partner-portal/dashboard` | `partners.portal.dashboard` | The executive view: KPIs, revenue, costs, growth, projections, cap table |  | `partners.portal.read` | platform |  |  |
+| GET | `/v1/partner-portal/definitions` | `partners.portal.definitions` | What each metric of the panel means |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/me` | `partners.portal.me` | Who I am in the partners' area |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/reports` | `partners.portal.reports` | The history of generated investor reports |  | `partners.portal.read` | platform |  |  |
 | GET | `/v1/partner-portal/reports/download` | `partners.portal.download` | Download the investor report (PDF, CSV or XLSX) |  | `partners.portal.read` | platform |  |  |
@@ -883,6 +884,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/platform/partner-entries` | `partners.entries.list` | List the figures the develop informed (costs, revenue, cash, valuation, targets) |  | `partners.finance.read` | platform |  |  |
 | PUT | `/v1/platform/partner-entries` | `partners.entries.save` | Inform a figure of a month; the same kind, category and month replaces it |  | `partners.finance.write` | platform | sim |  |
 | DELETE | `/v1/platform/partner-entries/{entry_id}` | `partners.entries.delete` | Remove an informed figure |  | `partners.finance.write` | platform | sim |  |
+| PUT | `/v1/platform/partner-metric-definitions/{key}` | `partners.definitions.set` | Write what a metric is called and means |  | `partners.partners.write` | platform | sim |  |
 | GET | `/v1/platform/partner-report-schedules` | `partners.schedules.list` | List the scheduled investor reports |  | `partners.partners.read` | platform |  |  |
 | PUT | `/v1/platform/partner-report-schedules` | `partners.schedules.set` | Schedule (or stop) a report e-mailed to the partners |  | `partners.reports.write` | platform | sim |  |
 | GET | `/v1/platform/partner-scenarios` | `partners.scenarios.list` | List the projection scenarios |  | `partners.finance.read` | platform |  |  |
