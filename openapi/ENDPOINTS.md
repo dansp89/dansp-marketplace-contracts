@@ -702,7 +702,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (461 operações)
+## transaction-api (466 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -905,6 +905,11 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | DELETE | `/v1/platform/partners/{partner_id}` | `partners.partners.delete` | Remove a partner and revoke the partner role |  | `partners.partners.write` | platform | sim |  |
 | GET | `/v1/platform/partners/{partner_id}` | `partners.partners.get` | Read a partner |  | `partners.partners.read` | platform |  |  |
 | PUT | `/v1/platform/partners/{partner_id}` | `partners.partners.update` | Change a partner's terms and sections |  | `partners.partners.write` | platform | sim |  |
+| GET | `/v1/platform/partners/{partner_id}/members` | `partners.members.list` | List the people of a company partner |  | `partners.partners.read` | platform |  |  |
+| POST | `/v1/platform/partners/{partner_id}/members` | `partners.members.create` | Add a person to a company partner |  | `partners.partners.write` | platform | sim |  |
+| DELETE | `/v1/platform/partners/{partner_id}/members/{member_id}` | `partners.members.delete` | Remove a member and revoke their access |  | `partners.partners.write` | platform | sim |  |
+| GET | `/v1/platform/partners/{partner_id}/members/{member_id}` | `partners.members.get` | Read a member of a company partner |  | `partners.partners.read` | platform |  |  |
+| PUT | `/v1/platform/partners/{partner_id}/members/{member_id}` | `partners.members.update` | Change a member of a company partner |  | `partners.partners.write` | platform | sim |  |
 | POST | `/v1/platform/partners/{partner_id}/reactivate` | `partners.partners.reactivate` | Reactivate a suspended partner |  | `partners.partners.write` | platform | sim |  |
 | POST | `/v1/platform/partners/{partner_id}/suspend` | `partners.partners.suspend` | Suspend a partner: the login is blocked |  | `partners.partners.write` | platform | sim |  |
 | GET | `/v1/platform/reports/commissions` | `reporting.platformCommissions.list` | Daily commissions of every store |  | `reporting.reports.read` | platform |  |  |
