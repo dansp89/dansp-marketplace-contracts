@@ -17085,18 +17085,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payments.own_credentials_not_granted
+                code: payments.not_sandbox
                 detail: "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 403
                 title: Recusado pelo módulo
-                type: https://docs.dansp.com.br/problems/payments.own_credentials_not_granted
+                type: https://docs.dansp.com.br/problems/payments.not_sandbox
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.
 
             Códigos possíveis (`code`):
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -17161,6 +17162,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "413":
@@ -17223,6 +17225,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -19137,6 +19140,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -19201,6 +19205,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -19246,6 +19251,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -42383,6 +42389,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -42447,6 +42454,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -42492,6 +42500,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -47511,6 +47520,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -47575,6 +47585,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -47620,6 +47631,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -50512,6 +50524,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -50576,6 +50589,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -50621,6 +50635,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -50749,6 +50764,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -50813,6 +50829,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -50858,6 +50875,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -51006,6 +51024,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -51070,6 +51089,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -51116,6 +51136,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -51265,6 +51286,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -51329,6 +51351,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -51409,6 +51432,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -51559,6 +51583,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -51623,6 +51648,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -51703,6 +51729,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -51844,6 +51871,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -51908,6 +51936,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "413":
@@ -51987,6 +52016,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -52140,6 +52170,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -52204,6 +52235,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -52250,6 +52282,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -52400,6 +52433,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -52464,6 +52498,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -52544,6 +52579,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -52699,6 +52735,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -52763,6 +52800,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -52808,6 +52846,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -52928,6 +52967,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -52992,6 +53032,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -53037,6 +53078,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -53147,6 +53189,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -53211,6 +53254,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -53256,6 +53300,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -53372,6 +53417,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -53436,6 +53482,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
         "421":
@@ -53481,6 +53528,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.validation_failed`
         "500":
           content:
@@ -53623,6 +53671,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -53687,6 +53736,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -53733,6 +53783,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -53877,6 +53928,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -53941,6 +53993,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -53987,6 +54040,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -54137,6 +54191,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -54201,6 +54256,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -54281,6 +54337,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -54431,6 +54488,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -54495,6 +54553,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -54575,6 +54634,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -54725,6 +54785,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -54789,6 +54850,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -54869,6 +54931,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -55019,6 +55082,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -55083,6 +55147,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -55163,6 +55228,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -55307,6 +55373,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -55371,6 +55438,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -55417,6 +55485,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -55561,6 +55630,7 @@ paths:
             - `identity.impersonation_invalid`
             - `identity.impersonation_is_read_only`
             - `modules.not_enabled`
+            - `payments.not_sandbox`
             - `payments.own_credentials_not_granted`
         "404":
           content:
@@ -55625,6 +55695,7 @@ paths:
             - `payments.provider_undefined`
             - `payments.refund_exceeds_captured`
             - `payments.reveal_unavailable`
+            - `payments.sandbox_unsupported`
             - `payments.unresolved`
             - `request.conflict`
             - `request.idempotency_in_progress`
@@ -55671,6 +55742,7 @@ paths:
             - `payments.invalid_filter`
             - `payments.invalid_payment`
             - `payments.invalid_webhook`
+            - `payments.sandbox_action`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":

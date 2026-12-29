@@ -702,7 +702,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-position-exports` | `inventory.stockPositions.export` | Export stock positions |  | `inventory.stock.read` | store |  |  |
 | GET | `/v1/stores/{store_id}/warehouses/{warehouse_id}/stock-positions` | `inventory.stockPositions.list` | List stock positions |  | `inventory.stock.read` | store |  | sim |
 
-## transaction-api (482 operações)
+## transaction-api (483 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -928,6 +928,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | PUT | `/v1/platform/partners/{partner_id}/members/{member_id}` | `partners.members.update` | Change a member of a company partner |  | `partners.partners.write` | platform | sim |  |
 | POST | `/v1/platform/partners/{partner_id}/reactivate` | `partners.partners.reactivate` | Reactivate a suspended partner |  | `partners.partners.write` | platform | sim |  |
 | POST | `/v1/platform/partners/{partner_id}/suspend` | `partners.partners.suspend` | Suspend a partner: the login is blocked |  | `partners.partners.write` | platform | sim |  |
+| POST | `/v1/platform/payments/{payment_id}/sandbox/{action}` | `payments.sandbox.use` | Simulate an action on a payment at the provider's sandbox |  | `payments.sandbox.use` | platform | sim |  |
 | GET | `/v1/platform/reports/commissions` | `reporting.platformCommissions.list` | Daily commissions of every store |  | `reporting.reports.read` | platform |  |  |
 | GET | `/v1/platform/reports/sales` | `reporting.platformSales.list` | Daily sales of every store |  | `reporting.reports.read` | platform |  |  |
 | GET | `/v1/platform/reports/shipments` | `reporting.platformShipments.list` | Daily shipments of every store |  | `reporting.reports.read` | platform |  |  |
