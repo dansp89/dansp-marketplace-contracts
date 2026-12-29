@@ -4,7 +4,7 @@ Gerado por `tools/openapigen` a partir das operações registradas. Não edite �
 
 Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite de taxa, assinatura ou prova de trabalho), **Permissão** (`x-dansp-permission`), **Escopo** (`store`, `platform`, `organization`…), **Idem.** (exige `Idempotency-Key`), **Pág.** (aceita `limit`/`page`/`cursor`).
 
-## control-plane-api (343 operações)
+## control-plane-api (344 operações)
 
 | Método | Caminho | Operação | Resumo | Sem token | Permissão | Escopo | Idem. | Pág. |
 |---|---|---|---|---|---|---|---|---|
@@ -48,6 +48,7 @@ Colunas: **Sem token** (sim = chamada sem autenticação; a proteção é limite
 | POST | `/v1/customers/password-recovery` | `identity.passwordRecovery.start` | Ask for a password recovery link | sim |  |  |  |  |
 | POST | `/v1/customers/password-recovery/finish` | `identity.passwordRecovery.finish` | Set a new password with the recovery link | sim |  |  |  |  |
 | POST | `/v1/customers/signup` | `identity.customers.signup` | Create my buyer account | sim |  |  |  |  |
+| GET | `/v1/dev/test-data/person` | `controlplane.testdata.read` | Make fake people for tests |  | `controlplane.testdata.read` | platform |  |  |
 | GET | `/v1/extensions` | `extensions.extensions.list` | List registered extensions |  | `extensions.extensions.read` | platform |  | sim |
 | POST | `/v1/extensions` | `extensions.extensions.submit` | Register a version of an extension |  | `extensions.extensions.write` | platform | sim |  |
 | GET | `/v1/extensions/{extension_id}` | `extensions.extensions.get` | Get a registration |  | `extensions.extensions.read` | platform |  |  |
