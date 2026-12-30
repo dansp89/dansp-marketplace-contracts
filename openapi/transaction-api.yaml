@@ -1910,7 +1910,7 @@ components:
           description: The store or category id, the city's IBGE code or the payment method.
           type: string
         label:
-          description: The city's name and state; empty for the other dimensions.
+          description: The store's, the category's or the city's name; empty for a payment method.
           type: string
         orders:
           format: int64
@@ -14533,7 +14533,7 @@ components:
           description: The store, product or category id, the day, the status, the payment method, the region or the city's IBGE code.
           type: string
         label:
-          description: The city's name and state, when grouped by city.
+          description: The store's, product's, category's or city's name.
           type: string
         orders:
           format: int64
@@ -15333,6 +15333,9 @@ components:
         margin_per_order:
           format: int64
           type: integer
+        name:
+          description: The store's name.
+          type: string
         orders:
           format: int64
           type: integer
@@ -47553,7 +47556,7 @@ paths:
         - platform_operator
       x-dansp-cache-policy: private
       x-dansp-latency-budget-p99-ms: 150
-      x-dansp-max-database-queries: 6
+      x-dansp-max-database-queries: 7
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: partners.portal.read
       x-dansp-replica-allowed: false
@@ -47792,7 +47795,7 @@ paths:
         - platform_operator
       x-dansp-cache-policy: private
       x-dansp-latency-budget-p99-ms: 150
-      x-dansp-max-database-queries: 3
+      x-dansp-max-database-queries: 4
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: partners.portal.read
       x-dansp-replica-allowed: false
@@ -48553,7 +48556,7 @@ paths:
         - platform_operator
       x-dansp-cache-policy: private
       x-dansp-latency-budget-p99-ms: 150
-      x-dansp-max-database-queries: 3
+      x-dansp-max-database-queries: 4
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: partners.portal.read
       x-dansp-replica-allowed: false
@@ -48897,7 +48900,7 @@ paths:
         - platform_operator
       x-dansp-cache-policy: none
       x-dansp-latency-budget-p99-ms: 150
-      x-dansp-max-database-queries: 3
+      x-dansp-max-database-queries: 4
       x-dansp-performance-class: authenticated-read
       x-dansp-permission: partners.portal.read
       x-dansp-reads:

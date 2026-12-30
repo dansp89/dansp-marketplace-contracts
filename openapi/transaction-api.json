@@ -2557,7 +2557,7 @@
             "type": "string"
           },
           "label": {
-            "description": "The city's name and state; empty for the other dimensions.",
+            "description": "The store's, the category's or the city's name; empty for a payment method.",
             "type": "string"
           },
           "orders": {
@@ -19475,7 +19475,7 @@
             "type": "string"
           },
           "label": {
-            "description": "The city's name and state, when grouped by city.",
+            "description": "The store's, product's, category's or city's name.",
             "type": "string"
           },
           "orders": {
@@ -20546,6 +20546,10 @@
           "margin_per_order": {
             "format": "int64",
             "type": "integer"
+          },
+          "name": {
+            "description": "The store's name.",
+            "type": "string"
           },
           "orders": {
             "format": "int64",
@@ -53131,7 +53135,7 @@
         ],
         "x-dansp-cache-policy": "private",
         "x-dansp-latency-budget-p99-ms": 150,
-        "x-dansp-max-database-queries": 6,
+        "x-dansp-max-database-queries": 7,
         "x-dansp-performance-class": "authenticated-read",
         "x-dansp-permission": "partners.portal.read",
         "x-dansp-replica-allowed": false,
@@ -53386,7 +53390,7 @@
         ],
         "x-dansp-cache-policy": "private",
         "x-dansp-latency-budget-p99-ms": 150,
-        "x-dansp-max-database-queries": 3,
+        "x-dansp-max-database-queries": 4,
         "x-dansp-performance-class": "authenticated-read",
         "x-dansp-permission": "partners.portal.read",
         "x-dansp-replica-allowed": false,
@@ -54204,7 +54208,7 @@
         ],
         "x-dansp-cache-policy": "private",
         "x-dansp-latency-budget-p99-ms": 150,
-        "x-dansp-max-database-queries": 3,
+        "x-dansp-max-database-queries": 4,
         "x-dansp-performance-class": "authenticated-read",
         "x-dansp-permission": "partners.portal.read",
         "x-dansp-replica-allowed": false,
@@ -54598,7 +54602,7 @@
         ],
         "x-dansp-cache-policy": "none",
         "x-dansp-latency-budget-p99-ms": 150,
-        "x-dansp-max-database-queries": 3,
+        "x-dansp-max-database-queries": 4,
         "x-dansp-performance-class": "authenticated-read",
         "x-dansp-permission": "partners.portal.read",
         "x-dansp-reads": [
